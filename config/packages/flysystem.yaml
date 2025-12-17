@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+#
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+
+parameters:
+    flysystem.local_storage_path: '%kernel.project_dir%/var/storage'
+    flysystem.default.prefix: 'default'
+    flysystem.qti_base64_zips.prefix: 'qti-base64-zips'
+    flysystem.qti_extracted_packages.prefix: 'qti-extracted-packages'
+    flysystem.qti_compiled_packages.prefix: 'qti-compiled-deliveries'
+    flysystem.qti_delivery_result_xmls.prefix: 'results'
+    flysystem.path.delivery_execution_uploads: 'delivery-execution-uploads'
+    flysystem.virtual_bucket.prefix: 'virtual_bucket'
+
+flysystem:
+    storages:
+        default.storage:
+            adapter: 'local'
+            options:
+                directory: '%flysystem.local_storage_path%/%flysystem.default.prefix%'
+
+        qti_base64_zips.storage:
+            adapter: 'local'
+            options:
+                directory: '%flysystem.local_storage_path%/%flysystem.qti_base64_zips.prefix%'
+
+        qti_extracted_packages.storage:
+            adapter: 'local'
+            options:
+                directory: '%flysystem.local_storage_path%/%flysystem.qti_extracted_packages.prefix%'
+
+        qti_compiled_packages.storage:
+            adapter: 'local'
+            options:
+                directory: '%flysystem.local_storage_path%/%flysystem.qti_compiled_packages.prefix%'
+
+        qti_delivery_result_xmls.storage:
+            adapter: 'local'
+            options:
+                directory: '%flysystem.local_storage_path%/%flysystem.qti_delivery_result_xmls.prefix%'
+
+        oauth2_keys.storage:
+            adapter: 'local'
+            options:
+                directory: '%kernel.project_dir%/config/oauth2'
+
+        gcp_service_account_key.storage:
+            adapter: 'local'
+            options:
+                directory: '%kernel.project_dir%/config/gcp'
+
+        solar.storage:
+            adapter: 'local'
+            options:
+                directory: '%flysystem.local_storage_path%/%flysystem.virtual_bucket.prefix%'
+
+        delivery_execution_uploads.storage:
+            adapter: 'local'
+            options:
+                directory: '%flysystem.local_storage_path%/%flysystem.path.delivery_execution_uploads%'
+                lock: !php/const LOCK_NB

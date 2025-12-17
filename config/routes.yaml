@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+#
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+
+api_v1_post_event:
+    path: '%app.route_prefix%/api/v1/events'
+    methods: POST
+    controller: App\Action\Event\PostEventAction
+    defaults:
+        scopes: ['event:post']
+
+api_v1_get_response_handlers:
+    path: '%app.route_prefix%/api/v1/response-handlers'
+    methods: GET
+    controller: App\Action\ResponseHandler\GetResponseHandlersAction
+    defaults:
+        scopes: ['response-handlers:manage']
+
+api_v1_post_response_handler:
+    path: '%app.route_prefix%/api/v1/response-handlers'
+    methods: POST
+    controller: App\Action\ResponseHandler\PostResponseHandlerAction
+    defaults:
+        scopes: ['response-handlers:manage']
+
+api_v1_patch_response_handlers:
+    path: '%app.route_prefix%/api/v1/response-handlers/{id<\d+>}'
+    methods: PATCH
+    controller: App\Action\ResponseHandler\PatchResponseHandlerAction
+    defaults:
+        scopes: ['response-handlers:manage']
+
+api_v1_delete_response_handler:
+    path: '%app.route_prefix%/api/v1/response-handlers/{id<\d+>}'
+    methods: DELETE
+    controller: App\Action\ResponseHandler\DeleteResponseHandlerAction
+    defaults:
+        scopes: ['response-handlers:manage']

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+-->
+
+<assessmentTest xmlns="http://www.imsglobal.org/xsd/imsqti_v2p1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                identifier="Essays-1" title="Essays 1" toolName="tao" toolVersion="3.4.0-sprint121"
+>
+    <testPart identifier="testPart-1" navigationMode="linear" submissionMode="individual">
+        <assessmentSection identifier="assessmentSection-1" required="true" fixed="false" title="Section 1"
+                           visible="true" keepTogether="true">
+            <assessmentItemRef identifier="item-1" required="false" fixed="false"
+                               href="../../items/i5e417b00e115e67317deae897db31e/qti.xml" category="math"
+                               adaptive="false" timeDependent="false" title="Essay about Luxembourg"
+                               label="Essay about Luxembourg">
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="GRAMMAR" cardinality="single" baseType="float" interpretation="Grammar"
+                                    normalMaximum="5" normalMinimum="0" externalScored="human"/>
+                <outcomeDeclaration identifier="UNIQUENESS" cardinality="single" baseType="float"
+                                    interpretation="Uniqueness" normalMaximum="10" normalMinimum="0"
+                                    externalScored="human"/>
+                <outcomeDeclaration identifier="VALUE" cardinality="single" baseType="float"
+                                    interpretation="Content and Value" normalMaximum="2" normalMinimum="0"
+                                    externalScored="human"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>17</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-2" required="false" fixed="false"
+                               href="../../items/i5e417b126133f6c78f2d19b355ca66/qti.xml" category="history"
+                               adaptive="false" timeDependent="false" title="Essay about USA" label="Essay about USA">
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="1"/>
+                <outcomeDeclaration identifier="EXPRESSION" cardinality="single" baseType="float"
+                                    interpretation="Expression" normalMaximum="4" normalMinimum="0"
+                                    externalScored="human"/>
+                <outcomeDeclaration identifier="VALUE" cardinality="single" baseType="float" interpretation="Value"
+                                    normalMaximum="5" normalMinimum="0" externalScored="human"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>10</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+            </assessmentItemRef>
+        </assessmentSection>
+    </testPart>
+    <outcomeProcessing/>
+</assessmentTest>

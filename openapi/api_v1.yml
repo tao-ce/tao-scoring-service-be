@@ -1,0 +1,443 @@
+# SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+#
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+
+openapi: 3.0.0
+
+info:
+  version: 1.1.0
+  title: Scoring Service API
+  description: API specifications for integration between TAO and scoring engines
+
+paths:
+  /api/v1/events:
+    post:
+      summary: TAO events webhook
+      description: Captures event data from TAO
+      operationId: PostEvents
+      security:
+        - OAuth2Firewall:
+            - 'event:post'
+      tags:
+        - Event
+      requestBody:
+        $ref: '#/components/requestBodies/PostEvents'
+      responses:
+        '202':
+          description: Events were accepted by service
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/v1/scores:
+    post:
+      summary: Scores recieving endpoint
+      description: Recieves scored responses from scoring engine
+      operationId: PostScores
+      security:
+        - OAuth2Firewall:
+            - 'scores:post'
+      tags:
+        - Score
+      requestBody:
+        $ref: '#/components/requestBodies/PostScores'
+      responses:
+        '202':
+          description: Scores were accepted by service
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /api/v1/response-handlers:
+    get:
+      summary: List response handlers
+      description: Get list of available response handlers for particuar tenant (taken from OAuth2 credentials)
+      operationId: GetResponseHandlers
+      security:
+        - OAuth2Firewall:
+            - 'response-handlers:manage'
+      tags:
+        - ResponseHandlers
+      responses:
+        '200':
+          $ref: '#/components/responses/ListResponseHandlers'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    post:
+      summary: Create new response handler
+      description: Create new response handler configuration, either default or for particular delivery
+      operationId: PostResponseHandler
+      security:
+        - OAuth2Firewall:
+            - 'response-handlers:manage'
+      tags:
+        - ResponseHandlers
+      requestBody:
+        $ref: '#/components/requestBodies/PostResponseHandler'
+      responses:
+        '201':
+          $ref: '#/components/responses/ResponseHandler'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  '/api/v1/response-handlers/{id}':
+    patch:
+      summary: Update existing response handler
+      description: Updates response handler configuration (only if it has no affected deliveries of those do not have responses)
+      operationId: PatchResponseHandler
+      security:
+        - OAuth2Firewall:
+            - 'response-handlers:manage'
+      tags:
+        - ResponseHandlers
+      parameters:
+        - $ref: '#/components/parameters/ResponseHandlerIdParameter'
+      requestBody:
+        $ref: '#/components/requestBodies/PatchResponseHandler'
+      responses:
+        '200':
+          $ref: '#/components/responses/ResponseHandler'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      summary: Delete response handler
+      description: Deletes response handler (only if it has no affected deliveries of those do not have responses)
+      operationId: DeleteResponseHandler
+      security:
+        - OAuth2Firewall:
+            - 'response-handlers:manage'
+      tags:
+        - ResponseHandlers
+      parameters:
+        - $ref: '#/components/parameters/ResponseHandlerIdParameter'
+      responses:
+        '204':
+          description: Response handler has been deleted successfully
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  securitySchemes:
+    OAuth2Firewall:
+      type: oauth2
+      description: Secured by OAuth2 firewall
+      flows:
+        clientCredentials:
+          tokenUrl: 'https://auth-server.env-mgmt.com/v1/oauth2/tokens'
+          scopes:
+            'event:post': Post events
+            'scores:post': Post scores as result of external scoring
+
+  schemas:
+    DeliveryPublishedEventData:
+      type: object
+      description: Published delivery event data
+      required:
+        - deliveryId
+        - testId
+      properties:
+        deliveryId:
+          type: string
+          description: Delivery identifier
+          example: 'https://host.example/ontologies/tao.rdf#identifier'
+        testId:
+          type: string
+          description: Test identifier
+          example: 'https://host.example/ontologies/tao.rdf#identifier'
+    DeliveryExecutedEventData:
+      type: object
+      description: Executed delivery event data
+      required:
+        - deliveryId
+        - deliveryExecutionId
+      properties:
+        deliveryId:
+          type: string
+          description: Delivery identifier
+          example: 'https://host.example/ontologies/tao.rdf#identifier'
+        deliveryExecutionId:
+          type: string
+          description: Delivery execution identifier
+          example: 'https://host.example/ontologies/tao.rdf#identifier'
+        testTakerId:
+          type: string
+          description: Test taker identifier
+          example: 'https://host.example/ontologies/tao.rdf#identifier'
+        testTakerGroupIds:
+          type: array
+          description: Test taker groups identifiers
+          items:
+            type: string
+            description: Test taker group identifier
+            example: 'https://host.example/ontologies/tao.rdf#identifier'
+    Error:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          example: Unable to perform requested action
+        trace:
+          type: array
+          description: Optional error trace, may be included in response when application debug mode is active
+          items:
+            type: string
+    ResponseHandler:
+      type: object
+      required:
+        - id
+        - deliveryId
+        - processingRules
+      properties:
+        id:
+          $ref: '#/components/schemas/ResponseHandlerId'
+        deliveryId:
+          $ref: '#/components/schemas/ResponseHandlerMatchDeliveryPattern'
+        processingRules:
+          $ref: '#/components/schemas/ResponseHandlerProcessingRules'
+    ResponseHandlerId:
+      type: integer
+      description: Internal response handler entity delivery ID
+      example: 1
+    ResponseHandlerMatchDeliveryPattern:
+      type: string
+      description: Either * character to match all deliveries or external ID of delivery
+      example: '*'
+    ResponseHandlerProcessingRules:
+      type: array
+      items:
+        type: object
+        required:
+          - engine
+          - schedule
+        properties:
+          engine:
+            description: Name of the engine to configure
+            enum:
+              - hbl
+              - manual
+          schedule:
+            description: Cron-alike schedule for sending the responses
+            type: string
+            nullable: true
+            example: '* * * * *'
+  parameters:
+    TenantId:
+      in: query
+      name: tenantId
+      description: Tenant identifier to narrow down context of monitoring request
+      required: true
+      schema:
+        type: string
+        example: 'construct-1'
+    Status:
+      in: query
+      name: status
+      description: Delivery execution status flag
+      schema:
+        type: string
+        enum:
+          - pending
+          - scored
+          - failed
+        example: pending
+    ResponseHandlerIdParameter:
+      in: path
+      name: id
+      description: Response handler internal ID
+      required: true
+      schema:
+        type: integer
+        example: 1
+  requestBodies:
+    PostEvents:
+      description: Body of a request for notifying service about incomming event
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - source
+              - events
+            properties:
+              source:
+                type: string
+              events:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - eventId
+                    - eventName
+                    - triggeredTimestamp
+                    - eventData
+                  properties:
+                    eventId:
+                      type: string
+                    eventName:
+                      type: string
+                      enum:
+                        - DeliveryCreatedEvent
+                        - DeliveryExecutionFinished
+                      example: DeliveryCreatedEvent
+                    triggeredTimestamp:
+                      type: integer
+                      example: 0
+                    eventData:
+                      description: Event data depending on choosen event name
+                      oneOf:
+                        - $ref: '#/components/schemas/DeliveryPublishedEventData'
+                        - $ref: '#/components/schemas/DeliveryExecutedEventData'
+    PostScores:
+      description: Body of a request for notifying service about scores
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - scores
+            properties:
+              scores:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - itemId
+                    - deliveryId
+                    - deliveryExecutionId
+                    - outcomeDeclarations
+                    - forced
+                  properties:
+                    itemId:
+                      type: string
+                      description: Item identifier
+                      example: 'item-1'
+                    deliveryId:
+                      type: string
+                      description: Delivery identifier
+                      example: 'https://host.example/ontologies/tao.rdf#identifier'
+                    deliveryExecutionId:
+                      type: string
+                      description: Delivery exacution identifier
+                      example: 'https://host.example/ontologies/tao.rdf#identifier'
+                    outcomeDeclarations:
+                      type: array
+                      items:
+                        type: object
+                        required:
+                          - outcomeDeclarationId
+                          - score
+                        properties:
+                          outcomeDeclarationId:
+                            type: string
+                            description: Outcome declaration identifier
+                            example: 'GRAMMAR'
+                          score:
+                            type: integer
+                            example: 1
+                    forced:
+                      type: boolean
+                      description: An submit-forcing parameter
+    PostResponseHandler:
+      description: Body of request for creating new Response Handler
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - deliveryId
+              - processingRules
+            properties:
+              deliveryId:
+                $ref: '#/components/schemas/ResponseHandlerMatchDeliveryPattern'
+              processingRules:
+                $ref: '#/components/schemas/ResponseHandlerProcessingRules'
+    PatchResponseHandler:
+      description: Body of request for Response Handler update
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - processingRules
+            properties:
+              processingRules:
+                $ref: '#/components/schemas/ResponseHandlerProcessingRules'
+  responses:
+    ListResponseHandlers:
+      description: List of available response handler configurations
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - data
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ResponseHandler'
+    ResponseHandler:
+      description: Single response handler
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ResponseHandler'
+    BadRequestError:
+      description: Request has missing or invalid format and cannot be processed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    UnauthorizedError:
+      description: Request is unauthorized to perform particular action
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFoundError:
+      description: Requested or dependent entity cannot be found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    ConflictError:
+      description: Requested action cannot be accomplished due to some resource conflict
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    InternalServerError:
+      description: Some generic server error. Must not appear by intention.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

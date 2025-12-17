@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+#
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+
+parameters:
+    router.request_context.host: 'example.org'
+    router.request_context.schema: 'https'
+
+services:
+    _defaults:
+        autowire: true
+        public: true
+
+    App\Tests\Fixtures\:
+        resource: '../tests/Fixtures'
+
+    App\Qti\Package\Downloader\QtiPackageDownloader:
+        class: App\Tests\Mocks\Qti\Downloader\QtiPackageDownloaderMock
+
+    App\Factory\GuzzleClientFactory:
+        class: App\Tests\Mocks\Factory\GuzzleClientFactory
+
+    App\Tests\Mocks\Factory\FileDownloadGuzzleClientFactory: ~
+
+    GuzzleHttp\HandlerStack: ~
+
+    App\Tests\Mocks\Factory\MockFileUploadHttpClientFactory: ~
+
+    App\Qti\AssessmentResult\Update\Render\UpdateResultXmlRenderer: ~
+
+    http_client.file_download:
+        class: Symfony\Contracts\HttpClient\MockHttpClient
+        factory: ['@App\Tests\Mocks\Factory\MockFileUploadHttpClientFactory', 'create']

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+-->
+
+<assessmentResult xmlns="http://www.imsglobal.org/xsd/imsqti_result_v2p1">
+    <context sourcedId="i602536bf74e5f7e2692e62af91c113"/>
+    <testResult identifier="LanguagesCutCategories" datestamp="2021-01-01T00:01:00.000000">
+        <outcomeVariable identifier="SCORE_TOTAL" cardinality="single" baseType="float">
+            <value><![CDATA[17]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_A" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_B" cardinality="single" baseType="float">
+            <value><![CDATA[3]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_C" cardinality="single" baseType="float">
+            <value><![CDATA[5]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_D" cardinality="single" baseType="float">
+            <value><![CDATA[7]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_RATIO" cardinality="single" baseType="float">
+            <value><![CDATA[0.41463414634146]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_C" cardinality="single" baseType="boolean">
+            <value><![CDATA[true]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_C_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_D" cardinality="single" baseType="boolean">
+            <value><![CDATA[true]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_D_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="LtiOutcome" cardinality="single" baseType="float">
+            <value><![CDATA[0.41463414634146]]></value>
+        </outcomeVariable>
+    </testResult>
+    <itemResult identifier="item-1" datestamp="2021-01-01T00:01:00.000000" sessionStatus="final">
+        <outcomeVariable identifier="scoreStatus" cardinality="single" baseType="string">
+            <value><![CDATA[scored]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="QUALITY" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+    </itemResult>
+    <itemResult identifier="item-2" datestamp="2021-01-01T00:01:00.000000" sessionStatus="final">
+        <outcomeVariable identifier="scoreStatus" cardinality="single" baseType="string">
+            <value><![CDATA[scored]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="QUALITY" cardinality="single" baseType="float">
+            <value><![CDATA[3]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[3]]></value>
+        </outcomeVariable>
+    </itemResult>
+    <itemResult identifier="item-3" datestamp="2021-01-01T00:01:00.000000" sessionStatus="final">
+        <outcomeVariable identifier="scoreStatus" cardinality="single" baseType="string">
+            <value><![CDATA[scored]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="QUALITY" cardinality="single" baseType="float">
+            <value><![CDATA[5]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[5]]></value>
+        </outcomeVariable>
+    </itemResult>
+    <itemResult identifier="item-4" datestamp="2021-01-01T00:01:00.000000" sessionStatus="final">
+        <outcomeVariable identifier="scoreStatus" cardinality="single" baseType="string">
+            <value><![CDATA[scored]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="QUALITY" cardinality="single" baseType="float">
+            <value><![CDATA[7]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[7]]></value>
+        </outcomeVariable>
+    </itemResult>
+</assessmentResult>

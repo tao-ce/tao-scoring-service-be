@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+#
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+
+parameters:
+    storage.gcp.bucket: '%env(GOOGLE_CLOUD_STORAGE_BUCKET_NAME)%'
+    storage.gcp.bucket.prefix: '%env(GOOGLE_CLOUD_STORAGE_PREFIX)%'
+    storage.gcp.bucket.solar: '%env(GOOGLE_CLOUD_STORAGE_SOLAR_BUCKET_NAME)%'
+    storage.gcp.bucket.solar.prefix: '%env(GOOGLE_CLOUD_STORAGE_SOLAR_PREFIX)%'
+    storage.gcp.bucket.solar.delivery: '%env(GOOGLE_CLOUD_STORAGE_SOLAR_DELIVERY_NAME)%'
+    storage.gcp.bucket.solar.delivery.prefix: '%env(default:flysystem.qti_compiled_packages.prefix:GOOGLE_CLOUD_STORAGE_SOLAR_DELIVERY_PREFIX)%'
+    storage.gcp.bucket.solar.results.prefix: '%env(default:flysystem.qti_delivery_result_xmls.prefix:GOOGLE_CLOUD_STORAGE_SOLAR_RESULTS_PREFIX)%'
+
+flysystem:
+    storages:
+        default.storage:
+            adapter: 'gcloud'
+            options:
+                client: 'Google\Cloud\Storage\StorageClient'
+                bucket: '%storage.gcp.bucket%'
+                prefix: '%storage.gcp.bucket.prefix%%flysystem.default.prefix%'
+
+        qti_base64_zips.storage:
+            adapter: 'gcloud'
+            options:
+                client: 'Google\Cloud\Storage\StorageClient'
+                bucket: '%storage.gcp.bucket%'
+                prefix: '%storage.gcp.bucket.prefix%%flysystem.qti_base64_zips.prefix%'
+
+        qti_compiled_packages.storage:
+            adapter: 'gcloud'
+            options:
+                client: 'Google\Cloud\Storage\StorageClient'
+                bucket: '%storage.gcp.bucket.solar.delivery%'
+                prefix: '%storage.gcp.bucket.prefix%%storage.gcp.bucket.solar.delivery.prefix%'
+
+        qti_delivery_result_xmls.storage:
+            adapter: 'gcloud'
+            options:
+                client: 'Google\Cloud\Storage\StorageClient'
+                bucket: '%storage.gcp.bucket.solar.delivery%'
+                prefix: '%storage.gcp.bucket.prefix%%storage.gcp.bucket.solar.results.prefix%'
+
+        solar.storage:
+            adapter: 'gcloud'
+            options:
+                client: 'Google\Cloud\Storage\StorageClient'
+                bucket: '%storage.gcp.bucket.solar%'
+                prefix: '%storage.gcp.bucket.solar.prefix%'
+
+        delivery_execution_uploads.storage:
+            adapter: 'gcloud'
+            options:
+                client: 'Google\Cloud\Storage\StorageClient'
+                bucket: '%storage.gcp.bucket.solar.delivery%'
+                prefix: '%storage.gcp.bucket.prefix%%flysystem.path.delivery_execution_uploads%'

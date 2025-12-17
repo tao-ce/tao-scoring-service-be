@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+#
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+
+framework:
+    cache:
+        pools:
+            gcp.token_cache_pool:
+                adapter: cache.adapter.gcp_token_redis
+                provider: cache.provider.gcp_token_redis
+
+services:
+    cache.adapter.gcp_token_redis:
+        parent: cache.adapter.redis
+        tags: { name: 'cache.pool', namespace: 'GCP-TOKEN-SANCTUARY' }
+
+    cache.provider.gcp_token_redis:
+        class: \Redis
+        factory: [ 'Symfony\Component\Cache\Adapter\RedisAdapter', 'createConnection' ]
+        arguments:
+            - '%env(resolve:REDIS_GCP_TOKEN_CACHE_DSN)%'
+            - { persistent: 1, lazy: true }
+
+    gcp.read_only_token_cache_pool:
+        class: App\Cache\ReadOnlyCacheItemPool
+        arguments:
+            $parentPool: '@gcp.token_cache_pool'
+            $logger: '@logger'

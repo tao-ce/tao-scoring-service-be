@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+#
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+
+parameters:
+    # INCOMING
+    messenger.transport.grader-executions.topic: '%env(MESSENGER_GRADER_EXECUTIONS_QUEUE_TOPIC)%'
+    messenger.transport.grader-scores.topic: '%env(MESSENGER_GRADER_SCORES_QUEUE_TOPIC)%'
+    messenger.transport.grader-publications.topic: '%env(MESSENGER_GRADER_PUBLICATIONS_QUEUE_TOPIC)%'
+
+framework:
+    messenger:
+        transports:
+            ags:
+                options:
+                    topic:
+                        name: '%messenger.transport.ags.topic%'
+                    subscription:
+                        pull:
+                            returnImmediately: true
+                        name: '%messenger.transport.ags.subscription%'
+            failures:
+                options:
+                    topic:
+                        name: '%messenger.transport.failures.topic%'
+                    subscription:
+                        pull:
+                            returnImmediately: true
+                        name: '%messenger.transport.failures.subscription%'
+            scores:
+                options:
+                    topic:
+                        name: '%messenger.transport.scores.topic%'
+                    subscription:
+                        pull:
+                            returnImmediately: true
+                        name: '%messenger.transport.scores.subscription%'
+            submissions:
+                options:
+                    topic:
+                        name: '%messenger.transport.submissions.topic%'
+                    subscription:
+                        pull:
+                            returnImmediately: true
+                        name: '%messenger.transport.submissions.subscription%'
+
+            grader-executions:
+                options:
+                    subscription:
+                        pull:
+                            returnImmediately: true
+                        name: '%messenger.transport.grader-executions.subscription%'
+                    topic:
+                        name: '%messenger.transport.grader-executions.topic%'
+            grader-scores:
+                options:
+                    subscription:
+                        pull:
+                            returnImmediately: true
+                        name: '%messenger.transport.grader-scores.subscription%'
+                    topic:
+                        name: '%messenger.transport.grader-scores.topic%'
+            grader-publications:
+                options:
+                    subscription:
+                        pull:
+                            returnImmediately: true
+                        name: '%messenger.transport.grader-publications.subscription%'
+                    topic:
+                        name: '%messenger.transport.grader-publications.topic%'

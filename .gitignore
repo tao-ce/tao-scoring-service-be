@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+#
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> symfony/phpunit-bridge ###
+.phpunit
+.phpunit.result.cache
+/phpunit.xml
+###< symfony/phpunit-bridge ###
+
+###> phpStorm ###
+.idea
+.DS_Store
+###< phpStorm ###
+
+###> OATUH2 ###
+/config/oauth2/*.key
+###< OAUTH2 ###
+
+.php_cs
+.php_cs.cache
+
+###> phpunit/phpunit ###
+/phpunit.xml
+.phpunit.result.cache
+###< phpunit/phpunit ###
+
+###> GCP ###
+/config/gcp/*.json
+###< GCP ###
+###> squizlabs/php_codesniffer ###
+/.phpcs-cache
+/phpcs.xml
+###< squizlabs/php_codesniffer ###
+
+###> misc ###
+/*.log
+/*.pid
+/*.log.*
+/*.pid.*
+###< misc ###

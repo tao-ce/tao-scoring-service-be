@@ -1,0 +1,1834 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+-->
+
+<assessmentResult xmlns="http://www.imsglobal.org/xsd/imsqti_result_v2p1">
+    <context sourcedId="i5ff1845ec2e617eeeb9f6045d99517"/>
+    <testResult identifier="rdf#i5ff184607de9a61de3ff35595a4c30" datestamp="2020-01-03T09:46:39.203">
+        <outcomeVariable identifier="leave-fullscreen-prohibited-306A2558FEF1" cardinality="single" baseType="string">
+            <value><![CDATA[{"id":"306A2558FEF1","type":"leave-fullscreen-prohibited","timestamp":1609663586.407,"timezone":"+03:00","context":{"testId":"LKL_IV_1","testPartId":"Informacija","sectionId":"information","itemId":"item-33","sectionTimer":null,"attempt":1}}]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="focus-loss-prohibited-90992AB2ADAA" cardinality="single" baseType="string">
+            <value><![CDATA[{"id":"90992AB2ADAA","type":"focus-loss-prohibited","timestamp":1609663611.947,"timezone":"+03:00","context":{"testId":"LKL_IV_1","testPartId":"Testas","sectionId":"assessmentSection-1","itemId":"item-3","sectionTimer":null,"attempt":2}}]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="focus-loss-prohibited-965FCD1F3115" cardinality="single" baseType="string">
+            <value><![CDATA[{"id":"965FCD1F3115","type":"focus-loss-prohibited","timestamp":1609663614.519,"timezone":"+03:00","context":{"testId":"LKL_IV_1","testPartId":"Testas","sectionId":"assessmentSection-1","itemId":"item-4","sectionTimer":null,"attempt":1}}]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="leave-fullscreen-prohibited-1DCA2D2C723D" cardinality="single" baseType="string">
+            <value><![CDATA[{"id":"1DCA2D2C723D","type":"leave-fullscreen-prohibited","timestamp":1609663615.923,"timezone":"+03:00","context":{"testId":"LKL_IV_1","testPartId":"Testas","sectionId":"assessmentSection-1","itemId":"item-5","sectionTimer":null,"attempt":1}}]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="focus-loss-prohibited-7E059029B11F" cardinality="single" baseType="string">
+            <value><![CDATA[{"id":"7E059029B11F","type":"focus-loss-prohibited","timestamp":1609663624.924,"timezone":"+03:00","context":{"testId":"LKL_IV_1","testPartId":"Testas","sectionId":"assessmentSection-3","itemId":"item-8","sectionTimer":null,"attempt":1}}]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_TOTAL" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_A" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_B" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_C" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_D" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_E" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_F" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_G" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_H" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_I" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_J" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_K" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_L" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_M" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_N" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_TOTAL_MAX" cardinality="single" baseType="float">
+            <value><![CDATA[47]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_MAX_A" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_MAX_B" cardinality="single" baseType="float">
+            <value><![CDATA[2]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_MAX_C" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_MAX_D" cardinality="single" baseType="float">
+            <value><![CDATA[3]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_MAX_E" cardinality="single" baseType="float">
+            <value><![CDATA[2]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_MAX_F" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_MAX_G" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_MAX_H" cardinality="single" baseType="float">
+            <value><![CDATA[2]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_MAX_I" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_MAX_J" cardinality="single" baseType="float">
+            <value><![CDATA[3]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_MAX_K" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_MAX_L" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_MAX_M" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_CATEGORY_MAX_N" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_RATIO" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_ALL" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_ALL_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[not_passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_A" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_A2" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_A22" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_A3" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_A4" cardinality="single" baseType="boolean">
+            <value><![CDATA[true]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_B" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_B2" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_B22" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_B3" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_B32" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_B4" cardinality="single" baseType="boolean">
+            <value><![CDATA[true]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_C" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_C2" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_C22" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_C23" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_C3" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_C32" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_C4" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_C42" cardinality="single" baseType="boolean">
+            <value><![CDATA[true]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_D" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_D2" cardinality="single" baseType="boolean">
+            <value><![CDATA[]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_E" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_E2" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_E22" cardinality="single" baseType="boolean">
+            <value><![CDATA[false]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_E3" cardinality="single" baseType="boolean">
+            <value><![CDATA[true]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_A_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[not_passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_A2_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[not_passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_A3_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[not_passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_A4_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_B_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[not_passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_B2_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[not_passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_B3_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[not_passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_B4_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_C_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[not_passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_C2_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[not_passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_C3_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[not_passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_C4_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_D_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_D2_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_E_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[not_passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_E2_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[not_passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="PASS_CATEGORY_E3_RENDERING" cardinality="single" baseType="identifier">
+            <value><![CDATA[passed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE_PERCENTAGE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="LtiOutcome" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+    </testResult>
+    <itemResult identifier="item-25" datestamp="2020-01-03T09:47:28.084" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K25_1" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K25_2" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K25_3" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K25_4" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-1" datestamp="2020-01-03T09:46:45.326" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT1.000385S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K01_1" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K01_2" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K01_3" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K01_4" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K01_5" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K01_6" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K01_7" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K01_8" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-1" datestamp="2020-01-03T09:46:48.320" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[2]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT1.000385S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K01_1" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K01_2" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K01_3" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K01_4" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K01_5" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K01_6" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K01_7" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K01_8" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-16" datestamp="2020-01-03T09:47:18.488" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="RESPONSE" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K16" cardinality="multiple" baseType="directedPair">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-13" datestamp="2020-01-03T09:47:13.623" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[3]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="RESPONSE" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_1" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_2" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_3" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_4" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_5" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_6" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_7" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_8" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_9" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-13" datestamp="2020-01-03T09:47:15.654" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[2]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[3]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="RESPONSE" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_1" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_2" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_3" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_4" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_5" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_6" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_7" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_8" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K13_9" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-5" datestamp="2020-01-03T09:46:59.375" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT2.001110S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[3]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K05" cardinality="multiple" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-26" datestamp="2020-01-03T09:47:28.994" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K26_1" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K26_2" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K26_4" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K26_3" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-6" datestamp="2020-01-03T09:47:02.259" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+    </itemResult>
+    <itemResult identifier="item-12" datestamp="2020-01-03T09:47:12.185" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MANUAL_SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K12" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-12" datestamp="2020-01-03T09:47:14.667" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[2]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MANUAL_SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K12" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-36" datestamp="2020-01-03T09:46:43.018" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+    </itemResult>
+    <itemResult identifier="INFO6" datestamp="2020-01-03T09:47:34.919" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+    </itemResult>
+    <itemResult identifier="item-11" datestamp="2020-01-03T09:47:11.190" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="RESPONSE" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K11" cardinality="multiple" baseType="directedPair">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-9" datestamp="2020-01-03T09:47:07.304" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K09" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-9" datestamp="2020-01-03T09:47:09.155" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[2]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K09" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-18" datestamp="2020-01-03T09:47:20.210" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K18" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-15" datestamp="2020-01-03T09:47:17.589" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K15" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-23" datestamp="2020-01-03T09:47:25.313" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K23" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-2" datestamp="2020-01-03T09:46:47.134" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT1.000500S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K02" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-2" datestamp="2020-01-03T09:46:49.290" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[2]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT1.000500S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K02" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-2" datestamp="2020-01-03T09:46:51.220" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[3]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT1.000500S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K02" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-35" datestamp="2020-01-03T09:46:41.637" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+    </itemResult>
+    <itemResult identifier="item-33" datestamp="2020-01-03T09:46:39.363" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT12.012515S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+    </itemResult>
+    <itemResult identifier="item-8" datestamp="2020-01-03T09:47:06.165" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT1.000235S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K08" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="RESPONSE_2" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-8" datestamp="2020-01-03T09:47:08.136" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[2]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT1.000235S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K08" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="RESPONSE_2" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-10" datestamp="2020-01-03T09:47:10.231" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[2]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="RESPONSE" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K10" cardinality="multiple" baseType="directedPair">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-7" datestamp="2020-01-03T09:47:03.661" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[2]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K07" cardinality="multiple" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-20" datestamp="2020-01-03T09:47:22.925" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[7]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MANUAL_SCORE_1" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MANUAL_SCORE_2" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MANUAL_SCORE_3" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MANUAL_SCORE_4" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K20_2" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K20_1" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="RESPONSE_4" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-29" datestamp="2020-01-03T09:47:31.979" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K29_2" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K29_3" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K29_1" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-19" datestamp="2020-01-03T09:47:22.094" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[7]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MANUAL_SCORE_1" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MANUAL_SCORE_2" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MANUAL_SCORE_3" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MANUAL_SCORE_4" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K19_3" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K19_1" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K19_2" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-27" datestamp="2020-01-03T09:47:29.954" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K27_1" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K27_2" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-22" datestamp="2020-01-03T09:47:24.494" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K22_1" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K22_2" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K22_3" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-17" datestamp="2020-01-03T09:47:19.383" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[4]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MANUAL_SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="RESPONSE" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K17_2" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K17_1" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K17_3" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K17_4" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K17_6" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K17_5" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-4" datestamp="2020-01-03T09:46:55.576" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT1.000190S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K04" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-30" datestamp="2020-01-03T09:46:40.546" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+    </itemResult>
+    <itemResult identifier="INFO_END" datestamp="2020-01-03T09:47:33.854" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT1.000610S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+    </itemResult>
+    <itemResult identifier="item-28" datestamp="2020-01-03T09:47:30.983" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K28_1" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K28_2" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-21" datestamp="2020-01-03T09:47:23.752" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[7]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MANUAL_SCORE_1" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MANUAL_SCORE_2" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MANUAL_SCORE_3" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MANUAL_SCORE_4" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K21_3" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K21_1" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K21_2" cardinality="single" baseType="string">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="INFO_Rasymas" datestamp="2020-01-03T09:47:21.275" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+    </itemResult>
+    <itemResult identifier="item-3" datestamp="2020-01-03T09:46:50.360" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[2]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K03_2" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K03_1" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-3" datestamp="2020-01-03T09:46:53.275" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[2]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT1.000185S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[2]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K03_2" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K03_1" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-14" datestamp="2020-01-03T09:47:16.599" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[1]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K14" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="RESPONSE_2" cardinality="single" baseType="boolean">
+            <candidateResponse>
+                <value><![CDATA[true]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+    <itemResult identifier="item-24" datestamp="2020-01-03T09:47:26.908" sessionStatus="final">
+        <responseVariable identifier="numAttempts" cardinality="single" baseType="integer">
+            <candidateResponse>
+                <value><![CDATA[1]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="duration" cardinality="single" baseType="duration">
+            <candidateResponse>
+                <value><![CDATA[PT0S]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <outcomeVariable identifier="completionStatus" cardinality="single" baseType="identifier">
+            <value><![CDATA[completed]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="SCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="CSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <outcomeVariable identifier="MAXSCORE" cardinality="single" baseType="float">
+            <value><![CDATA[0]]></value>
+        </outcomeVariable>
+        <responseVariable identifier="K24_1" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+        <responseVariable identifier="K24_2" cardinality="single" baseType="identifier">
+            <candidateResponse>
+                <value><![CDATA[]]></value>
+            </candidateResponse>
+        </responseVariable>
+    </itemResult>
+</assessmentResult>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+-->
+
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\Entity\DeliveryExecution" table="delivery_executions">
+        <unique-constraints>
+            <unique-constraint columns="tao_identifier,attempt" name="tao_identifier_attempt_idx" />
+            <unique-constraint columns="tao_identifier,current" name="tao_identifier_current_partial_idx">
+                <options>
+                    <option name="where">current=true</option>
+                </options>
+            </unique-constraint>
+        </unique-constraints>
+        <id name="id" type="integer" column="id">
+            <generator/>
+        </id>
+        <field name="taoIdentifier"/>
+        <field name="attempt" type="integer"/>
+        <field name="current" type="boolean"/>
+        <field name="locale" length="25" nullable="true"/>
+        <field name="taoTestTakerIdentifier"/>
+        <field name="taoTestTakerGroupIdentifier" nullable="true"/>
+        <field name="ltiClientId" nullable="true"/>
+        <field name="ltiPlatformIssuer" nullable="true"/>
+        <field name="ltiAgsClaim" type="array" nullable="true"/>
+        <field name="assessmentResultPath"/>
+        <field name="status"/>
+        <many-to-one field="delivery" target-entity="App\Domain\Entity\Delivery" inversed-by="deliveryExecutions">
+            <cascade>
+                <cascade-all/>
+            </cascade>
+        </many-to-one>
+        <one-to-many field="scorableItems" target-entity="App\Domain\Entity\ScorableItem" mapped-by="deliveryExecution">
+            <cascade>
+                <cascade-all/>
+            </cascade>
+        </one-to-many>
+        <field name="scoringStrategy" length="255" nullable="true"/>
+        <field name="scoringStrategySettings" type="json" nullable="true"/>
+    </entity>
+</doctrine-mapping>

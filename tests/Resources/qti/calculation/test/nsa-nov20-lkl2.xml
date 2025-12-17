@@ -1,0 +1,3270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+-->
+
+<assessmentTest xmlns="http://www.imsglobal.org/xsd/imsqti_v2p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="LKL_IV_1" title="Lietuvių kalba ir literatūra. Teksto suvokimo testas IV gimnazijos (12) klasės mokiniams, 2020 m. ruduo" toolName="tao" toolVersion="3.2.0-RC2" xsi:schemaLocation="http://www.imsglobal.org/xsd/imsqti_v2p2 http://www.taotesting.com/xsd/qticompact_v2p2.xsd">
+    <outcomeDeclaration identifier="SCORE_TOTAL" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_A" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_B" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_C" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_D" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_E" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_F" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_G" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_H" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_I" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_J" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_K" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_L" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_M" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_N" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_TOTAL_MAX" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_MAX_A" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_MAX_B" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_MAX_C" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_MAX_D" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_MAX_E" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_MAX_F" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_MAX_G" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_MAX_H" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_MAX_I" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_MAX_J" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_MAX_K" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_MAX_L" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_MAX_M" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_CATEGORY_MAX_N" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_RATIO" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="PASS_ALL" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_ALL_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_A" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_A2" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_A22" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_A3" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_A4" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_B" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_B2" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_B22" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_B3" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_B32" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_B4" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_C" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_C2" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_C22" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_C23" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_C3" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_C32" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_C4" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_C42" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_D" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_D2" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_E" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_E2" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_E22" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_E3" cardinality="single" baseType="boolean"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_A_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_A2_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_A3_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_A4_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_B_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_B2_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_B3_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_B4_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_C_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_C2_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_C3_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_C4_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_D_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_D2_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_E_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_E2_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="PASS_CATEGORY_E3_RENDERING" cardinality="single" baseType="identifier"/>
+    <outcomeDeclaration identifier="SCORE_PERCENTAGE" cardinality="single" baseType="float"/>
+    <timeLimits allowLateSubmission="false"/>
+    <testPart identifier="Informacija" navigationMode="nonlinear" submissionMode="individual">
+        <itemSessionControl maxAttempts="1" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="false" validateResponses="false"/>
+        <timeLimits allowLateSubmission="false"/>
+        <assessmentSection identifier="information" required="false" fixed="false" title="Testo instrukcijos dalis" visible="false" keepTogether="true">
+            <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="false" validateResponses="false"/>
+            <timeLimits allowLateSubmission="false"/>
+            <assessmentItemRef identifier="item-33" required="false" fixed="false" href="../../items/i5fd734787c9fa10884cf8bf325cea82/qti.xml" adaptive="false" timeDependent="false" title="INFO1" label="INFO1.2">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="false" validateResponses="false"/>
+                <responseProcessing/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-30" required="false" fixed="false" href="../../items/i5fd7347a3018110015ed899c38f6703/qti.xml" adaptive="false" timeDependent="false" title="INFO2" label="INFO2.1">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="false" validateResponses="false"/>
+                <responseProcessing/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-35" required="false" fixed="false" href="../../items/i5fd7347bc9e9a10d5dafceacdb234f5/qti.xml" adaptive="false" timeDependent="false" title="INFO3" label="INFO3">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="false" validateResponses="false"/>
+                <responseProcessing/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-36" required="false" fixed="false" href="../../items/i5fd7347d72747107dd51e3fc28c3a33/qti.xml" adaptive="false" timeDependent="false" title="INFO4" label="INFO4">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="false" validateResponses="false"/>
+                <responseProcessing/>
+            </assessmentItemRef>
+        </assessmentSection>
+    </testPart>
+    <testPart identifier="Testas" navigationMode="nonlinear" submissionMode="individual">
+        <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+        <timeLimits maxTime="5400" allowLateSubmission="true"/>
+        <assessmentSection identifier="priestekstine_uzduotis" required="false" fixed="false" title="Prieštekstinė užduotis " visible="false" keepTogether="false">
+            <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+            <timeLimits allowLateSubmission="false"/>
+            <assessmentItemRef identifier="item-1" required="false" fixed="false" href="../../items/i5fd7347f33349103349aa2ae6f67eb5/qti.xml" adaptive="false" timeDependent="false" title="I_01" label="I_01">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <responseDeclaration identifier="K01_1" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K01_2" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K01_3" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K01_4" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K01_5" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K01_6" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K01_7" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K01_8" cardinality="single" baseType="identifier"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>0</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K01_1"/>
+                                <correct identifier="K01_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K01_2"/>
+                                <correct identifier="K01_2"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K01_3"/>
+                                <correct identifier="K01_3"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K01_4"/>
+                                <correct identifier="K01_4"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K01_5"/>
+                                <correct identifier="K01_5"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K01_6"/>
+                                <correct identifier="K01_6"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K01_7"/>
+                                <correct identifier="K01_7"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K01_8"/>
+                                <correct identifier="K01_8"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K01_1" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K01_2" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K01_3" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K01_4" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K01_5" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K01_6" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K01_7" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K01_8" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+        </assessmentSection>
+        <assessmentSection identifier="assessmentSection-1" required="false" fixed="false" title="Literatūros istorijos užduotys " visible="true" keepTogether="true">
+            <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+            <timeLimits allowLateSubmission="false"/>
+            <assessmentItemRef identifier="item-2" required="false" fixed="false" href="../../items/i5fd73480d99e21040a88f36a730b05d/qti.xml" category="A" adaptive="false" timeDependent="false" title="I_02" label="I_02">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="K02" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>A</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="1"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>1</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K02"/>
+                                <correct identifier="K02"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K02" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-3" required="false" fixed="false" href="../../items/i5fd7348283f9210b40faaa85c1ed2b8/qti.xml" category="B" adaptive="false" timeDependent="false" title="I_03" label="I_03">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="K03_2" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>B2</value>
+                    </correctResponse>
+                    <mapping defaultValue="0">
+                        <mapEntry mapKey="A2" mappedValue="1" caseSensitive="true"/>
+                        <mapEntry mapKey="D2" mappedValue="1" caseSensitive="true"/>
+                    </mapping>
+                </responseDeclaration>
+                <responseDeclaration identifier="K03_1" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>B</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="2"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>2</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K03_1"/>
+                                <correct identifier="K03_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K03_2"/>
+                                <correct identifier="K03_2"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <shuffling responseIdentifier="K03_2">
+                    <shufflingGroup identifiers="A2 B2 C2 D2"/>
+                </shuffling>
+                <responseValidityConstraint responseIdentifier="K03_1" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K03_2" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-4" required="false" fixed="false" href="../../items/i5fd734843d5a010c9cedbd2456ad158/qti.xml" category="C" adaptive="false" timeDependent="false" title="I_04" label="I_04">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="K04" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>B</value>
+                    </correctResponse>
+                    <mapping defaultValue="0">
+                        <mapEntry mapKey="A" mappedValue="1" caseSensitive="true"/>
+                        <mapEntry mapKey="D" mappedValue="1" caseSensitive="true"/>
+                    </mapping>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="1"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>1</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K04"/>
+                                <correct identifier="K04"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K04" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-5" required="false" fixed="false" href="../../items/i5fd73485d5a8a108bc24720249505bf/qti.xml" category="D" adaptive="false" timeDependent="false" title="I_05" label="I_05">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="K05" cardinality="multiple" baseType="identifier">
+                    <correctResponse>
+                        <value>A</value>
+                        <value>C</value>
+                        <value>D</value>
+                        <value>E</value>
+                    </correctResponse>
+                    <mapping defaultValue="0">
+                        <mapEntry mapKey="D" mappedValue="1" caseSensitive="true"/>
+                        <mapEntry mapKey="H" mappedValue="1" caseSensitive="true"/>
+                        <mapEntry mapKey="G" mappedValue="1" caseSensitive="true"/>
+                        <mapEntry mapKey="C" mappedValue="1" caseSensitive="true"/>
+                        <mapEntry mapKey="A" mappedValue="1" caseSensitive="true"/>
+                    </mapping>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="3"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="5"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>3</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <not>
+                                <isNull>
+                                    <variable identifier="K05"/>
+                                </isNull>
+                            </not>
+                            <setOutcomeValue identifier="CSCORE">
+                                <sum>
+                                    <variable identifier="CSCORE"/>
+                                    <mapResponse identifier="K05"/>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">5</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">3</baseValue>
+                            </setOutcomeValue>
+                        </responseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">4</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">2</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">3</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">2</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">2</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">1</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">1</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">1</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">0</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">0</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K05" minConstraint="0" maxConstraint="5"/>
+            </assessmentItemRef>
+        </assessmentSection>
+        <assessmentSection identifier="assessmentSection-3" required="false" fixed="false" title="Teksto analizės užduotys " visible="true" keepTogether="true">
+            <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+            <timeLimits allowLateSubmission="false"/>
+            <assessmentItemRef identifier="item-6" required="false" fixed="false" href="../../items/i5fd73487a13bd10690bafe4f605ac25/qti.xml" adaptive="false" timeDependent="false" title="I_06" label="I_06 Tekstas">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>0</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-7" required="false" fixed="false" href="../../items/i5fd734894983c10299b19d20035ceb1/qti.xml" category="E" adaptive="false" timeDependent="false" title="I_07" label="I_07">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <responseDeclaration identifier="K07" cardinality="multiple" baseType="identifier">
+                    <mapping defaultValue="0">
+                        <mapEntry mapKey="A" mappedValue="1" caseSensitive="true"/>
+                        <mapEntry mapKey="D" mappedValue="1" caseSensitive="true"/>
+                        <mapEntry mapKey="F" mappedValue="1" caseSensitive="true"/>
+                    </mapping>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="3"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="2"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>2</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <not>
+                                <isNull>
+                                    <variable identifier="K07"/>
+                                </isNull>
+                            </not>
+                            <setOutcomeValue identifier="CSCORE">
+                                <sum>
+                                    <variable identifier="CSCORE"/>
+                                    <mapResponse identifier="K07"/>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE_1"/>
+                                <correct identifier="RESPONSE_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">3</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">2</baseValue>
+                            </setOutcomeValue>
+                        </responseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">2</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">1</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">1</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">1</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">0</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">0</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K07" minConstraint="0" maxConstraint="3"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-8" required="false" fixed="false" href="../../items/i5fd7348aeacc91034480853b86aa68c/qti.xml" category="F" adaptive="false" timeDependent="false" title="I_08" label="I_08">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="K08" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>C</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <responseDeclaration identifier="RESPONSE_2" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>1</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K08"/>
+                                <correct identifier="K08"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE_2"/>
+                                <correct identifier="RESPONSE_2"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K08" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-9" required="false" fixed="false" href="../../items/i5fd7348ca532610a245df3a0ce01eee/qti.xml" category="G" adaptive="false" timeDependent="false" title="I_09" label="I_09">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="K09" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>C</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>1</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K09"/>
+                                <correct identifier="K09"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE_1"/>
+                                <correct identifier="RESPONSE_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K09" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-10" required="false" fixed="false" href="../../items/i5fd7348e601d9103d8fdd8715f274e4/qti.xml" category="H" adaptive="false" timeDependent="false" title="I_10" label="I_10">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <responseDeclaration identifier="K10" cardinality="multiple" baseType="directedPair">
+                    <correctResponse>
+                        <value>A G5</value>
+                        <value>B G2</value>
+                        <value>C G1</value>
+                        <value>D G3</value>
+                        <value>E G6</value>
+                        <value>F G4</value>
+                    </correctResponse>
+                    <mapping defaultValue="0">
+                        <mapEntry mapKey="A G5" mappedValue="1" caseSensitive="true"/>
+                        <mapEntry mapKey="B G2" mappedValue="1" caseSensitive="true"/>
+                        <mapEntry mapKey="C G1" mappedValue="1" caseSensitive="true"/>
+                        <mapEntry mapKey="D G3" mappedValue="1" caseSensitive="true"/>
+                        <mapEntry mapKey="E G6" mappedValue="1" caseSensitive="true"/>
+                        <mapEntry mapKey="F G4" mappedValue="1" caseSensitive="true"/>
+                    </mapping>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="2"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="6"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>2</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE"/>
+                                <correct identifier="RESPONSE"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <not>
+                                <isNull>
+                                    <variable identifier="K10"/>
+                                </isNull>
+                            </not>
+                            <setOutcomeValue identifier="CSCORE">
+                                <sum>
+                                    <variable identifier="CSCORE"/>
+                                    <mapResponse identifier="K10"/>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">6</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">2</baseValue>
+                            </setOutcomeValue>
+                        </responseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">5</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">1</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">4</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">1</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">3</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">1</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">2</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">0</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">1</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">0</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">0</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">0</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K10" minConstraint="0" maxConstraint="0">
+                    <associationValidityConstraint identifier="A" minConstraint="0" maxConstraint="1"/>
+                    <associationValidityConstraint identifier="B" minConstraint="0" maxConstraint="1"/>
+                    <associationValidityConstraint identifier="C" minConstraint="0" maxConstraint="1"/>
+                    <associationValidityConstraint identifier="D" minConstraint="0" maxConstraint="1"/>
+                    <associationValidityConstraint identifier="E" minConstraint="0" maxConstraint="1"/>
+                    <associationValidityConstraint identifier="F" minConstraint="0" maxConstraint="1"/>
+                </responseValidityConstraint>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-11" required="false" fixed="false" href="../../items/i5fd734902bb1b1018ea3f5b0de68b68/qti.xml" category="I" adaptive="false" timeDependent="false" title="I_11" label="I_11">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <responseDeclaration identifier="K11" cardinality="multiple" baseType="directedPair">
+                    <correctResponse>
+                        <value>A G1</value>
+                        <value>B G2</value>
+                        <value>C G3</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="1"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>1</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE"/>
+                                <correct identifier="RESPONSE"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K11"/>
+                                <correct identifier="K11"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K11" minConstraint="0" maxConstraint="0">
+                    <associationValidityConstraint identifier="B" minConstraint="0" maxConstraint="0"/>
+                    <associationValidityConstraint identifier="C" minConstraint="0" maxConstraint="0"/>
+                    <associationValidityConstraint identifier="A" minConstraint="0" maxConstraint="0"/>
+                </responseValidityConstraint>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-12" required="false" fixed="false" href="../../items/i5fd73491ce6141067e29178827aa8d8/qti.xml" category="x-tao-scoring-iv-LKL" adaptive="false" timeDependent="false" title="I_12" label="I_12">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <responseDeclaration identifier="K12" cardinality="single" baseType="string"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>1</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <outcomeDeclaration identifier="MANUAL_SCORE" cardinality="single" baseType="float" interpretation="TAŠKAI" normalMaximum="1" normalMinimum="0" externalScored="human"/>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K12"/>
+                                <correct identifier="K12"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE_1"/>
+                                <correct identifier="RESPONSE_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K12" minConstraint="0" maxConstraint="0"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-13" required="false" fixed="false" href="../../items/i5fd73493800bc109209cb332f45ca1b/qti.xml" category="J" adaptive="false" timeDependent="false" title="I_13" label="I_13">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <responseDeclaration identifier="K13_1" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>A</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <responseDeclaration identifier="K13_2" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>A2</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <responseDeclaration identifier="K13_3" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>B3</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <responseDeclaration identifier="K13_4" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>A4</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <responseDeclaration identifier="K13_5" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>B5</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <responseDeclaration identifier="K13_6" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>A6</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <responseDeclaration identifier="K13_7" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>B7</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <responseDeclaration identifier="K13_8" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>B8</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <responseDeclaration identifier="K13_9" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>B9</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="3"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="9"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>3</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE"/>
+                                <correct identifier="RESPONSE"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K13_1"/>
+                                <correct identifier="K13_1"/>
+                            </match>
+                            <setOutcomeValue identifier="CSCORE">
+                                <sum>
+                                    <variable identifier="CSCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K13_2"/>
+                                <correct identifier="K13_2"/>
+                            </match>
+                            <setOutcomeValue identifier="CSCORE">
+                                <sum>
+                                    <variable identifier="CSCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K13_3"/>
+                                <correct identifier="K13_3"/>
+                            </match>
+                            <setOutcomeValue identifier="CSCORE">
+                                <sum>
+                                    <variable identifier="CSCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K13_4"/>
+                                <correct identifier="K13_4"/>
+                            </match>
+                            <setOutcomeValue identifier="CSCORE">
+                                <sum>
+                                    <variable identifier="CSCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K13_5"/>
+                                <correct identifier="K13_5"/>
+                            </match>
+                            <setOutcomeValue identifier="CSCORE">
+                                <sum>
+                                    <variable identifier="CSCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K13_6"/>
+                                <correct identifier="K13_6"/>
+                            </match>
+                            <setOutcomeValue identifier="CSCORE">
+                                <sum>
+                                    <variable identifier="CSCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K13_7"/>
+                                <correct identifier="K13_7"/>
+                            </match>
+                            <setOutcomeValue identifier="CSCORE">
+                                <sum>
+                                    <variable identifier="CSCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K13_8"/>
+                                <correct identifier="K13_8"/>
+                            </match>
+                            <setOutcomeValue identifier="CSCORE">
+                                <sum>
+                                    <variable identifier="CSCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K13_9"/>
+                                <correct identifier="K13_9"/>
+                            </match>
+                            <setOutcomeValue identifier="CSCORE">
+                                <sum>
+                                    <variable identifier="CSCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">9</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">3</baseValue>
+                            </setOutcomeValue>
+                        </responseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">8</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">2</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">7</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">2</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">6</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">2</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">5</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">1</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">4</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">1</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">3</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">1</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">2</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">0</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">1</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">0</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                        <responseElseIf>
+                            <equal toleranceMode="exact">
+                                <variable identifier="CSCORE"/>
+                                <baseValue baseType="integer">0</baseValue>
+                            </equal>
+                            <setOutcomeValue identifier="SCORE">
+                                <baseValue baseType="integer">0</baseValue>
+                            </setOutcomeValue>
+                        </responseElseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K13_1" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K13_2" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K13_3" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K13_4" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K13_5" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K13_6" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K13_7" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K13_8" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K13_9" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-14" required="false" fixed="false" href="../../items/i5fd73495355e4109e457ac957029711/qti.xml" category="K" adaptive="false" timeDependent="false" title="I_14" label="I_14">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="K14" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>C</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <responseDeclaration identifier="RESPONSE_2" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>1</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K14"/>
+                                <correct identifier="K14"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE_2"/>
+                                <correct identifier="RESPONSE_2"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K14" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-15" required="false" fixed="false" href="../../items/i5fd73496d87fc10791f8c35ac76733d/qti.xml" category="L" adaptive="false" timeDependent="false" title="I_15" label="I_15">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="K15" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>B</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>1</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K15"/>
+                                <correct identifier="K15"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE_1"/>
+                                <correct identifier="RESPONSE_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K15" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-16" required="false" fixed="false" href="../../items/i5fd7349889b5a10868abee58cc94ff3/qti.xml" category="M" adaptive="false" timeDependent="false" title="I_16" label="I_16">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <responseDeclaration identifier="K16" cardinality="multiple" baseType="directedPair">
+                    <correctResponse>
+                        <value>A G2</value>
+                        <value>B G1</value>
+                        <value>C G3</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="1"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>1</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE"/>
+                                <correct identifier="RESPONSE"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K16"/>
+                                <correct identifier="K16"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K16" minConstraint="0" maxConstraint="0">
+                    <associationValidityConstraint identifier="A" minConstraint="0" maxConstraint="0"/>
+                    <associationValidityConstraint identifier="B" minConstraint="0" maxConstraint="0"/>
+                    <associationValidityConstraint identifier="C" minConstraint="0" maxConstraint="0"/>
+                </responseValidityConstraint>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-17" required="false" fixed="false" href="../../items/i5fd7349a5584f107f4ffe2ff4272c7e/qti.xml" category="x-tao-scoring-iv-LKL" adaptive="false" timeDependent="false" title="I_17" label="I_17">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <responseDeclaration identifier="K17_2" cardinality="single" baseType="string"/>
+                <responseDeclaration identifier="K17_1" cardinality="single" baseType="string"/>
+                <responseDeclaration identifier="K17_3" cardinality="single" baseType="string"/>
+                <responseDeclaration identifier="K17_4" cardinality="single" baseType="string"/>
+                <responseDeclaration identifier="K17_6" cardinality="single" baseType="string"/>
+                <responseDeclaration identifier="K17_5" cardinality="single" baseType="string"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>4</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <outcomeDeclaration identifier="MANUAL_SCORE" cardinality="single" baseType="float" interpretation="TAŠKAI" normalMaximum="4" normalMinimum="0" externalScored="human"/>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE"/>
+                                <correct identifier="RESPONSE"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K17_1"/>
+                                <correct identifier="K17_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K17_2"/>
+                                <correct identifier="K17_2"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K17_3"/>
+                                <correct identifier="K17_3"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K17_4"/>
+                                <correct identifier="K17_4"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K17_5"/>
+                                <correct identifier="K17_5"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K17_6"/>
+                                <correct identifier="K17_6"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K17_1" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K17_2" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K17_3" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K17_4" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K17_5" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K17_6" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-18" required="false" fixed="false" href="../../items/i5fd7349c01d0d10d0f641d3bbf900a7/qti.xml" category="N" adaptive="false" timeDependent="false" title="I_18" label="I_18">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="K18" cardinality="single" baseType="identifier">
+                    <correctResponse>
+                        <value>A</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>1</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K18"/>
+                                <correct identifier="K18"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE_1"/>
+                                <correct identifier="RESPONSE_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K18" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+        </assessmentSection>
+        <assessmentSection identifier="assessmentSection-4" required="false" fixed="false" title="Teksto kūrimo užduotis" visible="true" keepTogether="true">
+            <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+            <timeLimits allowLateSubmission="false"/>
+            <assessmentItemRef identifier="INFO_Rasymas" required="false" fixed="false" href="../../items/i5fd7349da763e105d967ff8ccd833a5/qti.xml" adaptive="false" timeDependent="false" title="INFO_Rasymas" label="INFO_Rasymas">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>0</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-19" required="false" fixed="false" href="../../items/i5fd7349f5aef4101c5a9c68ae6849c3/qti.xml" category="x-tao-scoring-iv-LKL" adaptive="false" timeDependent="false" title="I_19" label="I_19">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="K19_3" cardinality="single" baseType="string"/>
+                <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <responseDeclaration identifier="K19_1" cardinality="single" baseType="string"/>
+                <responseDeclaration identifier="K19_2" cardinality="single" baseType="string"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>7</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <outcomeDeclaration identifier="MANUAL_SCORE_1" cardinality="single" baseType="float" interpretation="Užduoties supratimas" normalMaximum="1" normalMinimum="0" externalScored="human"/>
+                <outcomeDeclaration identifier="MANUAL_SCORE_2" cardinality="single" baseType="float" interpretation="Rašymo aspekto pasirinkimas ir originali plėtotė " normalMaximum="3" normalMinimum="0" externalScored="human"/>
+                <outcomeDeclaration identifier="MANUAL_SCORE_3" cardinality="single" baseType="float" interpretation="Kalbinės raiškos taisyklingumas ir įtaigumas" normalMaximum="2" normalMinimum="0" externalScored="human"/>
+                <outcomeDeclaration identifier="MANUAL_SCORE_4" cardinality="single" baseType="float" interpretation="Raštingumas" normalMaximum="1" normalMinimum="0" externalScored="human"/>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE_1"/>
+                                <correct identifier="RESPONSE_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K19_1"/>
+                                <correct identifier="K19_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K19_2"/>
+                                <correct identifier="K19_2"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K19_3"/>
+                                <correct identifier="K19_3"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K19_1" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K19_2" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K19_3" minConstraint="0" maxConstraint="0"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-20" required="false" fixed="false" href="../../items/i5fd734a10ade21086701b16baa0fa0a/qti.xml" category="x-tao-scoring-iv-LKL" adaptive="false" timeDependent="false" title="I_20" label="I_20">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="K20_2" cardinality="single" baseType="string"/>
+                <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <responseDeclaration identifier="K20_1" cardinality="single" baseType="string"/>
+                <responseDeclaration identifier="RESPONSE_4" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>7</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <outcomeDeclaration identifier="MANUAL_SCORE_1" cardinality="single" baseType="float" interpretation="Užduoties supratimas " normalMaximum="1" normalMinimum="0" externalScored="human"/>
+                <outcomeDeclaration identifier="MANUAL_SCORE_2" cardinality="single" baseType="float" interpretation="Rašymo aspekto pasirinkimas ir originali plėtotė " normalMaximum="3" normalMinimum="0" externalScored="human"/>
+                <outcomeDeclaration identifier="MANUAL_SCORE_3" cardinality="single" baseType="float" interpretation="Kalbinės raiškos taisyklingumas ir įtaigumas" normalMaximum="2" normalMinimum="0" externalScored="human"/>
+                <outcomeDeclaration identifier="MANUAL_SCORE_4" cardinality="single" baseType="float" interpretation="Raštingumas " normalMaximum="1" normalMinimum="0" externalScored="human"/>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE_1"/>
+                                <correct identifier="RESPONSE_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE_4"/>
+                                <correct identifier="RESPONSE_4"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K20_1"/>
+                                <correct identifier="K20_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K20_2"/>
+                                <correct identifier="K20_2"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K20_1" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K20_2" minConstraint="0" maxConstraint="0"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-21" required="false" fixed="false" href="../../items/i5fd734a2abb7210b017de95e773a9f8/qti.xml" category="x-tao-scoring-iv-LKL" adaptive="false" timeDependent="false" title="I_20" label="I_21">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="K21_3" cardinality="single" baseType="string"/>
+                <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="boolean">
+                    <defaultValue>
+                        <value>true</value>
+                    </defaultValue>
+                </responseDeclaration>
+                <responseDeclaration identifier="K21_1" cardinality="single" baseType="string"/>
+                <responseDeclaration identifier="K21_2" cardinality="single" baseType="string"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>7</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <outcomeDeclaration identifier="MANUAL_SCORE_1" cardinality="single" baseType="float" interpretation="Užduoties supratimas" normalMaximum="1" normalMinimum="0" externalScored="human"/>
+                <outcomeDeclaration identifier="MANUAL_SCORE_2" cardinality="single" baseType="float" interpretation="Rašymo aspekto pasirinkimas ir originali plėtotė " normalMaximum="3" normalMinimum="0" externalScored="human"/>
+                <outcomeDeclaration identifier="MANUAL_SCORE_3" cardinality="single" baseType="float" interpretation="Kalbinės raiškos taisyklingumas ir įtaigumas " normalMaximum="2" normalMinimum="0" externalScored="human"/>
+                <outcomeDeclaration identifier="MANUAL_SCORE_4" cardinality="single" baseType="float" interpretation="Raštingumas " normalMaximum="1" normalMinimum="0" externalScored="human"/>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="RESPONSE_1"/>
+                                <correct identifier="RESPONSE_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K21_1"/>
+                                <correct identifier="K21_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K21_2"/>
+                                <correct identifier="K21_2"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K21_3"/>
+                                <correct identifier="K21_3"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K21_1" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K21_2" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K21_3" minConstraint="0" maxConstraint="0"/>
+            </assessmentItemRef>
+        </assessmentSection>
+        <assessmentSection identifier="assessmentSection-5" required="false" fixed="false" title="Refleksija " visible="true" keepTogether="true">
+            <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+            <timeLimits allowLateSubmission="false"/>
+            <assessmentItemRef identifier="item-22" required="false" fixed="false" href="../../items/i5fd734a4561ca102efd89cfe4ab179b/qti.xml" adaptive="false" timeDependent="false" title="I_22" label="I_22">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="K22_1" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K22_2" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K22_3" cardinality="single" baseType="identifier"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>0</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K22_1"/>
+                                <correct identifier="K22_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K22_2"/>
+                                <correct identifier="K22_2"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K22_3"/>
+                                <correct identifier="K22_3"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K22_1" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K22_2" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K22_3" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-23" required="false" fixed="false" href="../../items/i5fd734a607d64106da5025e7557b926/qti.xml" adaptive="false" timeDependent="false" title="I_23" label="I_23">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <responseDeclaration identifier="K23" cardinality="single" baseType="identifier"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>0</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K23"/>
+                                <correct identifier="K23"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K23" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-24" required="false" fixed="false" href="../../items/i5fd734a7a2d22102891b02ced62ca58/qti.xml" adaptive="false" timeDependent="false" title="I_24" label="I_24">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <responseDeclaration identifier="K24_1" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K24_2" cardinality="single" baseType="identifier"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>0</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K24_1"/>
+                                <correct identifier="K24_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K24_2"/>
+                                <correct identifier="K24_2"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K24_1" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K24_2" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-25" required="false" fixed="false" href="../../items/i5fd734a94fb4710726ccdca645e4bd4/qti.xml" adaptive="false" timeDependent="false" title="I_25" label="I_25">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <responseDeclaration identifier="K25_1" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K25_2" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K25_3" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K25_4" cardinality="single" baseType="identifier"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>0</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K25_1"/>
+                                <correct identifier="K25_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K25_2"/>
+                                <correct identifier="K25_2"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K25_3"/>
+                                <correct identifier="K25_3"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K25_4"/>
+                                <correct identifier="K25_4"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K25_1" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K25_2" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K25_3" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K25_4" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-26" required="false" fixed="false" href="../../items/i5fd734aaedc1610c9afff6520126daf/qti.xml" adaptive="false" timeDependent="false" title="I_26" label="I_26">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <responseDeclaration identifier="K26_1" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K26_2" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K26_4" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K26_3" cardinality="single" baseType="identifier"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>0</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K26_1"/>
+                                <correct identifier="K26_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K26_2"/>
+                                <correct identifier="K26_2"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K26_3"/>
+                                <correct identifier="K26_3"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K26_4"/>
+                                <correct identifier="K26_4"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K26_1" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K26_2" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K26_3" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K26_4" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-27" required="false" fixed="false" href="../../items/i5fd734ac96edd10a7de7589237719bc/qti.xml" adaptive="false" timeDependent="false" title="I_27" label="I_27">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <responseDeclaration identifier="K27_1" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K27_2" cardinality="single" baseType="identifier"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>0</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K27_1"/>
+                                <correct identifier="K27_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K27_2"/>
+                                <correct identifier="K27_2"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K27_1" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K27_2" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-28" required="false" fixed="false" href="../../items/i5fd734ae5f8bc1062423d54eeb22c50/qti.xml" adaptive="false" timeDependent="false" title="I_28" label="I_28">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="K28_1" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K28_2" cardinality="single" baseType="identifier"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>0</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K28_1"/>
+                                <correct identifier="K28_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K28_2"/>
+                                <correct identifier="K28_2"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K28_1" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K28_2" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-29" required="false" fixed="false" href="../../items/i5fd734b0073141030303bd3a7473e2d/qti.xml" adaptive="false" timeDependent="false" title="I_29" label="I_29 ">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="K29_2" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K29_3" cardinality="single" baseType="identifier"/>
+                <responseDeclaration identifier="K29_1" cardinality="single" baseType="identifier"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="CSCORE" cardinality="single" baseType="float" normalMaximum="0" normalMinimum="0"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>0</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K29_1"/>
+                                <correct identifier="K29_1"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K29_2"/>
+                                <correct identifier="K29_2"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                    <responseCondition>
+                        <responseIf>
+                            <match>
+                                <variable identifier="K29_3"/>
+                                <correct identifier="K29_3"/>
+                            </match>
+                            <setOutcomeValue identifier="SCORE">
+                                <sum>
+                                    <variable identifier="SCORE"/>
+                                    <baseValue baseType="integer">1</baseValue>
+                                </sum>
+                            </setOutcomeValue>
+                        </responseIf>
+                    </responseCondition>
+                </responseProcessing>
+                <responseValidityConstraint responseIdentifier="K29_1" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K29_2" minConstraint="0" maxConstraint="1"/>
+                <responseValidityConstraint responseIdentifier="K29_3" minConstraint="0" maxConstraint="1"/>
+            </assessmentItemRef>
+        </assessmentSection>
+    </testPart>
+    <testPart identifier="TestoAtsakymai" navigationMode="linear" submissionMode="individual">
+        <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="false" validateResponses="false"/>
+        <timeLimits allowLateSubmission="false"/>
+        <assessmentSection identifier="TestEnd" required="false" fixed="false" title="TestEnd" visible="false" keepTogether="true">
+            <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="false" validateResponses="false"/>
+            <timeLimits allowLateSubmission="false"/>
+            <assessmentItemRef identifier="INFO_END" required="false" fixed="false" href="../../items/i5fd734b1a328e10dcf5e59d4ddbb25a/qti.xml" adaptive="false" timeDependent="false" title="INFO_END" label="INFO_END">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="false" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseProcessing/>
+            </assessmentItemRef>
+        </assessmentSection>
+        <assessmentSection identifier="TestResults" required="false" fixed="false" title="Results" visible="false" keepTogether="true">
+            <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="false" validateResponses="false"/>
+            <timeLimits allowLateSubmission="false"/>
+            <rubricBlock view="candidate">
+                <h1>
+                    <strong>Viso testo taškų skaičius – 33</strong>
+                </h1>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <h2>Automatiškai vertinamų testo taškų skaičius – 21.</h2>
+                    <h2 class="txt-jty"><strong>Prieštekstinės užduotys taškais nevertinamos</strong>: jomis siekiama aktualizuoti skaitytojo asmenines literatūrines patirtis ir sužadinti susidomėjimą užduotyje pateikiamo kūrinio kontekstu ir pačiu tekstu. </h2>
+                    <h2><br/><strong>Refleksijos užduotys irgi nevertinamos</strong>: jomis skatinamas besimokančiųjų  siekis analizuoti savo dalykines nuostatas ir tikimasi išanalizavus atsakymus  patobulinti lietuvių kalbos ir literatūros ugdymo(si) procesą. </h2>
+                    <h2><br/>
+                        Surinkta taškų –  
+                        <printedVariable identifier="SCORE_TOTAL" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                         iš 21</h2>
+                    <h2/>
+                    <h2/>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <h3 class="txt-jty">PASTABA!<br/>
+                    Kai kurios užduotys negali būti automatiškai įvertintos (pvz., užduotys, kuriose reikia parašyti suformuluotą savo atsakymą),  todėl jų rezultatai neįtraukiami į čia pateiktų taškų sumą.</h3>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <h2>
+                    <strong>GRĮŽTAMASIS RYŠYS </strong>
+                </h2>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <h2 class="txt-jty"><strong>PRIEŠTEKSTINĖ UŽDUOTIS</strong><br/><br/><em>Prisiminkite savo potyrius skaitant Maironio poeziją ir įvertinkite pateiktų grupių eilėraščius pasirinkdami tinkamiausius apibūdinimus.</em><br/><br/>
+                        Pateikiant prieštekstinę užduotį, buvo siekiama sudaryti Jums galimybę sąmoningai apmąstyti savo individualų santykį su Maironio poezija atkreipiant dėmesį į skirtingas eilėraščių grupes.</h2>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <h2>
+                    <strong>LITERATŪROS ISTORIJOS UŽDUOTYS</strong>
+                </h2>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <div>
+                        <em>Kuriame žurnale buvo išspausdinti pirmieji Maironio eilėraščiai? Pažymėkite teisingą atsakymą. </em>
+                    </div>
+                    <div>
+                        <em>Surinkta taškų –  </em>
+                        <printedVariable identifier="SCORE_CATEGORY_A" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                        <em> iš </em>
+                        <printedVariable identifier="SCORE_CATEGORY_MAX_A" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                    </div>
+                    <div><br/><br/>
+                        Jei gavote <strong>1 tašką</strong>, atsakėte teisingai, žinote svarbiausius Maironio kūrybos kultūrinio konteksto faktus. </div>
+                    <div>Jei gavote <strong>0 taškų</strong>, reikėtų įgyti daugiau žinių apie Maironio kūrybos  kultūrinį kontekstą. </div>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <div class="txt-jty">
+                        <em>Nurodykite, kur buvo pirmą kartą išspausdintas Maironio poezijos rinkinys „Pavasario balsai“, ir paaiškinkite, kodėl ten.</em>
+                    </div>
+                    <div class="txt-jty">
+                        <em>Surinkta taškų –  </em>
+                        <printedVariable identifier="SCORE_CATEGORY_B" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                        <em> iš </em>
+                        <printedVariable identifier="SCORE_CATEGORY_MAX_B" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                    </div>
+                    <div class="txt-jty"><br/><br/>
+                        Jei gavote <strong>2 taškus</strong>, atsakėte teisingai, žinote Maironio kūrybos kultūrinį ir istorinį kontekstą.<br/>
+                        Jei gavote <strong>1 tašką</strong>, atsakėte iš dalies teisingai, turėtumėte tiksliau žinoti faktus apie pirmąjį „Pavasario balsų“ leidimą.</div>
+                    <div class="txt-jty">Jei gavote <strong>0 taškų</strong>, reikėtų įgyti daugiau žinių apie Maironio kūrybos  kultūrinį ir istorinį kontekstą.</div>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <div>
+                        <em>Kuriai literatūros tradicijai priskiriama Maironio poezija? </em>
+                    </div>
+                    <div>
+                        <i>Surinkta taškų –  </i>
+                        <printedVariable identifier="SCORE_CATEGORY_C" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                        <i> iš </i>
+                        <printedVariable identifier="SCORE_CATEGORY_MAX_C" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                        <p><br/><br/>
+                            Jei gavote <strong>1 tašką</strong>, atsakėte teisingai,  žinote, kuriai literatūros tradicijai priskiriama Maironio poezija. <br/>
+                            Jei gavote <strong>0 taškų</strong>, reikėtų įgyti daugiau žinių apie Maironio kūrybos  kultūrinį kontekstą.</p>
+                    </div>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <div>
+                        <em>Pažymėkite Maironio poezijai būdingas ypatybes.</em>
+                    </div>
+                    <div>
+                        <em>Surinkta taškų –  </em>
+                        <printedVariable identifier="SCORE_CATEGORY_D" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                        <em>iš </em>
+                        <printedVariable identifier="SCORE_CATEGORY_MAX_D" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                    </div>
+                    <div><br/><br/>
+                        Jei gavote <strong>3 taškus</strong>, atsakėte teisingai,  gerai žinote  Maironio romantinės kūrybos ypatybes. </div>
+                    <div>Jei gavote <strong>2 taškus</strong>, atsakėte iš dalies teisingai, reikėtų išsamiau žinoti Maironio romantinės kūrybos ypatybes. </div>
+                    <div>Jei gavote <strong>1 tašką</strong>, atsakėte silpnai, turėtumėte išsamiau susipažinti su Maironio poezija.</div>
+                    <div>
+                        <p>Jei gavote<strong> 0 taškų</strong>, reikėtų daugiau skaityti Maironio eilėraščių ir juos analizuoti įvairiais aspektais. </p>
+                    </div>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <h2>
+                    <strong>TEKSTO ANALIZĖS UŽDUOTYS</strong>
+                </h2>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <p class="txt-jty">
+                        <em>Įsigilinę į eilėraščio „Nebeužtvenksi upės“ pavadinimo žodžių gramatinės ir leksinės vartosenos reikšmes pažymėkite tinkamus teiginius.<br/>
+                            Surinkta taškų –  </em>
+                        <printedVariable identifier="SCORE_CATEGORY_E" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                        <em> iš  </em>
+                        <printedVariable identifier="SCORE_CATEGORY_MAX_E" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                    </p>
+                    <p class="txt-jty"><br/><br/>
+                        Jei gavote <strong>2 taškus</strong>, atsakėte teisingai,  gebate paaiškinti eilėraščio pavadinimo žodžių reikšmes, tinkamai taikydami gramatikos ir leksikos žinias. <br/>
+                        Jei gavote <strong>1 tašką</strong>, atsakėte iš dalies teisingai, reikėtų atidžiau paanalizuoti kai kurias eilėraščio pavadinimo žodžių gramatinės ar leksinės  vartosenos reikšmes. <br/>
+                        Jei gavote <strong>0 taškų</strong>, reikėtų pasikartoti  gramatikos ir leksikos žinias, mokytis jas taikyti aiškinantis eilėraščio pavadinimo žodžių reikšmes.\</p>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <div>
+                        <div>
+                            <em>Kokia šio eilėraščio tema? </em>
+                        </div>
+                        <div>
+                            <em>Surinkta taškų –  </em>
+                            <printedVariable identifier="SCORE_CATEGORY_F" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                            <em>  iš  </em>
+                            <printedVariable identifier="SCORE_CATEGORY_MAX_F" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                        </div>
+                        <div><br/><br/>
+                            Jei gavote <strong>1 tašką</strong>, atsakėte teisingai,  gebate atpažinti eilėraščio temą.  </div>
+                        <div>Jei gavote <strong>0 taškų</strong>, reikėtų atidžiau skaityti tekstą ir aiškintis, apie  ką jame kalbama. </div>
+                    </div>
+                    <div/>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <div>
+                        <div>
+                            <em>Apie kokį Lietuvos istorinį laikotarpį kalbama šiame eilėraštyje? <br/>
+                                Surinkta taškų –  </em>
+                            <printedVariable identifier="SCORE_CATEGORY_G" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                            <em>  iš  </em>
+                            <printedVariable identifier="SCORE_CATEGORY_MAX_G" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                        </div>
+                        <div><br/><br/>
+                            Jei gavote <strong>1 tašką</strong>, atsakėte teisingai, gebate atpažinti eilėraštyje vaizduojamą istorinį laikotarpį. </div>
+                        <div>Jei gavote <strong>0 taškų</strong>, reikėtų įgyti daugiau istorijos žinių apie Maironio gyvenamąjį laikotarpį. </div>
+                    </div>
+                    <div/>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <p class="txt-jty">
+                        <em>Pasekite eilėraščio kalbančiojo santykį su skirtingais adresatais ir sudėliokite teiginius tinkama seka nuo I iki VI posmo.  <br/>
+                            Surinkta taškų –  </em>
+                        <printedVariable identifier="SCORE_CATEGORY_H" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                        <em> iš  </em>
+                        <printedVariable identifier="SCORE_CATEGORY_MAX_H" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                    </p>
+                    <p class="txt-jty"><br/><br/>
+                        Jei gavote<strong> 2 taškus</strong>, puikiai suprantate poezijos kūrinyje vaizduojamą komunikacinę situaciją. <br/>
+                        Jei gavote <strong>1 tašką</strong>, kūrinyje vaizduojamą komunikacinę situaciją supratote iš dalies, reikėtų atidžiau skaityti tekstą ir sekti, kas ir kam kalba. <br/>
+                        Jei gavote <strong>0 taškų</strong>, reikėtų mokytis atpažinti kalbantįjį ir skirtingus adresatus, atidžiau skaityti tekstą ir stebėti, kaip keičiasi adresatai ir kalbančiojo santykis su jais.</p>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <div>
+                        <div class="txt-jty">
+                            <em>Sekdami kalbančiojo minčių ir emocijų slinktį įsivaizduokite jo poetinių išgyvenimų kreivę. Apibūdintiems eilėraščio vyksmo etapams parinkite tinkamas literatūros teorijos sąvokas. <br/>
+                                Surinkta taškų –  </em>
+                            <printedVariable identifier="SCORE_CATEGORY_I" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                            <em>  iš </em>
+                            <printedVariable identifier="SCORE_CATEGORY_MAX_I" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                        </div>
+                        <div class="txt-jty"><br/><br/>
+                            Jei gavote <strong>1 tašką</strong>, užduotį atlikote tinkamai, gebate atpažinti eilėraščio vyksmo etapus, parinkote jiems  tinkamas literatūros teorijos sąvokas. </div>
+                        <div class="txt-jty">Jei gavote <strong>0 taškų</strong>, reikėtų mokytis atpažinti eilėraščio vyksmo etapus, suprasti jiems įvardyti vartojamas literatūros teorijos sąvokas.</div>
+                    </div>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <div>
+                        <div class="txt-jty">
+                            <em>Būsimos permainos ir priešinimasis joms eilėraštyje atskleidžiami perkeltinės reikšmės vaizdais. Suskirstykite juos pagal reikšmę.<br/>
+                                Surinkta taškų –  </em>
+                            <printedVariable identifier="SCORE_CATEGORY_J" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                            <em>iš </em>
+                            <printedVariable identifier="SCORE_CATEGORY_MAX_J" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                        </div>
+                        <div class="txt-jty"><br/><br/>
+                            Jei gavote <strong>3 taškus</strong>, atsakėte tinkamai, suprantate perkeltines poetinių įvaizdžių reikšmes, gebate tinkamai juos grupuoti. </div>
+                        <div class="txt-jty">Jei gavote<strong> 2 taškus</strong>, atsakėte iš dalies tinkamai, reikėtų atidžiau paanalizuoti kai kurių  poetinių įvaizdžių perkeltines reikšmes, kad tinkamai juos sugrupuotumėte. </div>
+                        <div class="txt-jty">Jei gavote <strong>1 tašką</strong>, atsakėte silpnai, didesnės dalies  poetinių įvaizdžių reikšmių nesupratote, todėl reikėtų atidžiau skaityti tekstą ir aiškintis šių įvaizdžių reikšmes viso eilėraščio kontekste. </div>
+                        <div class="txt-jty">Jei gavote <strong>0 taškų</strong>, reikėtų mokytis atpažinti perkeltinę reikšmę turinčius poetinius įvaizdžius, aiškintis jų reikšmes viso eilėraščio kontekste. </div>
+                    </div>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <div>
+                        <div class="txt-jty">
+                            <em>Kokios tautinės vertybės akcentuojamos eilėraštyje? Parinkite jas įvardijančią citatą. <br/>
+                                Surinkta taškų –  </em>
+                            <printedVariable identifier="SCORE_CATEGORY_K" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                            <em> iš </em>
+                            <printedVariable identifier="SCORE_CATEGORY_MAX_K" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                        </div>
+                        <div class="txt-jty"><br/><br/>
+                            Jei gavote <strong>1 tašką</strong>, atsakėte teisingai, gebate rasti tekste tiesiogiai pasakytus dalykus (įvardytas vertybes).  </div>
+                        <div class="txt-jty">Jei gavote <strong>0 taškų</strong>, turite ugdytis atidaus skaitymo įgūdžius, kad  rastumėte tekste tiesiogiai pasakytus dalykus (įvardytas vertybes). </div>
+                    </div>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <div>
+                        <div>
+                            <em>Kuris senosios Lietuvos literatūros autorius įvardijo tas pačias tautines vertybes, kurias nurodėte 7.1 užduotyje?<br/>
+                                Surinkta taškų –  </em>
+                            <printedVariable identifier="SCORE_CATEGORY_L" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                            <em> iš </em>
+                            <printedVariable identifier="SCORE_CATEGORY_MAX_L" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                        </div>
+                        <div><br/><br/>
+                            Jei gavote <strong>1 tašką</strong>, atsakėte teisingai, atpažįstate autorius, kuriuos sieja tos pačios idėjos. </div>
+                        <div>Jei gavote <strong>0 taškų</strong>, reikėtų prisiminti Lietuvos kultūros epochų būdingus bruožus ir kūrėjus, jų skelbiamas idėjas.</div>
+                    </div>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <div>
+                        <div class="txt-jty">
+                            <em>Apgalvoję eilėraščio prasmes parinkite pateiktiems teiginiams tinkamus teorinius apibūdinimus.  <br/>
+                                Surinkta taškų –  </em>
+                            <printedVariable identifier="SCORE_CATEGORY_M" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                            <em>iš </em>
+                            <printedVariable identifier="SCORE_CATEGORY_MAX_M" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                        </div>
+                        <div class="txt-jty"><br/><br/>
+                            Jei gavote <strong>1 tašką</strong>, atsakėte teisingai, suprantate eilėraščio prasmes ir gebate parinkti tinkamus jų teorinius apibūdinimus. </div>
+                        <div class="txt-jty">Jei gavote <strong>0 taškų</strong>, reikėtų mokytis suprasti eilėraščio prasmes ir išmokti jų teorinius apibūdinimus.</div>
+                    </div>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <div>
+                        <div>
+                            <em>Apmąstykite  perskaitytą Maironio eilėraštį kaip meninę visumą ir nuspręskite, koks galėtų būti šio eilėraščio tipas.</em>
+                        </div>
+                        <div>
+                            <em>Surinkta taškų –   </em>
+                            <printedVariable identifier="SCORE_CATEGORY_N" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                            <em>  iš </em>
+                            <printedVariable identifier="SCORE_CATEGORY_MAX_N" base="10" powerForm="false" delimiter=";" mappingIndicator="=" format="%2g"/>
+                        </div>
+                        <div><br/><br/>
+                            Jei gavote <strong>1 tašką</strong>, atsakėte teisingai, gebate atpažinti teksto (eilėraščio) tipą.  </div>
+                        <div>Jei gavote <strong>0 taškų</strong>,  reikėtų pasikartoti literatūros teorijos žinias ir mokytis jas pritaikyti atpažįstant teksto (eilėraščio) tipą. </div>
+                    </div>
+                </div>
+            </rubricBlock>
+            <rubricBlock view="candidate">
+                <div>
+                    <h2>
+                        <strong>1–8 pasirenkamieji teiginiai ir argumentai </strong>
+                    </h2>
+                    <div>Ugdomi mokėjimo mokytis ir socialinio sąmoningumo gebėjimai bei renkami duomenys apie mokinių požiūrį į pateikto darbo užduotis, kaupiamojo vertinimo perspektyvumą bei savidiagnostikos gebėjimus. </div>
+                </div>
+            </rubricBlock>
+            <assessmentItemRef identifier="INFO6" required="false" fixed="false" href="../../items/i5fd734b34a05a102f0d1f734c6cb012/qti.xml" adaptive="false" timeDependent="false" title="INFO6" label="INFO6">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="false" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseProcessing/>
+            </assessmentItemRef>
+        </assessmentSection>
+        <assessmentSection identifier="assessmentSection-2" required="false" fixed="false" title="Section 3" visible="false" keepTogether="true">
+            <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="false" validateResponses="false"/>
+        </assessmentSection>
+    </testPart>
+    <outcomeProcessing>
+        <setOutcomeValue identifier="SCORE_TOTAL">
+            <sum>
+                <testVariables variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_A">
+            <sum>
+                <testVariables includeCategory="A" variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_B">
+            <sum>
+                <testVariables includeCategory="B" variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_C">
+            <sum>
+                <testVariables includeCategory="C" variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_D">
+            <sum>
+                <testVariables includeCategory="D" variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_E">
+            <sum>
+                <testVariables includeCategory="E" variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_F">
+            <sum>
+                <testVariables includeCategory="F" variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_G">
+            <sum>
+                <testVariables includeCategory="G" variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_H">
+            <sum>
+                <testVariables includeCategory="H" variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_I">
+            <sum>
+                <testVariables includeCategory="I" variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_J">
+            <sum>
+                <testVariables includeCategory="J" variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_K">
+            <sum>
+                <testVariables includeCategory="K" variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_L">
+            <sum>
+                <testVariables includeCategory="L" variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_M">
+            <sum>
+                <testVariables includeCategory="M" variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_N">
+            <sum>
+                <testVariables includeCategory="N" variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_TOTAL_MAX">
+            <sum>
+                <testVariables variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_MAX_A">
+            <sum>
+                <testVariables includeCategory="A" variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_MAX_B">
+            <sum>
+                <testVariables includeCategory="B" variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_MAX_C">
+            <sum>
+                <testVariables includeCategory="C" variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_MAX_D">
+            <sum>
+                <testVariables includeCategory="D" variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_MAX_E">
+            <sum>
+                <testVariables includeCategory="E" variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_MAX_F">
+            <sum>
+                <testVariables includeCategory="F" variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_MAX_G">
+            <sum>
+                <testVariables includeCategory="G" variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_MAX_H">
+            <sum>
+                <testVariables includeCategory="H" variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_MAX_I">
+            <sum>
+                <testVariables includeCategory="I" variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_MAX_J">
+            <sum>
+                <testVariables includeCategory="J" variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_MAX_K">
+            <sum>
+                <testVariables includeCategory="K" variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_MAX_L">
+            <sum>
+                <testVariables includeCategory="L" variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_MAX_M">
+            <sum>
+                <testVariables includeCategory="M" variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_CATEGORY_MAX_N">
+            <sum>
+                <testVariables includeCategory="N" variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <outcomeCondition>
+            <outcomeIf>
+                <isNull>
+                    <variable identifier="SCORE_TOTAL_MAX"/>
+                </isNull>
+                <setOutcomeValue identifier="SCORE_RATIO">
+                    <baseValue baseType="float">0</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="SCORE_RATIO">
+                    <divide>
+                        <variable identifier="SCORE_TOTAL"/>
+                        <variable identifier="SCORE_TOTAL_MAX"/>
+                    </divide>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <setOutcomeValue identifier="PASS_ALL">
+            <gte>
+                <variable identifier="SCORE_RATIO"/>
+                <baseValue baseType="float">0.5</baseValue>
+            </gte>
+        </setOutcomeValue>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_ALL"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_ALL_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_ALL_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <setOutcomeValue identifier="PASS_CATEGORY_A">
+            <gte>
+                <variable identifier="SCORE_CATEGORY_A"/>
+                <baseValue baseType="integer">4</baseValue>
+            </gte>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_A2">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_A"/>
+                <baseValue baseType="integer">3</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_A22">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_A"/>
+                <baseValue baseType="integer">2</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_A3">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_A"/>
+                <baseValue baseType="integer">1</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_A4">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_A"/>
+                <baseValue baseType="integer">0</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_A4"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_A4_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElseIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_A3"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_A4_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElseIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_CATEGORY_A4_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_A22"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_A3_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_CATEGORY_A3_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_A2"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_A2_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_CATEGORY_A2_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_A"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_A_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_CATEGORY_A_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <setOutcomeValue identifier="PASS_CATEGORY_B">
+            <gte>
+                <variable identifier="SCORE_CATEGORY_B"/>
+                <baseValue baseType="integer">5</baseValue>
+            </gte>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_B2">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_B"/>
+                <baseValue baseType="integer">4</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_B22">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_B"/>
+                <baseValue baseType="integer">3</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_B3">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_B"/>
+                <baseValue baseType="integer">2</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_B32">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_B"/>
+                <baseValue baseType="integer">1</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_B4">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_B"/>
+                <baseValue baseType="integer">0</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_B4"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_B4_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElseIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_B32"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_B4_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElseIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_CATEGORY_B4_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_B22"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_B3_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElseIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_B3"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_B3_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElseIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_CATEGORY_B3_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_B2"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_B2_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_CATEGORY_B2_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_B"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_B_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_CATEGORY_B_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <setOutcomeValue identifier="PASS_CATEGORY_C">
+            <gte>
+                <variable identifier="SCORE_CATEGORY_C"/>
+                <baseValue baseType="integer">8</baseValue>
+            </gte>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_C2">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_C"/>
+                <baseValue baseType="integer">7</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_C22">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_C"/>
+                <baseValue baseType="integer">6</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_C23">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_C"/>
+                <baseValue baseType="integer">5</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_C3">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_C"/>
+                <baseValue baseType="integer">4</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_C32">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_C"/>
+                <baseValue baseType="integer">3</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_C4">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_C"/>
+                <baseValue baseType="integer">2</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_D">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_C"/>
+                <baseValue baseType="integer">1</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_C42">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_C"/>
+                <baseValue baseType="integer">0</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_D"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_C4_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElseIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_C42"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_C4_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElseIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_CATEGORY_C4_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_C3"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_C3_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElseIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_C32"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_C3_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElseIf>
+            <outcomeElseIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_C4"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_C3_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElseIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_CATEGORY_C3_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_C2"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_C2_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElseIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_C22"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_C2_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElseIf>
+            <outcomeElseIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_C23"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_C2_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElseIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_CATEGORY_C2_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_C"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_C_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_CATEGORY_C_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <setOutcomeValue identifier="PASS_CATEGORY_E">
+            <gte>
+                <variable identifier="SCORE_CATEGORY_E"/>
+                <baseValue baseType="integer">3</baseValue>
+            </gte>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_E2">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_E"/>
+                <baseValue baseType="integer">2</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_E22">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_E"/>
+                <baseValue baseType="integer">1</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="PASS_CATEGORY_E3">
+            <equal toleranceMode="exact">
+                <variable identifier="SCORE_CATEGORY_E"/>
+                <baseValue baseType="integer">0</baseValue>
+            </equal>
+        </setOutcomeValue>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_E3"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_E3_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElseIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_E22"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_E3_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElseIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_CATEGORY_E3_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_E2"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_E2_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_CATEGORY_E2_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+        <outcomeCondition>
+            <outcomeIf>
+                <match>
+                    <variable identifier="PASS_CATEGORY_E"/>
+                    <baseValue baseType="boolean">true</baseValue>
+                </match>
+                <setOutcomeValue identifier="PASS_CATEGORY_E_RENDERING">
+                    <baseValue baseType="identifier">passed</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="PASS_CATEGORY_E_RENDERING">
+                    <baseValue baseType="identifier">not_passed</baseValue>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+    </outcomeProcessing>
+</assessmentTest>

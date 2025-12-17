@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+-->
+
+<assessmentTest xmlns="http://www.imsglobal.org/xsd/imsqti_v2p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="Test3" title="Test 3" toolName="tao" toolVersion="2021.11" xsi:schemaLocation="http://www.imsglobal.org/xsd/imsqti_v2p2 http://www.taotesting.com/xsd/qticompact_v2p2.xsd">
+  <testPart identifier="testPart-1" navigationMode="linear" submissionMode="individual">
+    <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+    <timeLimits allowLateSubmission="false"/>
+    <assessmentSection identifier="assessmentSection-1" required="true" fixed="false" title="Section 1" visible="true" keepTogether="true">
+      <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+      <timeLimits allowLateSubmission="false"/>
+      <selection select="1" withReplacement="true"/>
+      <assessmentItemRef identifier="item-1" required="false" fixed="false" href="./item-1/item.json" category="x-tao-scoring-PCI" adaptive="false" timeDependent="false" title="000 PCI 1" label="000 PCI 1">
+        <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+        <timeLimits allowLateSubmission="false"/>
+        <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="boolean">
+          <defaultValue>
+            <value>true</value>
+          </defaultValue>
+        </responseDeclaration>
+        <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="string"/>
+        <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+        <outcomeDeclaration identifier="OUTCOME_1" cardinality="single" baseType="float" normalMaximum="1" normalMinimum="0" externalScored="human"/>
+        <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+          <defaultValue>
+            <value>1</value>
+          </defaultValue>
+        </outcomeDeclaration>
+        <responseProcessing>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE"/>
+                <correct identifier="RESPONSE"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE_1"/>
+                <correct identifier="RESPONSE_1"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+        </responseProcessing>
+        <responseValidityConstraint responseIdentifier="RESPONSE_1" minConstraint="0" maxConstraint="0"/>
+      </assessmentItemRef>
+      <assessmentItemRef identifier="item-3" required="false" fixed="false" href="./item-3/item.json" category="x-tao-scoring-PCI" adaptive="false" timeDependent="false" title="000 PCI 2" label="000 PCI 2">
+        <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+        <timeLimits allowLateSubmission="false"/>
+        <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="string"/>
+        <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="string"/>
+        <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+        <outcomeDeclaration identifier="OUTCOME_1" cardinality="single" baseType="float" normalMaximum="1" normalMinimum="0" externalScored="human"/>
+        <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+          <defaultValue>
+            <value>1</value>
+          </defaultValue>
+        </outcomeDeclaration>
+        <responseProcessing>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE"/>
+                <correct identifier="RESPONSE"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE_1"/>
+                <correct identifier="RESPONSE_1"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+        </responseProcessing>
+        <responseValidityConstraint responseIdentifier="RESPONSE_1" minConstraint="0" maxConstraint="0"/>
+      </assessmentItemRef>
+      <assessmentItemRef identifier="item-6" required="false" fixed="false" href="./item-6/item.json" category="x-tao-scoring-PCI" adaptive="false" timeDependent="false" title="000 PCI 3" label="000 PCI 3">
+        <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+        <timeLimits allowLateSubmission="false"/>
+        <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="file"/>
+        <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="string"/>
+        <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+        <outcomeDeclaration identifier="OUTCOME_1" cardinality="single" baseType="float" normalMaximum="1" normalMinimum="0" externalScored="human"/>
+        <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+          <defaultValue>
+            <value>1</value>
+          </defaultValue>
+        </outcomeDeclaration>
+        <responseProcessing>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE"/>
+                <correct identifier="RESPONSE"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE_1"/>
+                <correct identifier="RESPONSE_1"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+        </responseProcessing>
+        <responseValidityConstraint responseIdentifier="RESPONSE_1" minConstraint="0" maxConstraint="0"/>
+      </assessmentItemRef>
+    </assessmentSection>
+    <assessmentSection identifier="assessmentSection-2" required="false" fixed="false" title="Section 2" visible="true" keepTogether="true">
+      <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+      <timeLimits allowLateSubmission="false"/>
+      <selection select="2" withReplacement="false"/>
+      <assessmentItemRef identifier="item-7" required="false" fixed="false" href="./item-7/item.json" category="x-tao-scoring-PCI" adaptive="false" timeDependent="false" title="000 PCI 1" label="000 PCI 1">
+        <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+        <timeLimits allowLateSubmission="false"/>
+        <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="boolean">
+          <defaultValue>
+            <value>true</value>
+          </defaultValue>
+        </responseDeclaration>
+        <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="string"/>
+        <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+        <outcomeDeclaration identifier="OUTCOME_1" cardinality="single" baseType="float" normalMaximum="1" normalMinimum="0" externalScored="human"/>
+        <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+          <defaultValue>
+            <value>1</value>
+          </defaultValue>
+        </outcomeDeclaration>
+        <responseProcessing>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE"/>
+                <correct identifier="RESPONSE"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE_1"/>
+                <correct identifier="RESPONSE_1"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+        </responseProcessing>
+        <responseValidityConstraint responseIdentifier="RESPONSE_1" minConstraint="0" maxConstraint="0"/>
+      </assessmentItemRef>
+      <assessmentItemRef identifier="item-2" required="false" fixed="false" href="./item-2/item.json" category="x-tao-scoring-PCI" adaptive="false" timeDependent="false" title="000 PCI 2" label="000 PCI 2">
+        <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+        <timeLimits allowLateSubmission="false"/>
+        <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="string"/>
+        <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="string"/>
+        <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+        <outcomeDeclaration identifier="OUTCOME_1" cardinality="single" baseType="float" normalMaximum="1" normalMinimum="0" externalScored="human"/>
+        <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+          <defaultValue>
+            <value>1</value>
+          </defaultValue>
+        </outcomeDeclaration>
+        <responseProcessing>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE"/>
+                <correct identifier="RESPONSE"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE_1"/>
+                <correct identifier="RESPONSE_1"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+        </responseProcessing>
+        <responseValidityConstraint responseIdentifier="RESPONSE_1" minConstraint="0" maxConstraint="0"/>
+      </assessmentItemRef>
+      <assessmentItemRef identifier="item-5" required="false" fixed="false" href="./item-5/item.json" category="x-tao-scoring-PCI" adaptive="false" timeDependent="false" title="000 PCI 3" label="000 PCI 3">
+        <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+        <timeLimits allowLateSubmission="false"/>
+        <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="file"/>
+        <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="string"/>
+        <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+        <outcomeDeclaration identifier="OUTCOME_1" cardinality="single" baseType="float" normalMaximum="1" normalMinimum="0" externalScored="human"/>
+        <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+          <defaultValue>
+            <value>1</value>
+          </defaultValue>
+        </outcomeDeclaration>
+        <responseProcessing>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE"/>
+                <correct identifier="RESPONSE"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE_1"/>
+                <correct identifier="RESPONSE_1"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+        </responseProcessing>
+        <responseValidityConstraint responseIdentifier="RESPONSE_1" minConstraint="0" maxConstraint="0"/>
+      </assessmentItemRef>
+    </assessmentSection>
+    <assessmentSection identifier="assessmentSection-3" required="false" fixed="false" title="Section 3" visible="true" keepTogether="true">
+      <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+      <timeLimits allowLateSubmission="false"/>
+      <selection select="1" withReplacement="true"/>
+      <assessmentItemRef identifier="item-9" required="false" fixed="false" href="./item-9/item.json" category="x-tao-scoring-PCI" adaptive="false" timeDependent="false" title="000 PCI 1" label="000 PCI 1">
+        <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+        <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="boolean">
+          <defaultValue>
+            <value>true</value>
+          </defaultValue>
+        </responseDeclaration>
+        <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="string"/>
+        <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+        <outcomeDeclaration identifier="OUTCOME_1" cardinality="single" baseType="float" normalMaximum="1" normalMinimum="0" externalScored="human"/>
+        <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+          <defaultValue>
+            <value>1</value>
+          </defaultValue>
+        </outcomeDeclaration>
+        <responseProcessing>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE"/>
+                <correct identifier="RESPONSE"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE_1"/>
+                <correct identifier="RESPONSE_1"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+        </responseProcessing>
+        <responseValidityConstraint responseIdentifier="RESPONSE_1" minConstraint="0" maxConstraint="0"/>
+      </assessmentItemRef>
+      <assessmentItemRef identifier="item-8" required="false" fixed="false" href="./item-8/item.json" category="x-tao-scoring-PCI" adaptive="false" timeDependent="false" title="000 PCI 2" label="000 PCI 2">
+        <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+        <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="string"/>
+        <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="string"/>
+        <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+        <outcomeDeclaration identifier="OUTCOME_1" cardinality="single" baseType="float" normalMaximum="1" normalMinimum="0" externalScored="human"/>
+        <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+          <defaultValue>
+            <value>1</value>
+          </defaultValue>
+        </outcomeDeclaration>
+        <responseProcessing>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE"/>
+                <correct identifier="RESPONSE"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE_1"/>
+                <correct identifier="RESPONSE_1"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+        </responseProcessing>
+        <responseValidityConstraint responseIdentifier="RESPONSE_1" minConstraint="0" maxConstraint="0"/>
+      </assessmentItemRef>
+      <assessmentItemRef identifier="item-4" required="false" fixed="false" href="./item-4/item.json" category="x-tao-scoring-PCI" adaptive="false" timeDependent="false" title="000 PCI 3" label="000 PCI 3">
+        <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+        <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="file"/>
+        <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="string"/>
+        <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+        <outcomeDeclaration identifier="OUTCOME_1" cardinality="single" baseType="float" normalMaximum="1" normalMinimum="0" externalScored="externalMachine"/>
+        <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+          <defaultValue>
+            <value>1</value>
+          </defaultValue>
+        </outcomeDeclaration>
+        <responseProcessing>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE"/>
+                <correct identifier="RESPONSE"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE_1"/>
+                <correct identifier="RESPONSE_1"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+        </responseProcessing>
+        <responseValidityConstraint responseIdentifier="RESPONSE_1" minConstraint="0" maxConstraint="0"/>
+      </assessmentItemRef>
+    </assessmentSection>
+  </testPart>
+  <outcomeProcessing/>
+</assessmentTest>

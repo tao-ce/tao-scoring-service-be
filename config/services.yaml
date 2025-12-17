@@ -1,0 +1,218 @@
+# SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+#
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+
+parameters:
+    app.host: '%env(resolve:APP_HOST)%'
+    app.route_prefix: '%env(resolve:APP_ROUTE_PREFIX)%'
+
+    auth_server.base_url: '%env(resolve:AUTH_SERVER_BASE_URL)%'
+    auth_server.token_request_path: '%env(resolve:AUTH_SERVER_TOKEN_REQUEST_PATH)%'
+    auth_server.gateway_timeout: '%env(float:resolve:AUTH_SERVER_GATEWAY_TIMEOUT)%'
+
+    scoring_engine.component_identifiers: '%env(resolve:SCORING_ENGINE_COMPONENT_IDENTIFIERS)%'
+
+    solar_deliver.base_url: '%env(resolve:SOLAR_DELIVER_BASE_URL)%'
+    solar_deliver.gateway_timeout: '%env(float:resolve:SOLAR_DELIVER_GATEWAY_TIMEOUT)%'
+    solar_deliver.oauth2_client_credentials: '%env(default:solar_deliver.oauth2_client_credentials.default:json:SOLAR_DELIVER_OAUTH2_CLIENT_CREDENTIALS)%'
+    solar_deliver.oauth2_client_credentials.default: []
+
+    response_handler.default: '%env(resolve:DEFAULT_RESPONSE_HANDLER)%'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            $applicationDebug: '%env(resolve:APP_DEBUG)%'
+
+    _instanceof:
+        App\Scoring\Engine\ScoringEngineInterface:
+            tags: [ 'scoring_service.scoring_engine' ]
+        App\Service\Result\Submitter\ResultSubmitterInterface:
+            tags: [ 'app.result.result_submitter' ]
+        App\Service\ResponseHandler\Validator\ProcessingRuleValidatorInterface:
+            tags: [ 'app.response_handler.processing_rule_validator' ]
+        App\Scoring\Strategy\ScoringStrategyInterface:
+            tags: [ 'scoring_service.scoring_strategy' ]
+
+    App\:
+        resource: '../src/*'
+        exclude:
+            - '../src/{DependencyInjection,Domain,Migrations,Tests,Kernel.php}'
+            - '../src/**/*Exception.php'
+
+    App\Action\:
+        resource: '../src/Action'
+        tags: [ 'controller.service_arguments' ]
+
+
+    App\Scoring\Registry\ScoringEngineRegistry:
+        arguments:
+            $scoringEngines: !tagged_iterator 'scoring_service.scoring_engine'
+
+    App\Scoring\Registry\ScoringStrategyRegistry:
+        arguments:
+            $scoringStrategies: !tagged_iterator 'scoring_service.scoring_strategy'
+
+    App\Service\ResponseHandler\ResponseHandlerProcessingRulesValidator:
+        arguments:
+            $processingRuleValidators: !tagged 'app.response_handler.processing_rule_validator'
+
+    App\Service\Assessment\AssessmentResultDownloader:
+        autowire: false
+
+    app.solar_assessment_result_downloader:
+        class: App\Service\Assessment\AssessmentResultDownloader
+        arguments:
+            $assessmentResultDownloadGateway: '@App\Gateway\SolarDeliverGateway'
+
+    App\Service\Score\DeliveryExecutionSubmitter:
+        autowire: false
+
+    app.solar_delivery_execution_submitter:
+        class: App\Service\Score\DeliveryExecutionSubmitter
+        arguments:
+            $assessmentResultDownloadGateway: '@App\Gateway\SolarDeliverGateway'
+
+    App\Service\DeliveryExecution\DeliveryExecutionUpdater:
+        autowire: false
+
+    app.solar_delivery_execution_updater:
+        class: App\Service\DeliveryExecution\DeliveryExecutionUpdater
+        arguments:
+            $assessmentResultDownloader: '@app.solar_assessment_result_downloader'
+
+    App\Service\DeliveryExecution\DeliveryExecutionCreator:
+        autowire: false
+
+    app.solar_delivery_execution_creator:
+        class: App\Service\DeliveryExecution\DeliveryExecutionCreator
+        arguments:
+            $assessmentResultDownloader: '@app.solar_assessment_result_downloader'
+
+    App\MessageHandler\Event\DeliveryExecutionFinishedEventHandler:
+        class: App\MessageHandler\Event\DeliveryExecutionFinishedEventHandler
+        arguments:
+            $deliveryExecutionUpdater: '@app.solar_delivery_execution_updater'
+            $deliveryExecutionCreator: '@app.solar_delivery_execution_creator'
+        tags:
+            - { name: messenger.message_handler, handles: OAT\Library\GraderMessengerBridge\Message\Event\DeliveryExecutionFinishedEvent }
+
+    App\MessageHandler\Event\DeliveryExecutionRescoredEventHandler:
+        tags:
+            - { name: messenger.message_handler, handles: App\Domain\Message\Event\DeliveryExecutionRescoredEvent }
+
+    App\MessageHandler\Command\SendScoresCommandHandler:
+        tags:
+            - { name: messenger.message_handler, handles: OAT\Library\GraderMessengerBridge\Message\Command\SendScoresCommand }
+
+    App\MessageHandler\Event\DeliveryPublishedEventHandler:
+        tags:
+            - { name: messenger.message_handler, handles: OAT\Library\GraderMessengerBridge\Message\Event\DeliveryPublishedEvent }
+
+    App\MessageHandler\Command\SendAgsScoresCommandHandler:
+        tags:
+            - { name: messenger.message_handler, handles: App\Domain\Message\Command\SendAgsScoresCommand }
+
+    App\Qti\AssessmentResult\Update\Render\UpdateResultXmlRenderer: ~
+
+    App\MessageHandler\Event\SolarDeliveryExecutionSubmittedEventHandler:
+        arguments:
+            $deliveryExecutionSubmitter: '@app.solar_delivery_execution_submitter'
+        tags:
+            - { name: messenger.message_handler, handles: App\Domain\Message\Event\SolarDeliveryExecutionSubmittedEvent }
+
+    kamermans\OAuth2\Persistence\TokenPersistenceInterface:
+        class: kamermans\OAuth2\Persistence\NullTokenPersistence
+
+    OAT\Library\QtiPackageCompilation\Factory\ZipArchiveFactory: ~
+
+    App\Service\Result\ResultSubmitterRegistry:
+        arguments:
+            $resultSubmitters: !tagged app.result.result_submitter
+
+    Google\Auth\Credentials\GCECredentials: ~
+    Google\Cloud\PubSub\MessageBuilder: ~
+
+    PetitPress\GpsMessengerBundle\Transport\GpsTransportFactory:
+        tags: [ messenger.transport_factory ]
+        class: App\Messenger\Transport\GpsTransportFactory
+        arguments:
+            $pubSubClient: '@Google\Cloud\PubSub\PubSubClient'
+            $gpsConfigurationResolver: '@PetitPress\GpsMessengerBundle\Transport\GpsConfigurationResolverInterface'
+
+    Google\Cloud\Core\ServiceBuilder: ~
+
+    Google\Cloud\Storage\StorageClient:
+        factory: [ '@Google\Cloud\Core\ServiceBuilder', 'storage' ]
+        arguments:
+            $config:
+                transport: 'grpc'
+
+    Google\Cloud\PubSub\PubSubClient:
+        factory: [ '@Google\Cloud\Core\ServiceBuilder', 'pubsub' ]
+        arguments:
+            $config:
+                transport: 'grpc'
+                projectId: '%env(GOOGLE_CLOUD_PROJECT)%'
+                credentialsFetcher: '@Google\Auth\Credentials\GCECredentials'
+                scopes: [ 'https://www.googleapis.com/auth/cloud-platform' ]
+
+
+    manual_scoring_engine.flusher:
+        class: App\Scoring\Flusher\ScoringEngineFlusher
+        arguments:
+            $scoringEngineName: !php/const OAT\Library\GraderMessengerBridge\Interface\ScoringEngineNameInterface::NAME_MANUAL
+
+    hbl_scoring_engine.flusher:
+        class: App\Scoring\Flusher\ScoringEngineFlusher
+        arguments:
+            $scoringEngineName: !php/const OAT\Library\GraderMessengerBridge\Interface\ScoringEngineNameInterface::NAME_HBL
+
+    App\Scoring\Component\ComponentIdentifiersGetter:
+        arguments:
+            $componentIdentifiers: '%scoring_engine.component_identifiers%'
+
+    App\Scoring\Engine\HblScoringEngine:
+        arguments:
+            $flusher: '@hbl_scoring_engine.flusher'
+
+    App\Scoring\Engine\ManualScoringEngine:
+        arguments:
+            $flusher: '@manual_scoring_engine.flusher'
+
+    App\Command\DeliveryPublishCommand:
+        arguments:
+            $handler: '@App\MessageHandler\Event\DeliveryPublishedEventHandler'
+        tags:
+            - { name: 'console.command' }
+
+    App\Command\DeliveryExecutionFinishedCommand:
+        arguments:
+            $handler: '@App\MessageHandler\Event\DeliveryExecutionFinishedEventHandler'
+        tags:
+            - { name: 'console.command' }
+
+    App\Service\ResponseHandler\ResponseHandlerGetter:
+        arguments:
+            $defaultResponseHandlerProcessingRules: '%response_handler.default%'
+
+    # Services from LTI 1.3 libraries
+    OAT\Library\Lti1p3Ags\Factory\Score\ScoreFactory: ~
+
+    http_client.file_download:
+        public: true
+        parent: http_client
+
+    http_client.solar_deliver:
+        class: OAT\Bundle\EnvironmentManagementClientBundle\Http\Client\EnvironmentManagementAwareHttpClient
+        factory: ['@OAT\Bundle\EnvironmentManagementClientBundle\Http\Client\EnvironmentManagementAwareHttpClientFactory', 'create']
+        arguments:
+            $decoratedHttpClient: '@http_client'
+            $authServerHost: '%auth_server.base_url%'
+            $authServerTokenRequestPath: '%auth_server.token_request_path%'
+            $oauth2ClientCredentials: '%solar_deliver.oauth2_client_credentials%'
+
+    Psr\Http\Client\ClientInterface:
+        alias: GuzzleHttp\ClientInterface

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+-->
+
+<assessmentTest xmlns="http://www.imsglobal.org/xsd/imsqti_v2p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="LanguagesTotal" title="LanguagesTotal" toolName="tao" toolVersion="3.4.0-sprint146" xsi:schemaLocation="http://www.imsglobal.org/xsd/imsqti_v2p2 http://www.taotesting.com/xsd/qticompact_v2p2.xsd">
+    <outcomeDeclaration identifier="SCORE_TOTAL" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_TOTAL_MAX" cardinality="single" baseType="float"/>
+    <outcomeDeclaration identifier="SCORE_RATIO" cardinality="single" baseType="float"/>
+    <timeLimits allowLateSubmission="false"/>
+    <testPart identifier="testPart-1" navigationMode="linear" submissionMode="individual">
+        <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+        <timeLimits allowLateSubmission="false"/>
+        <assessmentSection identifier="assessmentSection-1" required="true" fixed="false" title="Section 1" visible="true" keepTogether="true">
+            <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+            <assessmentItemRef identifier="item-1" required="false" fixed="false" href="../../items/i5fb37f686bc6b1038130d17594b73c2/qti.xml" category="x-tao-scoring-english" adaptive="false" timeDependent="false" title="English" label="English">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="string"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="QUALITY" cardinality="single" baseType="float" interpretation="Quality" normalMaximum="10" normalMinimum="0" externalScored="human"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>10</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing template="http://www.imsglobal.org/question/qti_v2p2/rptemplates/match_correct"/>
+                <responseValidityConstraint responseIdentifier="RESPONSE" minConstraint="0" maxConstraint="0"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-2" required="false" fixed="false" href="../../items/i5fb37f6a19d321013d0c8f98c0c0388/qti.xml" category="x-tao-scoring-french" adaptive="false" timeDependent="false" title="French" label="French">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="string"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="QUALITY" cardinality="single" baseType="float" interpretation="Quality" normalMaximum="10" normalMinimum="0" externalScored="human"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>10</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing template="http://www.imsglobal.org/question/qti_v2p2/rptemplates/match_correct"/>
+                <responseValidityConstraint responseIdentifier="RESPONSE" minConstraint="0" maxConstraint="0"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-3" required="false" fixed="false" href="../../items/i5fb37f6b8972210c7b2796c795502b7/qti.xml" category="x-tao-scoring-german" adaptive="false" timeDependent="false" title="German" label="German">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="string"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="QUALITY" cardinality="single" baseType="float" interpretation="Quality" normalMaximum="10" normalMinimum="0" externalScored="human"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>10</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing template="http://www.imsglobal.org/question/qti_v2p2/rptemplates/match_correct"/>
+                <responseValidityConstraint responseIdentifier="RESPONSE" minConstraint="0" maxConstraint="0"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-4" required="false" fixed="false" href="../../items/i5fb37f6d119681093e0657d711b8cb6/qti.xml" category="x-tao-scoring-spanish" adaptive="false" timeDependent="false" title="Spanish" label="Spanish">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="string"/>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+                <outcomeDeclaration identifier="QUALITY" cardinality="single" baseType="float" interpretation="Quality" normalMaximum="10" normalMinimum="0" externalScored="human"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>10</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing template="http://www.imsglobal.org/question/qti_v2p2/rptemplates/match_correct"/>
+                <responseValidityConstraint responseIdentifier="RESPONSE" minConstraint="0" maxConstraint="0"/>
+            </assessmentItemRef>
+            <assessmentItemRef identifier="item-5" required="false" fixed="false" href="../../items/i6024d9ee38a27665275fd236b0b890/qti.xml" adaptive="false" timeDependent="false" title="Languages Auto" label="Languages Auto">
+                <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+                <timeLimits allowLateSubmission="false"/>
+                <responseDeclaration identifier="RESPONSE" cardinality="multiple" baseType="pair">
+                    <correctResponse>
+                        <value>choice_1 choice_2</value>
+                        <value>choice_3 choice_4</value>
+                        <value>choice_5 choice_6</value>
+                        <value>choice_7 choice_8</value>
+                    </correctResponse>
+                </responseDeclaration>
+                <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="1"/>
+                <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+                    <defaultValue>
+                        <value>1</value>
+                    </defaultValue>
+                </outcomeDeclaration>
+                <responseProcessing template="http://www.imsglobal.org/question/qti_v2p2/rptemplates/match_correct"/>
+                <responseValidityConstraint responseIdentifier="RESPONSE" minConstraint="0" maxConstraint="0">
+                    <associationValidityConstraint identifier="choice_1" minConstraint="0" maxConstraint="0"/>
+                    <associationValidityConstraint identifier="choice_2" minConstraint="0" maxConstraint="0"/>
+                    <associationValidityConstraint identifier="choice_3" minConstraint="0" maxConstraint="0"/>
+                    <associationValidityConstraint identifier="choice_4" minConstraint="0" maxConstraint="0"/>
+                    <associationValidityConstraint identifier="choice_5" minConstraint="0" maxConstraint="0"/>
+                    <associationValidityConstraint identifier="choice_6" minConstraint="0" maxConstraint="0"/>
+                    <associationValidityConstraint identifier="choice_7" minConstraint="0" maxConstraint="0"/>
+                    <associationValidityConstraint identifier="choice_8" minConstraint="0" maxConstraint="0"/>
+                </responseValidityConstraint>
+            </assessmentItemRef>
+        </assessmentSection>
+    </testPart>
+    <outcomeProcessing>
+        <setOutcomeValue identifier="SCORE_TOTAL">
+            <sum>
+                <testVariables variableIdentifier="SCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <setOutcomeValue identifier="SCORE_TOTAL_MAX">
+            <sum>
+                <testVariables variableIdentifier="MAXSCORE"/>
+            </sum>
+        </setOutcomeValue>
+        <outcomeCondition>
+            <outcomeIf>
+                <isNull>
+                    <variable identifier="SCORE_TOTAL_MAX"/>
+                </isNull>
+                <setOutcomeValue identifier="SCORE_RATIO">
+                    <baseValue baseType="float">0</baseValue>
+                </setOutcomeValue>
+            </outcomeIf>
+            <outcomeElse>
+                <setOutcomeValue identifier="SCORE_RATIO">
+                    <divide>
+                        <variable identifier="SCORE_TOTAL"/>
+                        <variable identifier="SCORE_TOTAL_MAX"/>
+                    </divide>
+                </setOutcomeValue>
+            </outcomeElse>
+        </outcomeCondition>
+    </outcomeProcessing>
+</assessmentTest>

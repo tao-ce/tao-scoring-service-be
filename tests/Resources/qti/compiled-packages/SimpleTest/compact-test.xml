@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+-->
+
+<assessmentTest xmlns="http://www.imsglobal.org/xsd/imsqti_v2p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="HBL1" title="HBL 1" toolName="tao" toolVersion="2022.04" xsi:schemaLocation="http://www.imsglobal.org/xsd/imsqti_v2p2 http://www.taotesting.com/xsd/qticompact_v2p2.xsd">
+  <testPart identifier="testPart-1" navigationMode="linear" submissionMode="individual">
+    <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+    <assessmentSection identifier="assessmentSection-1" required="true" fixed="false" title="Section" visible="true" keepTogether="true">
+      <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+      <assessmentItemRef identifier="item-1" required="false" fixed="false" href="./item-1/item.json" adaptive="false" timeDependent="false" title="MS text + choice" label="MS Text + choice">
+        <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+        <timeLimits allowLateSubmission="false"/>
+        <responseDeclaration identifier="RESPONSE_1" cardinality="single" baseType="string"/>
+        <responseDeclaration identifier="RESPONSE" cardinality="multiple" baseType="identifier">
+          <correctResponse>
+            <value>choice_2</value>
+          </correctResponse>
+        </responseDeclaration>
+        <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="1"/>
+        <outcomeDeclaration identifier="OUTCOME_2" cardinality="single" baseType="float" normalMaximum="2" normalMinimum="0" externalScored="human"/>
+        <outcomeDeclaration identifier="MAXSCORE" cardinality="single" baseType="float">
+          <defaultValue>
+            <value>4</value>
+          </defaultValue>
+        </outcomeDeclaration>
+        <outcomeDeclaration identifier="OUTCOME_1" cardinality="single" baseType="float" normalMaximum="1" normalMinimum="0" externalScored="human"/>
+        <responseProcessing>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE_1"/>
+                <correct identifier="RESPONSE_1"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE"/>
+                <correct identifier="RESPONSE"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+        </responseProcessing>
+        <responseValidityConstraint responseIdentifier="RESPONSE_1" minConstraint="0" maxConstraint="0"/>
+        <responseValidityConstraint responseIdentifier="RESPONSE" minConstraint="0" maxConstraint="0"/>
+      </assessmentItemRef>
+      <assessmentItemRef identifier="item-2" required="false" fixed="false" href="./item-2/item.json" adaptive="false" timeDependent="false" title="MS File upload + Choice" label="MS File upload + Choice">
+        <itemSessionControl maxAttempts="0" showFeedback="false" allowReview="true" showSolution="false" allowComment="false" allowSkipping="true" validateResponses="false"/>
+        <timeLimits allowLateSubmission="false"/>
+        <responseDeclaration identifier="RESPONSE" cardinality="single" baseType="file"/>
+        <responseDeclaration identifier="RESPONSE_1" cardinality="multiple" baseType="identifier"/>
+        <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float" normalMaximum="0"/>
+        <outcomeDeclaration identifier="OUTCOME_1" cardinality="single" baseType="float" normalMaximum="1" normalMinimum="0" externalScored="human"/>
+        <responseProcessing>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE"/>
+                <correct identifier="RESPONSE"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+          <responseCondition>
+            <responseIf>
+              <match>
+                <variable identifier="RESPONSE_1"/>
+                <correct identifier="RESPONSE_1"/>
+              </match>
+              <setOutcomeValue identifier="SCORE">
+                <sum>
+                  <variable identifier="SCORE"/>
+                  <baseValue baseType="integer">1</baseValue>
+                </sum>
+              </setOutcomeValue>
+            </responseIf>
+          </responseCondition>
+        </responseProcessing>
+        <responseValidityConstraint responseIdentifier="RESPONSE_1" minConstraint="0" maxConstraint="0"/>
+      </assessmentItemRef>
+    </assessmentSection>
+  </testPart>
+  <outcomeProcessing/>
+</assessmentTest>
