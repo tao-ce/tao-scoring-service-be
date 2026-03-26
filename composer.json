@@ -3,72 +3,6 @@
   "description": "TAO Scoring Service Backend",
   "type": "project",
   "license": "AGPL-3.0-only OR LicenseRef-TAO-Commercial-License",
-  "repositories": [
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/bundle-correlation-ids.git"
-    },
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/bundle-oauth2.git"
-    },
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/lib-correlation-ids-http-client.git"
-    },
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/lib-correlation-ids-messenger.git"
-    },
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/lib-correlation-ids-monolog.git"
-    },
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/lib-lti1p3-ags.git"
-    },
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/lib-qti-package-compilation.git"
-    },
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/lib-health-check-cache.git"
-    },
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/lib-health-check-google-pub-sub.git"
-    },
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/lib-em-php-client.git"
-    },
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/lib-em-php-lti-client.git"
-    },
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/lib-em-php-lti-events.git"
-    },
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/lib-em-php-proto.git"
-    },
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/bundle-em-client.git"
-    },
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/bundle-grader-messenger-bridge.git"
-    },
-    {
-      "type": "git",
-      "url": "git@github.com:oat-sa/lib-grader-messenger-bridge.git"
-    }
-  ],
   "require": {
     "php": "^8.0",
     "ext-ctype": "*",
@@ -85,25 +19,27 @@
     "doctrine/orm": "^2.7",
     "dragonmantank/cron-expression": "^3.3",
     "google/cloud-pubsub": "^1.51",
+    "google/gax": "2.x-dev as 1.99.0",
+    "google/protobuf": "^4.33.6",
     "kamermans/guzzle-oauth2-subscriber": "^1.0",
     "lcobucci/jwt": "^4.3",
     "league/flysystem-bundle": "^3.3",
     "league/flysystem-google-cloud-storage": "^3.0",
     "nesbot/carbon": "^2.28",
     "nikic/php-parser": "^5.0",
-    "oat-sa/bundle-correlation-ids": "^0.4.0",
-    "oat-sa/bundle-em-client": "^3.0.10",
-    "oat-sa/bundle-grader-messenger-bridge": "^3.0",
+    "oat-sa/bundle-correlation-ids": "dev-main as 0.4.0",
+    "oat-sa/bundle-em-client": "dev-main as 3.0.10",
+    "oat-sa/bundle-grader-messenger-bridge": "dev-main as 3.0",
     "oat-sa/bundle-health-check": "^2.1",
-    "oat-sa/lib-correlation-ids-guzzle": "^0.3.0",
-    "oat-sa/lib-correlation-ids-http-client": "^0.3.0",
-    "oat-sa/lib-correlation-ids-messenger": "^0.3.0",
+    "oat-sa/lib-correlation-ids-guzzle": "^0.4.0",
+    "oat-sa/lib-correlation-ids-http-client": "dev-main as 0.3.0",
+    "oat-sa/lib-correlation-ids-messenger": "dev-main as 0.3.0",
     "oat-sa/lib-correlation-ids-monolog": "^0.3.0",
-    "oat-sa/lib-em-php-client": "^3.0",
-    "oat-sa/lib-em-php-lti-client": "^3.0",
-    "oat-sa/lib-em-php-lti-events": "^3.0",
+    "oat-sa/lib-em-php-client": "dev-main as 3.0",
+    "oat-sa/lib-em-php-lti-client": "dev-main as 3.0",
+    "oat-sa/lib-em-php-lti-events": "dev-main as 3.0",
     "oat-sa/lib-lti1p3-ags": "^2.0",
-    "oat-sa/lib-grader-messenger-bridge": "^3.1",
+    "oat-sa/lib-grader-messenger-bridge": "dev-main as 3.1",
     "petitpress/gps-messenger-bundle": "^1.4",
     "phpdocumentor/reflection-docblock": "^5.3",
     "qtism/qtism": "^19.0",
