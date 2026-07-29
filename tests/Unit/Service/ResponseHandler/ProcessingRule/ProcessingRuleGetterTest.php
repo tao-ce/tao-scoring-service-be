@@ -78,7 +78,7 @@ final class ProcessingRuleGetterTest extends TestCase
             ->with($deliveryMock, 'tenant-id')
             ->willThrowException(new Exception('Error'));
 
-        $this->processingRuleGetter->getScheduleProcessingRulesFrom(
+        $this->processingRuleGetter->getScheduleProcessingRulesFromItem(
             $deliveryExecutionMock,
             $assessmentItemMock
         );
@@ -121,7 +121,7 @@ final class ProcessingRuleGetterTest extends TestCase
             ->with([])
             ->willReturn($processingRulesMock);
 
-        $this->processingRuleGetter->getScheduleProcessingRulesFrom(
+        $this->processingRuleGetter->getScheduleProcessingRulesFromItem(
             $deliveryExecutionMock,
             $assessmentItemMock
         );
@@ -177,7 +177,7 @@ final class ProcessingRuleGetterTest extends TestCase
             ->with($assessmentItemMock)
             ->willReturn($scoringEnginesCollectionMock);
 
-        $this->processingRuleGetter->getScheduleProcessingRulesFrom(
+        $this->processingRuleGetter->getScheduleProcessingRulesFromItem(
             $deliveryExecutionMock,
             $assessmentItemMock
         );
@@ -259,7 +259,7 @@ final class ProcessingRuleGetterTest extends TestCase
             ->with($assessmentItemMock)
             ->willReturn($scoringEnginesCollectionMock);
 
-        $schedulesProcessingRulesCollection = $this->processingRuleGetter->getScheduleProcessingRulesFrom(
+        $schedulesProcessingRulesCollection = $this->processingRuleGetter->getScheduleProcessingRulesFromItem(
             $deliveryExecutionMock,
             $assessmentItemMock
         );
@@ -355,7 +355,7 @@ final class ProcessingRuleGetterTest extends TestCase
             ->with($assessmentItemMock)
             ->willReturn($scoringEnginesCollectionMock);
 
-        $schedulesProcessingRulesCollection = $this->processingRuleGetter->getScheduleProcessingRulesFrom(
+        $schedulesProcessingRulesCollection = $this->processingRuleGetter->getScheduleProcessingRulesFromItem(
             $deliveryExecutionMock,
             $assessmentItemMock
         );

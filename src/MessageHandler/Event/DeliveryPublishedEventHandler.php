@@ -73,7 +73,7 @@ class DeliveryPublishedEventHandler extends AbstractMessageHandler
             $assessmentTest->getId(),
             $tenantId,
             $message->getLocale(),
-            $this->scoringEngineRegistry->getEligibleEnginesForTests($assessmentTestCollection),
+            $this->scoringEngineRegistry->getEligibleEnginesForTests($assessmentTestCollection)
         );
 
         try {

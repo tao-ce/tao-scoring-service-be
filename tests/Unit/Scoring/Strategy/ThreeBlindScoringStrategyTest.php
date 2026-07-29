@@ -9,17 +9,22 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Scoring\Strategy;
 
+use App\Domain\Collection\ScorableElementSubmissionCollection;
 use App\Domain\Collection\ScorableItems;
 use App\Domain\Entity\DeliveryExecution;
+use App\Domain\Entity\ScorableElementSubmission;
 use App\Domain\Entity\ScorableItem;
-use App\Domain\Entity\ScorableItemSubmission;
-use App\Repository\ScorableItemRepository;
-use App\Repository\ScorableItemSubmissionRepository;
-use App\Scoring\Evaluator\ScoresEvaluator;
-use App\Scoring\Exception\ScoresEvaluatorException;
+use App\Repository\ScorableElementSubmissionRepository;
+use App\Scoring\Evaluator\GradeAchievedEvaluator;
+use App\Scoring\Evaluator\NotEnoughBasisForAssessmentEvaluator;
 use App\Scoring\Exception\ScoringStrategyRunException;
+use App\Scoring\Factory\LowestGradeAchievedCollectionFactory;
+use App\Scoring\Merger\LowestGradeAchievedMerger;
+use App\Scoring\Model\LowestGradeAchieved;
+use App\Scoring\Model\LowestGradeAchievedCollection;
 use App\Scoring\Strategy\ThreeBlindScoringStrategy;
 use App\Service\ScoringEvent\ScoringEventsDispatcher;
+use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -28,77 +33,71 @@ class ThreeBlindScoringStrategyTest extends TestCase
 {
     public const TENANT_ID = 'tenant_id';
     public const TAO_DELIVERY_EXECUTION_ID = 'tao_delivery_execution_id';
-    public const OUTCOME_DECLARATIONS_1 = [
-        ['outcomeDeclarationId' => 'SCORE', 'score' => 1],
-        ['outcomeDeclarationId' => 'CONTENT', 'score' => 1]
+    public const LOWEST_GRADE_ACHIEVED_1 = 1;
+    public const LOWEST_GRADE_ACHIEVED_2 = 2;
+
+    public const LOWEST_SCORES_EVALUATED = [
+        'SCORE' => 1,
+        'CONTENT' => 1
     ];
 
-    public const OUTCOME_DECLARATIONS_2 = [
+    public const LOWEST_SCORES_1 = [
+        'SCORE' => 1,
+        'CONTENT' => 2
+    ];
+
+    public const LOWEST_SCORES_2 = [
+        'SCORE' => 2,
+        'CONTENT' => 1
+    ];
+
+    public const LOWEST_SCORES_3 = [
+        'SCORE' => 2,
+        'CONTENT' => 2
+    ];
+
+    public const OUTCOME_DECLARATIONS_MAP = [
         ['outcomeDeclarationId' => 'SCORE', 'score' => 1],
         ['outcomeDeclarationId' => 'CONTENT', 'score' => 1]
     ];
 
     public const SCORER_1 = 'scorer1';
     public const SCORER_2 = 'scorer2';
-    private ScoresEvaluator|MockObject $scoresEvaluatorMock;
-    private ScorableItemRepository|MockObject $scorableItemRepositoryMock;
-    private ScorableItemSubmissionRepository|MockObject $scorableItemSubmissionRepositoryMock;
+    private GradeAchievedEvaluator|MockObject $gradeAchievedEvaluatorMock;
+    private NotEnoughBasisForAssessmentEvaluator|MockObject $notEnoughBasisEvaluatorMock;
+    private LowestGradeAchievedCollectionFactory|MockObject $lowestGradeAchievedCollectionFactoryMock;
+    private LowestGradeAchievedMerger|MockObject $lowestGradeAchievedMergerMock;
+    private ScorableElementSubmissionRepository|MockObject $scorableElementSubmissionRepositoryMock;
     private ScoringEventsDispatcher|MockObject $scoringEventsDispatcher;
     private LoggerInterface|MockObject $loggerMock;
-
+    private EntityManager|MockObject $entityManagerMock;
     private ThreeBlindScoringStrategy $subject;
 
     protected function setUp(): void
     {
-        $this->scoresEvaluatorMock = $this->createMock(ScoresEvaluator::class);
-        $this->scorableItemRepositoryMock = $this->createMock(ScorableItemRepository::class);
-        $this->scorableItemSubmissionRepositoryMock = $this->createMock(ScorableItemSubmissionRepository::class);
+        $this->gradeAchievedEvaluatorMock = $this->createMock(GradeAchievedEvaluator::class);
+        $this->notEnoughBasisEvaluatorMock = $this->createMock(NotEnoughBasisForAssessmentEvaluator::class);
+        $this->lowestGradeAchievedCollectionFactoryMock = $this->createMock(LowestGradeAchievedCollectionFactory::class);
+        $this->lowestGradeAchievedMergerMock = $this->createMock(LowestGradeAchievedMerger::class);
+        $this->scorableElementSubmissionRepositoryMock = $this->createMock(ScorableElementSubmissionRepository::class);
         $this->loggerMock = $this->createMock(LoggerInterface::class);
         $this->scoringEventsDispatcher = $this->createMock(ScoringEventsDispatcher::class);
-
+        $this->entityManagerMock = $this->createMock(EntityManager::class);
 
         $this->subject = new ThreeBlindScoringStrategy(
-            $this->scorableItemSubmissionRepositoryMock,
-            $this->scorableItemRepositoryMock,
-            $this->scoresEvaluatorMock,
+            $this->lowestGradeAchievedCollectionFactoryMock,
+            $this->notEnoughBasisEvaluatorMock,
+            $this->gradeAchievedEvaluatorMock,
+            $this->lowestGradeAchievedMergerMock,
+            $this->scorableElementSubmissionRepositoryMock,
+            $this->entityManagerMock,
             $this->scoringEventsDispatcher,
             $this->loggerMock
         );
     }
-    public function testItRuns(): void
+    public function testMatchingScores(): void
     {
-        $scorableItemMock1 = $this->createMock(ScorableItem::class);
-        $scorableItemMock1
-            ->expects(self::once())
-            ->method('setOutcomeDeclarations')
-            ->with(self::OUTCOME_DECLARATIONS_1);
-
-        $scorableItemMock1
-            ->expects(self::once())
-            ->method('setStatus')
-            ->with(ScorableItem::STATUS_SCORED);
-
-        $scorableItemMock1
-            ->expects(self::atLeastOnce())
-            ->method('getId')
-            ->willReturn(1);
-
-
-        $scorableItemMock2 = $this->createMock(ScorableItem::class);
-        $scorableItemMock2
-            ->expects(self::once())
-            ->method('setOutcomeDeclarations')
-            ->with(self::OUTCOME_DECLARATIONS_1);
-
-        $scorableItemMock2
-            ->expects(self::once())
-            ->method('setStatus')
-            ->with(ScorableItem::STATUS_SCORED);
-
-        $scorableItemMock2
-            ->expects(self::atLeastOnce())
-            ->method('getId')
-            ->willReturn(2);
+        [$scorableItemMock1, $scorableItemMock2] = $this->getItemsForMatchingScores();
 
         $scorableItemsCollection = new ScorableItems([$scorableItemMock1, $scorableItemMock2]);
 
@@ -107,92 +106,36 @@ class ThreeBlindScoringStrategyTest extends TestCase
         $deliveryExecutionMock->method('getTaoIdentifier')->willReturn(self::TAO_DELIVERY_EXECUTION_ID);
         $deliveryExecutionMock->method('getScorableItems')->willReturn($scorableItemsCollection);
 
-        $scorableItemSubmissionMock1 = $this->createMock(ScorableItemSubmission::class);
-        $scorableItemSubmissionMock1
-            ->expects(self::atLeastOnce())
-            ->method('getScorableItem')
-            ->willReturn($scorableItemMock1);
+        $scorableItemsSubmissionsCollection = $this->getSubmissions($scorableItemMock1, $scorableItemMock2);
 
-        $scorableItemSubmissionMock1
-            ->expects(self::once())
-            ->method('getOutcomeDeclarations')
-            ->willReturn(
-                self::OUTCOME_DECLARATIONS_1
-            );
-
-        $scorableItemSubmissionMock1
-            ->expects(self::atLeastOnce())
-            ->method('getScorerId')
-            ->willReturn(self::SCORER_1);
-
-        $scorableItemSubmissionMock2 = $this->createMock(ScorableItemSubmission::class);
-        $scorableItemSubmissionMock2
-            ->expects(self::atLeastOnce())
-            ->method('getScorableItem')
-            ->willReturn($scorableItemMock2);
-
-        $scorableItemSubmissionMock2
-            ->expects(self::once())
-            ->method('getOutcomeDeclarations')
-            ->willReturn(
-                self::OUTCOME_DECLARATIONS_1
-            );
-
-        $scorableItemSubmissionMock2
-            ->expects(self::atLeastOnce())
-            ->method('getScorerId')
-            ->willReturn(self::SCORER_1);
-
-        $scorableItemSubmissionMock3 = $this->createMock(ScorableItemSubmission::class);
-        $scorableItemSubmissionMock3
-            ->expects(self::atLeastOnce())
-            ->method('getScorableItem')
-            ->willReturn($scorableItemMock1);
-
-        $scorableItemSubmissionMock3
-            ->expects(self::atLeastOnce())
-            ->method('getScorerId')
-            ->willReturn(self::SCORER_2);
-
-        $scorableItemSubmissionMock4 = $this->createMock(ScorableItemSubmission::class);
-        $scorableItemSubmissionMock4
-            ->expects(self::atLeastOnce())
-            ->method('getScorableItem')
-            ->willReturn($scorableItemMock2);
-
-        $scorableItemSubmissionMock4
-            ->expects(self::atLeastOnce())
-            ->method('getScorerId')
-            ->willReturn(self::SCORER_2);
-
-        $this->scorableItemSubmissionRepositoryMock
+        $this->scorableElementSubmissionRepositoryMock
             ->expects(self::once())
             ->method('findAllScorableItemsSubmissions')
-            ->willReturn(
-                [
-                    $scorableItemSubmissionMock1,
-                    $scorableItemSubmissionMock2,
-                    $scorableItemSubmissionMock3,
-                    $scorableItemSubmissionMock4
-                ]
-            );
+            ->willReturn($scorableItemsSubmissionsCollection);
+
+        $lowestGradeAchievedArray = $this->getLowestGradeAchievedElementsForMatchingScores();
+
+        $lowestGradeAchievedCollectionMock = $this->createMock(LowestGradeAchievedCollection::class);
+        $lowestGradeAchievedCollectionMock->method('count')->willReturn(2);
+        $lowestGradeAchievedCollectionMock->method('toArray')->willReturn($lowestGradeAchievedArray);
+
+        $this->lowestGradeAchievedCollectionFactoryMock
+            ->expects(self::exactly(1))
+            ->method('createReducedCollectionFromScorableElementsSubmissions')
+            ->with($scorableItemsSubmissionsCollection)
+            ->willReturn($lowestGradeAchievedCollectionMock);
         
-        $this->scoresEvaluatorMock
+        $this->notEnoughBasisEvaluatorMock
             ->expects(self::once())
-            ->method('getMatchingScores')
-            ->with(
-                [
-                    self::SCORER_1 => [
-                        1 => $scorableItemSubmissionMock1,
-                        2 => $scorableItemSubmissionMock2
-                    ],
-                    self::SCORER_2 => [
-                        1 => $scorableItemSubmissionMock3,
-                        2 => $scorableItemSubmissionMock4
-                    ]
-                ]
-            )
-            ->willReturn([1 => $scorableItemSubmissionMock1, 2 => $scorableItemSubmissionMock2]);
+            ->method('evaluate')
+            ->with($lowestGradeAchievedArray)
+            ->willReturn(null);
+
+        $this->gradeAchievedEvaluatorMock
+            ->expects(self::once())
+            ->method('evaluate')
+            ->with($lowestGradeAchievedArray)
+            ->willReturn([$lowestGradeAchievedArray[self::SCORER_1], $lowestGradeAchievedArray[self::SCORER_2]]);
 
         $this->loggerMock
             ->expects(self::any())
@@ -207,47 +150,33 @@ class ThreeBlindScoringStrategyTest extends TestCase
                 )
             );
 
-        $this->scorableItemRepositoryMock
+        $evaluatedLowestGradeAchieved = $this->createMock(LowestGradeAchieved::class);
+        $evaluatedLowestGradeAchieved->method('getIsNotEnoughBasisForAssessment')->willReturn(false);
+        $evaluatedLowestGradeAchieved->method('getIsSuspicious')->willReturn(false);
+        $evaluatedLowestGradeAchieved->method('getGradeAchieved')->willReturn(self::LOWEST_GRADE_ACHIEVED_1);
+        $evaluatedLowestGradeAchieved->method('getLowestScores')->willReturn(self::LOWEST_SCORES_EVALUATED);
+        $evaluatedLowestGradeAchieved->method('toOutcomeDeclarationMap')->willReturn(self::OUTCOME_DECLARATIONS_MAP);
+
+        $this->lowestGradeAchievedMergerMock
+            ->expects(self::once())
+            ->method('merge')
+            ->with($lowestGradeAchievedArray[self::SCORER_1], $lowestGradeAchievedArray[self::SCORER_2])
+            ->willReturn($evaluatedLowestGradeAchieved);
+
+        $this->entityManagerMock
             ->expects(self::exactly(2))
             ->method('persist');
 
-        $this->scorableItemRepositoryMock
+        $this->entityManagerMock
             ->expects(self::once())
             ->method('flush');
 
         $this->subject->run($deliveryExecutionMock);
     }
 
-    public function testItThrowsExceptionOnNonMatchingScores(): void
+    public function testNotMatchingScores(): void
     {
-        $scorableItemMock1 = $this->createMock(ScorableItem::class);
-        $scorableItemMock1
-            ->expects(self::never())
-            ->method('setOutcomeDeclarations');
-
-        $scorableItemMock1
-            ->expects(self::never())
-            ->method('setStatus');
-
-        $scorableItemMock1
-            ->expects(self::atLeastOnce())
-            ->method('getId')
-            ->willReturn(1);
-
-
-        $scorableItemMock2 = $this->createMock(ScorableItem::class);
-        $scorableItemMock2
-            ->expects(self::never())
-            ->method('setOutcomeDeclarations');
-
-        $scorableItemMock2
-            ->expects(self::never())
-            ->method('setStatus');
-
-        $scorableItemMock2
-            ->expects(self::atLeastOnce())
-            ->method('getId')
-            ->willReturn(2);
+        [$scorableItemMock1, $scorableItemMock2] = $this->getItemsForNotMatchingScores();
 
         $scorableItemsCollection = new ScorableItems([$scorableItemMock1, $scorableItemMock2]);
 
@@ -256,78 +185,36 @@ class ThreeBlindScoringStrategyTest extends TestCase
         $deliveryExecutionMock->method('getTaoIdentifier')->willReturn(self::TAO_DELIVERY_EXECUTION_ID);
         $deliveryExecutionMock->method('getScorableItems')->willReturn($scorableItemsCollection);
 
-        $scorableItemSubmissionMock1 = $this->createMock(ScorableItemSubmission::class);
-        $scorableItemSubmissionMock1
-            ->expects(self::atLeastOnce())
-            ->method('getScorableItem')
-            ->willReturn($scorableItemMock1);
+        $scorableItemsSubmissionsCollection = $this->getSubmissions($scorableItemMock1, $scorableItemMock2);
 
-        $scorableItemSubmissionMock1
-            ->expects(self::atLeastOnce())
-            ->method('getScorerId')
-            ->willReturn(self::SCORER_1);
-
-        $scorableItemSubmissionMock2 = $this->createMock(ScorableItemSubmission::class);
-        $scorableItemSubmissionMock2
-            ->expects(self::atLeastOnce())
-            ->method('getScorableItem')
-            ->willReturn($scorableItemMock2);
-
-        $scorableItemSubmissionMock2
-            ->expects(self::atLeastOnce())
-            ->method('getScorerId')
-            ->willReturn(self::SCORER_1);
-
-        $scorableItemSubmissionMock3 = $this->createMock(ScorableItemSubmission::class);
-        $scorableItemSubmissionMock3
-            ->expects(self::atLeastOnce())
-            ->method('getScorableItem')
-            ->willReturn($scorableItemMock1);
-
-        $scorableItemSubmissionMock3
-            ->expects(self::atLeastOnce())
-            ->method('getScorerId')
-            ->willReturn(self::SCORER_2);
-
-        $scorableItemSubmissionMock4 = $this->createMock(ScorableItemSubmission::class);
-        $scorableItemSubmissionMock4
-            ->expects(self::atLeastOnce())
-            ->method('getScorableItem')
-            ->willReturn($scorableItemMock2);
-
-        $scorableItemSubmissionMock4
-            ->expects(self::atLeastOnce())
-            ->method('getScorerId')
-            ->willReturn(self::SCORER_2);
-
-        $this->scorableItemSubmissionRepositoryMock
+        $this->scorableElementSubmissionRepositoryMock
             ->expects(self::once())
             ->method('findAllScorableItemsSubmissions')
-            ->willReturn(
-                [
-                    $scorableItemSubmissionMock1,
-                    $scorableItemSubmissionMock2,
-                    $scorableItemSubmissionMock3,
-                    $scorableItemSubmissionMock4
-                ]
-            );
+            ->willReturn($scorableItemsSubmissionsCollection);
 
-        $this->scoresEvaluatorMock
+        $lowestGradeAchievedArray = $this->getLowestGradeAchievedElementsForNotMatchingScores();
+
+        $lowestGradeAchievedCollectionMock = $this->createMock(LowestGradeAchievedCollection::class);
+        $lowestGradeAchievedCollectionMock->method('count')->willReturn(2);
+        $lowestGradeAchievedCollectionMock->method('toArray')->willReturn($lowestGradeAchievedArray);
+
+        $this->lowestGradeAchievedCollectionFactoryMock
+            ->expects(self::exactly(1))
+            ->method('createReducedCollectionFromScorableElementsSubmissions')
+            ->with($scorableItemsSubmissionsCollection)
+            ->willReturn($lowestGradeAchievedCollectionMock);
+
+        $this->notEnoughBasisEvaluatorMock
             ->expects(self::once())
-            ->method('getMatchingScores')
-            ->with(
-                [
-                    self::SCORER_1 => [
-                        1 => $scorableItemSubmissionMock1,
-                        2 => $scorableItemSubmissionMock2
-                    ],
-                    self::SCORER_2 => [
-                        1 => $scorableItemSubmissionMock3,
-                        2 => $scorableItemSubmissionMock4
-                    ]
-                ]
-            )
-            ->willThrowException(ScoresEvaluatorException::noMatchingScoresFound([self::SCORER_1, self::SCORER_2]));
+            ->method('evaluate')
+            ->with($lowestGradeAchievedArray)
+            ->willReturn(null);
+
+        $this->gradeAchievedEvaluatorMock
+            ->expects(self::once())
+            ->method('evaluate')
+            ->with($lowestGradeAchievedArray)
+            ->willReturn(null);
 
         $this->loggerMock
             ->expects(self::any())
@@ -341,21 +228,18 @@ class ThreeBlindScoringStrategyTest extends TestCase
                     4
                 )],
                 [sprintf(
-                    '[T:%s] Scores evaluation was negative for DeliveryExecution %s: %s',
+                    '[T:%s] Scores evaluation was negative for DeliveryExecution %s',
                     self::TENANT_ID,
-                    self::TAO_DELIVERY_EXECUTION_ID,
-                    sprintf(
-                        'No matching scores found for scorers: [%s]',
-                        implode(',', [self::SCORER_1, self::SCORER_2]),
-                    )
+                    self::TAO_DELIVERY_EXECUTION_ID
                 )]
             );
 
-        $this->scorableItemRepositoryMock
+
+        $this->entityManagerMock
             ->expects(self::never())
             ->method('persist');
 
-        $this->scorableItemRepositoryMock
+        $this->entityManagerMock
             ->expects(self::never())
             ->method('flush');
 
@@ -363,5 +247,123 @@ class ThreeBlindScoringStrategyTest extends TestCase
         self::expectExceptionMessage(ScoringStrategyRunException::fromScoresEvaluationFailed()->getMessage());
 
         $this->subject->run($deliveryExecutionMock);
+    }
+    public function getItemsForMatchingScores(): array
+    {
+        $scorableItemMock1 = $this->createMock(ScorableItem::class);
+        $scorableItemMock1
+            ->expects(self::once())
+            ->method('setOutcomeDeclarations')
+            ->with(self::OUTCOME_DECLARATIONS_MAP);
+
+        $scorableItemMock1
+            ->expects(self::once())
+            ->method('setStatusScored');
+
+
+        $scorableItemMock2 = $this->createMock(ScorableItem::class);
+        $scorableItemMock2
+            ->expects(self::once())
+            ->method('setOutcomeDeclarations')
+            ->with(self::OUTCOME_DECLARATIONS_MAP);
+
+        $scorableItemMock2
+            ->expects(self::once())
+            ->method('setStatusScored');
+
+        return [$scorableItemMock1, $scorableItemMock2];
+    }
+
+    public function getLowestGradeAchievedElementsForMatchingScores(): array
+    {
+        $lowestGradeAchievedMock1 = $this->createMock(LowestGradeAchieved::class);
+        $lowestGradeAchievedMock1->method('getIsNotEnoughBasisForAssessment')->willReturn(false);
+        $lowestGradeAchievedMock1->method('getIsSuspicious')->willReturn(false);
+        $lowestGradeAchievedMock1->method('getGradeAchieved')->willReturn(self::LOWEST_GRADE_ACHIEVED_1);
+        $lowestGradeAchievedMock1->method('getLowestScores')->willReturn(self::LOWEST_SCORES_1);
+
+        $lowestGradeAchievedMock2 = $this->createMock(LowestGradeAchieved::class);
+        $lowestGradeAchievedMock2->method('getIsNotEnoughBasisForAssessment')->willReturn(false);
+        $lowestGradeAchievedMock2->method('getIsSuspicious')->willReturn(false);
+        $lowestGradeAchievedMock2->method('getGradeAchieved')->willReturn(self::LOWEST_GRADE_ACHIEVED_1);
+        $lowestGradeAchievedMock2->method('getLowestScores')->willReturn(self::LOWEST_SCORES_2);
+
+        return [self::SCORER_1 => $lowestGradeAchievedMock1, self::SCORER_2 => $lowestGradeAchievedMock2];
+    }
+
+    public function getItemsForNotMatchingScores(): array
+    {
+        $scorableItemMock1 = $this->createMock(ScorableItem::class);
+        $scorableItemMock1
+            ->expects(self::never())
+            ->method('setOutcomeDeclarations');
+
+        $scorableItemMock1
+            ->expects(self::never())
+            ->method('setStatusScored');
+
+
+        $scorableItemMock2 = $this->createMock(ScorableItem::class);
+        $scorableItemMock2
+            ->expects(self::never())
+            ->method('setOutcomeDeclarations');
+
+        $scorableItemMock2
+            ->expects(self::never())
+            ->method('setStatusScored');
+
+        return [$scorableItemMock1, $scorableItemMock2];
+    }
+
+    public function getLowestGradeAchievedElementsForNotMatchingScores(): array
+    {
+        $lowestGradeAchievedMock1 = $this->createMock(LowestGradeAchieved::class);
+        $lowestGradeAchievedMock1->method('getIsNotEnoughBasisForAssessment')->willReturn(false);
+        $lowestGradeAchievedMock1->method('getIsSuspicious')->willReturn(false);
+        $lowestGradeAchievedMock1->method('getGradeAchieved')->willReturn(self::LOWEST_GRADE_ACHIEVED_1);
+        $lowestGradeAchievedMock1->method('getLowestScores')->willReturn(self::LOWEST_SCORES_1);
+
+        $lowestGradeAchievedMock2 = $this->createMock(LowestGradeAchieved::class);
+        $lowestGradeAchievedMock2->method('getIsNotEnoughBasisForAssessment')->willReturn(false);
+        $lowestGradeAchievedMock2->method('getIsSuspicious')->willReturn(false);
+        $lowestGradeAchievedMock2->method('getGradeAchieved')->willReturn(self::LOWEST_GRADE_ACHIEVED_2);
+        $lowestGradeAchievedMock2->method('getLowestScores')->willReturn(self::LOWEST_SCORES_3);
+
+        return [self::SCORER_1 => $lowestGradeAchievedMock1, self::SCORER_2 => $lowestGradeAchievedMock2];
+    }
+
+    public function getSubmissions(
+        ScorableItem $scorableItemMock1,
+        ScorableItem $scorableItemMock2
+    ): ScorableElementSubmissionCollection|MockObject
+    {
+        $scorableItemSubmissionMock1 = $this->createMock(ScorableElementSubmission::class);
+        $scorableItemSubmissionMock1->method('getScorableElementId')->willReturn(1);
+
+        $scorableItemSubmissionMock2 = $this->createMock(ScorableElementSubmission::class);
+        $scorableItemSubmissionMock2->method('getScorableElementId')->willReturn(2);
+
+        $scorableItemSubmissionMock3 = $this->createMock(ScorableElementSubmission::class);
+        $scorableItemSubmissionMock3->method('getScorableElementId')->willReturn(1);
+
+        $scorableItemSubmissionMock4 = $this->createMock(ScorableElementSubmission::class);
+        $scorableItemSubmissionMock4->method('getScorableElementId')->willReturn(2);
+
+        $scorableElementSubmissionsCollectionMock = $this->createMock(ScorableElementSubmissionCollection::class);
+        $scorableElementSubmissionsCollectionMock->method('count')->willReturn(4);
+        $scorableElementSubmissionsCollectionMock->method('toArray')->willReturn(
+            [
+                $scorableItemSubmissionMock1,
+                $scorableItemSubmissionMock2,
+                $scorableItemSubmissionMock3,
+                $scorableItemSubmissionMock4
+            ]
+        );
+
+        $scorableElementSubmissionsCollectionMock->method('getScorableElements')->willReturn(
+            [$scorableItemMock1, $scorableItemMock2]
+        );
+
+        return $scorableElementSubmissionsCollectionMock;
     }
 }

@@ -10,8 +10,8 @@ declare(strict_types=1);
 namespace App\Tests\Unit\Qti\AssessmentResult\Update\Updater;
 
 use App\Domain\Entity\DeliveryExecution;
+use App\Domain\Entity\ScorableElementSubmission;
 use App\Domain\Entity\ScorableItem;
-use App\Domain\Entity\ScorableItemSubmission;
 use App\Qti\AssessmentResult\AssessmentResultInterface;
 use App\Qti\AssessmentResult\Component\AssessmentResultComponentNavigator;
 use App\Qti\AssessmentResult\Update\Exception\UpdateAssessmentResultException;
@@ -83,7 +83,7 @@ class AssessmentResultItemLevelUpdaterTest extends TestCase
             ->method('getExternallyScoredItems')
             ->willReturn($items);
 
-        $scorableItemSubmissionMock = $this->createMock(ScorableItemSubmission::class);
+        $scorableItemSubmissionMock = $this->createMock(ScorableElementSubmission::class);
         $scorableItemSubmissionMock->method('getScorerId')->willReturn('scorerId');
 
         $scorableItemsSubmissionsMock = $this->createMock(ArrayCollection::class);
@@ -91,7 +91,7 @@ class AssessmentResultItemLevelUpdaterTest extends TestCase
         $scorableItemsSubmissionsMock->method('first')->willReturn($scorableItemSubmissionMock);
 
         $scorableItemMock = $this->createMock(ScorableItem::class);
-        $scorableItemMock->method('getScorableItemSubmissions')->willReturn($scorableItemsSubmissionsMock);
+        $scorableItemMock->method('getScorableElementSubmissions')->willReturn($scorableItemsSubmissionsMock);
 
         $deliveryExecutionMock
             ->expects(self::exactly(count($items)))

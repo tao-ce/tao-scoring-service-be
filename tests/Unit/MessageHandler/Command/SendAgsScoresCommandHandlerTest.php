@@ -125,7 +125,7 @@ final class SendAgsScoresCommandHandlerTest extends TestCase
         $this->assessmentResultCalculatorMock
             ->expects(self::once())
             ->method('recalculateResults')
-            ->with($deliveryExecutionMock)
+            ->with($deliveryExecutionMock, false)
             ->willThrowException(new Exception('Error'));
 
         $this->loggerMock
@@ -163,6 +163,11 @@ final class SendAgsScoresCommandHandlerTest extends TestCase
             ->method('getId')
             ->willReturn(self::DELIVERY_EXECUTION_ID);
 
+        $deliveryExecutionMock
+            ->expects(self::once())
+            ->method('isAppeal')
+            ->willReturn(false);
+
         $this->deliveryExecutionRepositoryMock
             ->expects(self::once())
             ->method('find')
@@ -172,7 +177,7 @@ final class SendAgsScoresCommandHandlerTest extends TestCase
         $this->assessmentResultCalculatorMock
             ->expects(self::once())
             ->method('recalculateResults')
-            ->with($deliveryExecutionMock)
+            ->with($deliveryExecutionMock, false)
             ->willReturn($assessmentResultUpdateMock);
 
         $this->assessmentResultXmlParserMock

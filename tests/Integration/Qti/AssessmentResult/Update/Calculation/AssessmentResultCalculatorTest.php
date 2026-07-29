@@ -81,7 +81,7 @@ class AssessmentResultCalculatorTest extends KernelTestCase
             $deliveryExecution->addScorableItem($scorableItem);
         }
 
-        $result = $this->subject->recalculateResults($deliveryExecution);
+        $result = $this->subject->recalculateResults($deliveryExecution, false);
 
         $this->ensureResultMatchesExpectedXml($result, $testName, $updateName);
     }

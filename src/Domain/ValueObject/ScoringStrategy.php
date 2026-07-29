@@ -13,8 +13,8 @@ use App\Domain\Exception\ScoringStrategyException;
 
 final readonly class ScoringStrategy
 {
-    public const STRATEGY_SIMPLE = 'simpleScoringStrategy';
-    public const STRATEGY_3_BLIND = 'threeBlindScoringStrategy';
+    public const STRATEGY_SIMPLE = 'simple';
+    public const STRATEGY_3_BLIND = 'tripleBlind';
 
     private string $scoringStrategy;
 

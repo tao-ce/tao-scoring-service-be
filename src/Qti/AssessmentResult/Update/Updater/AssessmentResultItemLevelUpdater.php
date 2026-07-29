@@ -11,7 +11,7 @@ namespace App\Qti\AssessmentResult\Update\Updater;
 
 use App\Domain\Entity\DeliveryExecution;
 use App\Domain\Entity\ScorableItem;
-use App\Domain\Entity\ScorableItemSubmission;
+use App\Domain\Entity\ScorableElementSubmission;
 use App\Qti\AssessmentResult\AssessmentResultInterface;
 use App\Qti\AssessmentResult\Component\AssessmentResultComponentNavigator;
 use App\Qti\AssessmentResult\Update\Exception\UpdateAssessmentResultException;
@@ -40,14 +40,15 @@ class AssessmentResultItemLevelUpdater
         DeliveryExecution $deliveryExecution,
         AssessmentTestInterface $assessmentTest,
         AssessmentResultInterface $assessmentResult,
-        AssessmentResultUpdate $assessmentResultUpdate
+        AssessmentResultUpdate $assessmentResultUpdate,
+        bool $isAppeal = false,
     ): void {
         foreach ($assessmentTest->getExternallyScoredItems() as $item) {
             if (
                 $this->validateItemResult($item, $assessmentResult) &&
                 $this->validateScorability($item)
             ) {
-                $this->updateResult($item, $deliveryExecution, $assessmentResult, $assessmentResultUpdate);
+                $this->updateResult($item, $deliveryExecution, $assessmentResult, $assessmentResultUpdate, $isAppeal);
             }
         }
     }
@@ -68,11 +69,12 @@ class AssessmentResultItemLevelUpdater
         AssessmentItemInterface $item,
         DeliveryExecution $deliveryExecution,
         AssessmentResultInterface $assessmentResult,
-        AssessmentResultUpdate $assessmentResultUpdate
+        AssessmentResultUpdate $assessmentResultUpdate,
+        bool $isAppeal,
     ): void {
         $scorableItem = $this->getScorableItemById($item->getIdentifier(), $deliveryExecution);
         $itemResult = $this->getItemResultById($item->getIdentifier(), $assessmentResult);
-        $itemResultUpdate = $this->updateItemResult($scorableItem, $itemResult);
+        $itemResultUpdate = $this->updateItemResult($scorableItem, $itemResult, $isAppeal);
 
         $assessmentResultUpdate->addItemResult($itemResultUpdate);
     }
@@ -99,7 +101,7 @@ class AssessmentResultItemLevelUpdater
         return $itemResult;
     }
 
-    private function updateItemResult(ScorableItem $scorableItem, ItemResult $itemResult): ItemResultUpdate
+    private function updateItemResult(ScorableItem $scorableItem, ItemResult $itemResult, bool $isAppeal): ItemResultUpdate
     {
 
         $itemResultUpdate = new ItemResultUpdate(
@@ -109,7 +111,13 @@ class AssessmentResultItemLevelUpdater
         );
 
         $totalScore = 0;
-        foreach ($scorableItem->getOutcomeDeclarations() as $outcomeDeclaration) {
+
+        $outcomeDeclarations = $isAppeal
+            ? $scorableItem->getAppealOutcomeDeclarations()
+            : $scorableItem->getOutcomeDeclarations()
+        ;
+
+        foreach ($outcomeDeclarations as $outcomeDeclaration) {
             $variableId = $outcomeDeclaration['outcomeDeclarationId'];
             $score = (float)$outcomeDeclaration['score'];
             $totalScore += $score;
@@ -132,19 +140,19 @@ class AssessmentResultItemLevelUpdater
 
     private function getLatestScorerIdForScorableItem(ScorableItem $scorableItem): ?string
     {
-        if (0 === count($scorableItem->getScorableItemSubmissions()->toArray())) {
+        if (0 === count($scorableItem->getScorableElementSubmissions()->toArray())) {
             return null;
         }
         
-        if (1 === count($scorableItem->getScorableItemSubmissions()->toArray())) {
-            return $scorableItem->getScorableItemSubmissions()->first()->getScorerId();
+        if (1 === count($scorableItem->getScorableElementSubmissions()->toArray())) {
+            return $scorableItem->getScorableElementSubmissions()->first()->getScorerId();
         }
 
 
         $newest = null;
 
-        /* @var ScorableItemSubmission $scorableItemSubmission*/
-        foreach ($scorableItem->getScorableItemSubmissions()->toArray() as $scorableItemSubmission) {
+        /* @var ScorableElementSubmission $scorableItemSubmission*/
+        foreach ($scorableItem->getScorableElementSubmissions()->toArray() as $scorableItemSubmission) {
             if (null === $newest) {
                 $newest = $scorableItemSubmission;
                 continue;

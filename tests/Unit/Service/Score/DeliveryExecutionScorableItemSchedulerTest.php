@@ -14,7 +14,7 @@ use App\Domain\Entity\DeliveryExecution;
 use App\Domain\Entity\ScorableItem;
 use App\Domain\Exception\ProcessingRuleGetterException;
 use App\Domain\ValueObject\ResponseHandler\ScheduleProcessingRule;
-use App\Factory\ScorableItemScheduleFactory;
+use App\Factory\ScorableElementScheduleFactory;
 use App\Qti\AssessmentTest\AssessmentItemInterface;
 use App\Service\ResponseHandler\ProcessingRule\ProcessingRuleGetter;
 use App\Service\Score\DeliveryExecutionScorableItemScheduler;
@@ -26,7 +26,7 @@ use Psr\Log\LoggerInterface;
 final class DeliveryExecutionScorableItemSchedulerTest extends TestCase
 {
     private ProcessingRuleGetter|MockObject $processingRuleGetterMock;
-    private ScorableItemScheduleFactory|MockObject $scorableItemScheduleFactoryMock;
+    private ScorableElementScheduleFactory|MockObject $scorableElementScheduleFactoryMock;
     private LoggerInterface|MockObject $loggerMock;
     private DeliveryExecution|MockObject $deliveryExecutionMock;
     private AssessmentItemInterface|MockObject $itemMock;
@@ -39,10 +39,10 @@ final class DeliveryExecutionScorableItemSchedulerTest extends TestCase
     {
         $this->processingRuleGetterMock = $this->createMock(ProcessingRuleGetter::class);
         $this->loggerMock = $this->createMock(LoggerInterface::class);
-        $this->scorableItemScheduleFactoryMock = $this->createMock(ScorableItemScheduleFactory::class);
+        $this->scorableElementScheduleFactoryMock = $this->createMock(ScorableElementScheduleFactory::class);
         $this->deliveryExecutionScorableItemScheduler = new DeliveryExecutionScorableItemScheduler(
             $this->processingRuleGetterMock,
-            $this->scorableItemScheduleFactoryMock,
+            $this->scorableElementScheduleFactoryMock,
             $this->loggerMock
         );
 
@@ -95,7 +95,7 @@ final class DeliveryExecutionScorableItemSchedulerTest extends TestCase
 
         $this->processingRuleGetterMock
             ->expects(self::once())
-            ->method('getScheduleProcessingRulesFrom')
+            ->method('getScheduleProcessingRulesFromItem')
             ->with($this->deliveryExecutionMock, $this->itemMock)
             ->willThrowException(new ProcessingRuleGetterException('Error'));
 
@@ -137,7 +137,7 @@ final class DeliveryExecutionScorableItemSchedulerTest extends TestCase
     
         $this->processingRuleGetterMock
             ->expects(self::once())
-            ->method('getScheduleProcessingRulesFrom')
+            ->method('getScheduleProcessingRulesFromItem')
             ->with($this->deliveryExecutionMock, $this->itemMock)
             ->willReturn($scheduleProcessingRulesCollectionMock);
 
@@ -184,7 +184,7 @@ final class DeliveryExecutionScorableItemSchedulerTest extends TestCase
         
         $this->processingRuleGetterMock
             ->expects(self::once())
-            ->method('getScheduleProcessingRulesFrom')
+            ->method('getScheduleProcessingRulesFromItem')
             ->with($this->deliveryExecutionMock, $this->itemMock)
             ->willReturn($scheduleProcessingRulesCollectionMock);
 

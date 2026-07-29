@@ -13,58 +13,62 @@ framework:
         transports:
             ags:
                 options:
-                    topic:
-                        name: '%messenger.transport.ags.topic%'
                     subscription:
                         pull:
                             returnImmediately: true
-                        name: '%messenger.transport.ags.subscription%'
-            failures:
-                options:
-                    topic:
-                        name: '%messenger.transport.failures.topic%'
-                    subscription:
-                        pull:
-                            returnImmediately: true
-                        name: '%messenger.transport.failures.subscription%'
             scores:
                 options:
-                    topic:
-                        name: '%messenger.transport.scores.topic%'
                     subscription:
                         pull:
                             returnImmediately: true
-                        name: '%messenger.transport.scores.subscription%'
             submissions:
                 options:
-                    topic:
-                        name: '%messenger.transport.submissions.topic%'
                     subscription:
                         pull:
                             returnImmediately: true
-                        name: '%messenger.transport.submissions.subscription%'
-
             grader-executions:
                 options:
-                    subscription:
-                        pull:
-                            returnImmediately: true
-                        name: '%messenger.transport.grader-executions.subscription%'
                     topic:
                         name: '%messenger.transport.grader-executions.topic%'
+                    subscription:
+                        pull:
+                            returnImmediately: true
             grader-scores:
                 options:
+                    topic:
+                        name: '%messenger.transport.grader-scores.topic%'
                     subscription:
                         pull:
                             returnImmediately: true
-                        name: '%messenger.transport.grader-scores.subscription%'
-                    topic:
-                        name: '%messenger.transport.grader-scores.topic%'
             grader-publications:
+                options:
+                    topic:
+                        name: '%messenger.transport.grader-publications.topic%'
+                    subscription:
+                        pull:
+                            returnImmediately: true
+            data-policy-removal-request:
                 options:
                     subscription:
                         pull:
                             returnImmediately: true
-                        name: '%messenger.transport.grader-publications.subscription%'
-                    topic:
-                        name: '%messenger.transport.grader-publications.topic%'
+            data-policy-removal-confirmation:
+                options:
+                    subscription:
+                        pull:
+                            returnImmediately: true
+            data-policy-full-removal-check:
+                options:
+                    subscription:
+                        pull:
+                            returnImmediately: true
+            data-policy-full-removal-confirmation:
+                options:
+                    subscription:
+                        pull:
+                            returnImmediately: true
+            failures:
+                options:
+                    subscription:
+                        pull:
+                            returnImmediately: true

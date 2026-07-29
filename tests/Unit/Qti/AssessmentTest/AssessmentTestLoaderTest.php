@@ -18,6 +18,7 @@ use App\Qti\AssessmentTest\Search\QtiComponentSearchInterface;
 use App\Qti\Model\Component;
 use App\Scoring\Component\ComponentIdentifiersGetter;
 use Exception;
+use League\Flysystem\FilesystemException;
 use League\Flysystem\FilesystemOperator;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -27,6 +28,7 @@ final class AssessmentTestLoaderTest extends TestCase
 {
     private const LOCALE = 'locale_1';
     private const TEST_XML_FILENAME = 'compact-test.xml';
+    private const MANIFEST_XML_FILENAME = 'imsmanifest.xml';
     private const PATH_LOCALE = '__locale';
     private const DELIVERY_ID = 'delivery-id-123';
     private FilesystemOperator|MockObject $storageMock;
@@ -56,18 +58,29 @@ final class AssessmentTestLoaderTest extends TestCase
         );
     }
 
+    /**
+     * @throws FilesystemException
+     */
     public function testLoadByDeliveryIdAndLogTheException(): void
     {
-        $pathWithoutLocale = sprintf(
+        $testPathWithoutLocale = sprintf(
             '%s/%s',
             self::DELIVERY_ID,
             self::TEST_XML_FILENAME
         );
+        $manifestPathWithoutLocale = sprintf(
+            '%s/%s',
+            self::DELIVERY_ID,
+            self::MANIFEST_XML_FILENAME
+        );
 
         $this->storageMock
-            ->expects(self::once())
+            ->expects(self::atLeastOnce())
             ->method('read')
-            ->with($pathWithoutLocale)
+            ->withConsecutive(
+                [$testPathWithoutLocale],
+                [$manifestPathWithoutLocale]
+            )
             ->willReturn('xmlContent');
 
         $itemMock = $this->createMock(AssessmentItemInterface::class);
@@ -100,18 +113,30 @@ final class AssessmentTestLoaderTest extends TestCase
         self::assertSame($testMock, $this->subject->loadByDeliveryId(self::DELIVERY_ID));
     }
 
+    /**
+     * @throws FilesystemException
+     */
     public function testLoadByDeliveryId(): void
     {
-        $pathWithoutLocale = sprintf(
+        $testPathWithoutLocale = sprintf(
             '%s/%s',
             self::DELIVERY_ID,
             self::TEST_XML_FILENAME
         );
+        $manifestPathWithoutLocale = sprintf(
+            '%s/%s',
+            self::DELIVERY_ID,
+            self::MANIFEST_XML_FILENAME
+        );
 
-        $this->storageMock
-            ->expects(self::once())
+        $this
+            ->storageMock
+            ->expects(self::atLeastOnce())
             ->method('read')
-            ->with($pathWithoutLocale)
+            ->withConsecutive(
+                [$testPathWithoutLocale],
+                [$manifestPathWithoutLocale]
+            )
             ->willReturn('xmlContent');
 
         $itemMock = $this->createMock(AssessmentItemInterface::class);
@@ -155,20 +180,34 @@ final class AssessmentTestLoaderTest extends TestCase
         self::assertSame($assessmentTestStub, $this->subject->loadByDeliveryId(self::DELIVERY_ID));
     }
 
+    /**
+     * @throws FilesystemException
+     */
     public function testLoadByDeliveryIdAndLocaleWithLocale(): void
     {
-        $pathWithLocale = sprintf(
+        $testPathWithoutLocale = sprintf(
             '%s/%s/%s/%s',
             self::DELIVERY_ID,
             self::PATH_LOCALE,
             self::LOCALE,
             self::TEST_XML_FILENAME
         );
+        $manifestPathWithoutLocale = sprintf(
+            '%s/%s/%s/%s',
+            self::DELIVERY_ID,
+            self::PATH_LOCALE,
+            self::LOCALE,
+            self::MANIFEST_XML_FILENAME
+        );
 
-        $this->storageMock
-            ->expects(self::once())
+        $this
+            ->storageMock
+            ->expects(self::atLeastOnce())
             ->method('read')
-            ->with($pathWithLocale)
+            ->withConsecutive(
+                [$testPathWithoutLocale],
+                [$manifestPathWithoutLocale]
+            )
             ->willReturn('xmlContent');
 
         $itemMock = $this->createMock(AssessmentItemInterface::class);
@@ -215,20 +254,34 @@ final class AssessmentTestLoaderTest extends TestCase
         );
     }
 
+    /**
+     * @throws FilesystemException
+     */
     public function testLoadByDeliveryIdAndLocaleWithLocaleAndLogException(): void
     {
-        $pathWithLocale = sprintf(
+        $testPathWithoutLocale = sprintf(
             '%s/%s/%s/%s',
             self::DELIVERY_ID,
             self::PATH_LOCALE,
             self::LOCALE,
             self::TEST_XML_FILENAME
         );
+        $manifestPathWithoutLocale = sprintf(
+            '%s/%s/%s/%s',
+            self::DELIVERY_ID,
+            self::PATH_LOCALE,
+            self::LOCALE,
+            self::MANIFEST_XML_FILENAME
+        );
 
-        $this->storageMock
-            ->expects(self::once())
+        $this
+            ->storageMock
+            ->expects(self::atLeastOnce())
             ->method('read')
-            ->with($pathWithLocale)
+            ->withConsecutive(
+                [$testPathWithoutLocale],
+                [$manifestPathWithoutLocale]
+            )
             ->willReturn('xmlContent');
 
         $itemMock = $this->createMock(AssessmentItemInterface::class);
@@ -261,18 +314,31 @@ final class AssessmentTestLoaderTest extends TestCase
         self::assertSame($testMock, $this->subject->loadByDeliveryIdAndLocale(self::DELIVERY_ID, self::LOCALE));
     }
 
+    /**
+     * @throws FilesystemException
+     */
     public function testLoadByDeliveryIdAndLocaleWithoutLocale(): void
     {
-        $pathWithoutLocale = sprintf(
+        $testPathWithoutLocale = sprintf(
             '%s/%s',
             self::DELIVERY_ID,
             self::TEST_XML_FILENAME
+
+        );
+        $manifestPathWithoutLocale = sprintf(
+            '%s/%s',
+            self::DELIVERY_ID,
+            self::MANIFEST_XML_FILENAME
         );
 
-        $this->storageMock
-            ->expects(self::once())
+        $this
+            ->storageMock
+            ->expects(self::atLeastOnce())
             ->method('read')
-            ->with($pathWithoutLocale)
+            ->withConsecutive(
+                [$testPathWithoutLocale],
+                [$manifestPathWithoutLocale]
+            )
             ->willReturn('xmlContent');
 
         $itemMock = $this->createMock(AssessmentItemInterface::class);

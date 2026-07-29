@@ -17,24 +17,12 @@ use Psr\Log\LoggerInterface;
 
 class DeliveryCreator
 {
-    /** @var DeliveryFactory */
-    private $deliveryFactory;
-
-    /** @var DeliveryRepository */
-    private $deliveryRepository;
-
-    /** @var LoggerInterface */
-    private $logger;
 
     public function __construct(
-        DeliveryFactory $deliveryFactory,
-        DeliveryRepository $deliveryRepository,
-        LoggerInterface $logger
-    ) {
-        $this->deliveryFactory = $deliveryFactory;
-        $this->deliveryRepository = $deliveryRepository;
-        $this->logger = $logger;
-    }
+        private readonly DeliveryFactory $deliveryFactory,
+        private readonly DeliveryRepository $deliveryRepository,
+        private readonly LoggerInterface $logger
+    ) { }
 
     /**
      * @throws ORMException
@@ -52,7 +40,7 @@ class DeliveryCreator
             $testTitle,
             $testQtiIdentifier,
             $tenantId,
-            $defaultLocale,
+            $defaultLocale
         );
 
         foreach ($eligibleEngines as $eligibleEngine) {

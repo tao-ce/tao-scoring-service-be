@@ -1,7 +1,7 @@
 <?php
 
 // SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
-// Copyright (C) 2020 (original work) Open Assessment Technologies SA;
+// Copyright (C) 2020-2025 (original work) Open Assessment Technologies SA;
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
 
@@ -12,6 +12,7 @@ namespace App\Scoring\Model;
 use App\Domain\Collection\ScorableItems;
 use App\Domain\Entity\DeliveryExecution;
 use App\Domain\Entity\ScorableItem;
+use App\Domain\Entity\ScorableTest;
 
 class ScorableDeliveryExecutionCollection
 {
@@ -21,6 +22,7 @@ class ScorableDeliveryExecutionCollection
     private array $qtiIdentifiers;
     
     private ScorableItems $scorableItems;
+    private ?ScorableTest $scorableTest = null;
 
     public function __construct(DeliveryExecution $deliveryExecution)
     {
@@ -54,5 +56,15 @@ class ScorableDeliveryExecutionCollection
     public function getScorableItems(): ScorableItems
     {
         return $this->scorableItems;
+    }
+
+    public function getScorableTest(): ?ScorableTest
+    {
+        return $this->scorableTest;
+    }
+
+    public function setScorableTest(?ScorableTest $scorableTest): void
+    {
+        $this->scorableTest = $scorableTest;
     }
 }

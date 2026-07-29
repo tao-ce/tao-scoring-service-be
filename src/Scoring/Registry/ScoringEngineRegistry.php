@@ -17,6 +17,7 @@ use App\Scoring\Engine\HblScoringEngine;
 use App\Scoring\Engine\ScoringEngineInterface;
 use App\Scoring\Exception\ScoringEngineNotFoundException;
 use App\Scoring\Exception\UnprocessableItemException;
+use App\Scoring\Exception\UnprocessableTestException;
 use Throwable;
 
 class ScoringEngineRegistry
@@ -92,6 +93,12 @@ class ScoringEngineRegistry
                     $eligibleScoringEngines[] = $scoringEngineName;
                 }
             }
+
+            if ($test->hasOutcomeDeclarations() && $scoringEngine->supportsTest($test)) {
+                if (!in_array($scoringEngineName, $eligibleScoringEngines)) {
+                    $eligibleScoringEngines[] = $scoringEngineName;
+                }
+            }
         }
 
         return $eligibleScoringEngines;
@@ -139,6 +146,26 @@ class ScoringEngineRegistry
         }
         
         return ScoringEnginesCollection::fromArray($scoringEnginesForItem);
+    }
+
+    /**
+     * @throws UnprocessableTestException
+     */
+    public function getScoringEnginesForTest(AssessmentTestInterface $test): ScoringEnginesCollection
+    {
+        $scoringEnginesForTest = [];
+        /* @var ScoringEngineInterface $scoringEngine */
+        foreach ($this->scoringEngines as $scoringEngine) {
+            if ($scoringEngine->supportsTest($test)) {
+                $scoringEnginesForTest[] = $scoringEngine;
+            }
+        }
+
+        if (0 === count($scoringEnginesForTest)) {
+            throw UnprocessableTestException::scoringEngineNotFound($test->getIdentifier());
+        }
+
+        return ScoringEnginesCollection::fromArray($scoringEnginesForTest);
     }
 
     /**

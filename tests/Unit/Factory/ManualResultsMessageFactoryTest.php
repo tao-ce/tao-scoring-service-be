@@ -30,7 +30,7 @@ class ManualResultsMessageFactoryTest extends TestCase
         $resultUpdateMock = $this->createMock(AssessmentResultUpdate::class);
         $deliveryExecutionMock = $this->createDeliveryExecutionMock();
 
-        $message = $this->subject->createMessage($resultUpdateMock, $deliveryExecutionMock);
+        $message = $this->subject->createMessage($resultUpdateMock, $deliveryExecutionMock, null);
 
         $this->assertInstanceOf(ManualResultsMessage::class, $message);
     }

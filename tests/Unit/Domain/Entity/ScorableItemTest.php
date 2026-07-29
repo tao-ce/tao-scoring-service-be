@@ -63,7 +63,7 @@ final class ScorableItemTest extends TestCase
 
     public function testItCanSetValidStatus(): void
     {
-        foreach (['scheduled', 'pending', 'scored', 'failed', 'cancelled'] as $status) {
+        foreach (['scheduled', 'pending', 'scored', 'appealScored', 'failed', 'cancelled'] as $status) {
             $this->subject->setStatus($status);
             self::assertSame($status, $this->subject->getStatus());
         }
@@ -73,7 +73,7 @@ final class ScorableItemTest extends TestCase
     {
         $this->expectException(LogicException::class);
         $this->expectExceptionMessage(
-            '"INVALID_STATUS" is not on a list of allowed statuses: (scheduled, pending, scored, failed, cancelled)'
+            '"INVALID_STATUS" is not on a list of allowed statuses: (scheduled, pending, scored, appealScored, failed, cancelled)'
         );
 
         $this->subject->setStatus('INVALID_STATUS');

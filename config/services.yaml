@@ -216,3 +216,14 @@ services:
 
     Psr\Http\Client\ClientInterface:
         alias: GuzzleHttp\ClientInterface
+
+    monolog.formatter.gcloud_json:
+        class: Monolog\Formatter\GoogleCloudLoggingFormatter
+
+    App\Messenger\Serializer\CompositeMessageSerializer:
+        arguments:
+            $defaultSerializer: '@messenger.transport.symfony_serializer'
+
+    App\Command\Gcp\WorkerPubSubCommand:
+        arguments:
+            $envelopeSerializer: '@App\Messenger\Serializer\CompositeMessageSerializer'

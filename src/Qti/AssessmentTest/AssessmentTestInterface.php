@@ -1,7 +1,7 @@
 <?php
 
 // SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
-// Copyright (C) 2020 (original work) Open Assessment Technologies SA;
+// Copyright (C) 2020-2025 (original work) Open Assessment Technologies SA;
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
 
@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Qti\AssessmentTest;
 
+use App\Qti\AssessmentTest\Collection\AssessmentOutcomeDeclarationCollection;
 use qtism\data\AssessmentSection;
 use qtism\data\processing\OutcomeProcessing;
 
@@ -17,6 +18,8 @@ interface AssessmentTestInterface
     public function getId(): string;
 
     public function getTitle(): string;
+
+    public function getIdentifier(): string;
 
     /**
      * @return AssessmentItemInterface[]
@@ -55,4 +58,7 @@ interface AssessmentTestInterface
     public function getSections(): array;
 
     public function getOutcomeProcessing(): ?OutcomeProcessing;
+
+    public function getOutcomeDeclarations(): ?AssessmentOutcomeDeclarationCollection;
+    public function hasOutcomeDeclarations(): bool;
 }

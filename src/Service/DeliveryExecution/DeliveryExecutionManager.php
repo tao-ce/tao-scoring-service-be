@@ -11,7 +11,7 @@ namespace App\Service\DeliveryExecution;
 
 use App\Domain\Entity\DeliveryExecution;
 use App\Domain\Entity\ScorableItem;
-use App\Domain\Entity\ScorableItemSchedule;
+use App\Domain\Entity\ScorableElementSchedule;
 use App\Domain\Exception\DeliveryExecutionStorerException;
 use App\Repository\DeliveryExecutionRepository;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
@@ -46,9 +46,9 @@ class DeliveryExecutionManager
 
                     $scorableItem->setStatus(ScorableItem::STATUS_CANCELLED);
 
-                    /** @var ScorableItemSchedule $scorableItemSchedule */
-                    foreach($scorableItem->getScorableItemSchedules() as $scorableItemSchedule) {
-                        $scorableItemSchedule->setStatus(ScorableItemSchedule::STATUS_CANCELLED);
+                    /** @var ScorableElementSchedule $scorableElementSchedule */
+                    foreach($scorableItem->getScorableElementSchedules() as $scorableElementSchedule) {
+                        $scorableElementSchedule->setStatus(ScorableElementSchedule::STATUS_CANCELLED);
                     }
 
                 }

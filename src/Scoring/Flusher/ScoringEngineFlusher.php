@@ -1,7 +1,7 @@
 <?php
 
 // SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
-// Copyright (C) 2022-2024 (original work) Open Assessment Technologies SA;
+// Copyright (C) 2022-2025 (original work) Open Assessment Technologies SA;
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
 
@@ -37,7 +37,6 @@ class ScoringEngineFlusher implements ScoringEngineFlusherInterface
     public function flushDelivery(ScorableDeliveryCollection $scorableDeliveryCollection): void
     {
         $delivery = $scorableDeliveryCollection->getDelivery();
-
         try {
             $this->messageBus->dispatch(
                 new CreateDeliveryCommand(
@@ -47,6 +46,7 @@ class ScoringEngineFlusher implements ScoringEngineFlusherInterface
                     $delivery->getTestQtiIdentifier(),
                     $delivery->getReceivedAtTimestamp(),
                     $scorableDeliveryCollection->getItems(),
+                    $scorableDeliveryCollection->getTests(),
                     $this->scoringEngineName
                 )
             );
@@ -72,6 +72,7 @@ class ScoringEngineFlusher implements ScoringEngineFlusherInterface
                     $this->scoringEngineName,
                     $deliveryExecution->getTaoTestTakerGroupIdentifier(),
                     $this->getResponses($scorableDeliveryExecutionCollection),
+                    $this->getTestResponse($scorableDeliveryExecutionCollection),
                     $deliveryExecution->getAttempt(),
                     $deliveryExecution->getLocale(),
                 )
@@ -85,6 +86,12 @@ class ScoringEngineFlusher implements ScoringEngineFlusherInterface
 
     private function getResponses(ScorableDeliveryExecutionCollection $scorableDeliveryExecutionCollection): array
     {
+        $scorableItems = $scorableDeliveryExecutionCollection->getScorableItems();
+
+        if ($scorableItems->isEmpty()) {
+            return [];
+        }
+
         $itemResponses = $scorableDeliveryExecutionCollection->getScorableItems()->getMap();
 
         $qtiIdentifiers = $scorableDeliveryExecutionCollection->getQtiIdentifiers();
@@ -129,5 +136,16 @@ class ScoringEngineFlusher implements ScoringEngineFlusherInterface
         );
 
         return $itemResponses;
+    }
+
+    private function getTestResponse(ScorableDeliveryExecutionCollection $scorableDeliveryExecutionCollection): array
+    {
+        $scorableTest = $scorableDeliveryExecutionCollection->getScorableTest();
+
+        if ($scorableTest === null) {
+            return [];
+        }
+
+        return ['testIdentifier' => $scorableTest->getTestIdentifier()];
     }
 }

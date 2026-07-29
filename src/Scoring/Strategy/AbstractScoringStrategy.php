@@ -10,23 +10,19 @@ declare(strict_types=1);
 namespace App\Scoring\Strategy;
 
 use App\Domain\Entity\DeliveryExecution;
-use App\Domain\Entity\ScorableItem;
-use App\Domain\Entity\ScorableItemSubmission;
 use App\Domain\ValueObject\ScoringStrategy;
-use App\Repository\ScorableItemRepository;
-use App\Repository\ScorableItemSubmissionRepository;
-use App\Scoring\Evaluator\ScoresEvaluator;
+use App\Repository\ScorableElementSubmissionRepository;
 use App\Scoring\Exception\ScoringStrategyRunException;
 use App\Service\ScoringEvent\ScoringEventsDispatcher;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Exception\ORMException;
 use Psr\Log\LoggerInterface;
 
 abstract class AbstractScoringStrategy implements ScoringStrategyInterface
 {
     public function __construct(
-        protected readonly ScorableItemSubmissionRepository $scorableItemSubmissionRepository,
-        protected readonly ScorableItemRepository $scorableItemRepository,
-        protected readonly ScoresEvaluator $scoresEvaluator,
+        protected readonly ScorableElementSubmissionRepository $scorableElementSubmissionRepository,
+        protected readonly EntityManagerInterface $entityManager,
         protected readonly ScoringEventsDispatcher $scoringEventsDispatcher,
         protected readonly LoggerInterface $logger,
     )
@@ -43,24 +39,6 @@ abstract class AbstractScoringStrategy implements ScoringStrategyInterface
      * @throws ScoringStrategyRunException
      */
     public abstract function run(DeliveryExecution $deliveryExecution): void;
-
-    /**
-     * @throws ORMException
-     */
-    protected function scoreScorableItems(array $scorableItemsSubmissions): void
-    {
-        /* @var ScorableItemSubmission $scorableItemSubmission */
-        foreach ($scorableItemsSubmissions as $scorableItemSubmission) {
-            $scorableItem = $scorableItemSubmission->getScorableItem();
-
-            $scorableItem->setOutcomeDeclarations($scorableItemSubmission->getOutcomeDeclarations());
-            $scorableItem->setStatus(ScorableItem::STATUS_SCORED);
-
-            $this->scorableItemRepository->persist($scorableItem);
-        }
-
-        $this->scorableItemRepository->flush();
-    }
 
     /**
      * @throws ScoringStrategyRunException
@@ -82,22 +60,5 @@ abstract class AbstractScoringStrategy implements ScoringStrategyInterface
             $deliveryExecution->getTaoIdentifier(),
             $this->getName()
         );
-    }
-
-    protected function groupScorableItemSubmissionsByScorer(array $scorableItemsSubmissions): array
-    {
-        $grouped = [];
-
-        /* @var ScorableItemSubmission $scorableItemSubmission */
-        foreach ($scorableItemsSubmissions as $scorableItemSubmission) {
-
-            if (!isset($grouped[$scorableItemSubmission->getScorerId()])) {
-                $grouped[$scorableItemSubmission->getScorerId()] = [];
-            }
-
-            $grouped[$scorableItemSubmission->getScorerId()][$scorableItemSubmission->getScorableItem()->getId()] = $scorableItemSubmission;
-        }
-
-        return $grouped;
     }
 }

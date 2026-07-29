@@ -13,6 +13,7 @@ use App\Domain\Entity\Delivery;
 use App\Domain\Entity\DeliveryExecution;
 use App\Factory\DeliveryExecutionFactory;
 use App\Qti\AssessmentTest\Collection\AssessmentItemCollection;
+use App\Qti\AssessmentTest\Loader\AssessmentTestLoaderInterface;
 use App\Service\Assessment\AssessmentItemsGetter;
 use App\Service\Assessment\AssessmentResultDownloader;
 use App\Service\DeliveryExecution\DeliveryExecutionCreator;
@@ -36,7 +37,7 @@ final class DeliveryExecutionCreatorTest extends TestCase
     private DeliveryExecutionStatusUpdater|MockObject $deliveryExecutionStatusUpdaterMock;   
     private DeliveryExecutionTransaction|MockObject  $deliveryExecutionTransactionMock;
     private DeliveryExecutionManager|MockObject  $deliveryExecutionManagerMock;
-
+    private AssessmentTestLoaderInterface|MockObject $assessmentTestLoaderMock;
     private DeliveryExecutionCreator $subject;
 
     protected function setUp(): void
@@ -50,10 +51,13 @@ final class DeliveryExecutionCreatorTest extends TestCase
         $this->deliveryExecutionStatusUpdaterMock = $this->createMock(DeliveryExecutionStatusUpdater::class);
         $this->deliveryExecutionTransactionMock = $this->createMock(DeliveryExecutionTransaction::class);
         $this->deliveryExecutionManagerMock = $this->createMock(DeliveryExecutionManager::class);
+        $this->assessmentTestLoaderMock = $this->createMock(AssessmentTestLoaderInterface::class);
+
 
         $this->subject = new DeliveryExecutionCreator(
             $this->assessmentResultDownloaderMock,
             $this->assessmentItemsGetterMock,
+            $this->assessmentTestLoaderMock,
             $this->deliveryExecutionFactoryMock,
             $this->deliveryExecutionItemProcessorMock,
             $this->deliveryExecutionStorerMock,

@@ -113,6 +113,7 @@ final class ScoringEngineFlusherTest extends KernelTestCase
             $delivery->getTestQtiIdentifier(),
             $delivery->getReceivedAtTimestamp(),
             [[1], [2], [3]],
+            [],
             $scoringEngineName
         );
 
@@ -146,7 +147,8 @@ final class ScoringEngineFlusherTest extends KernelTestCase
             $deliveryExecution->getTaoTestTakerIdentifier(),
             $scoringEngineName,
             $deliveryExecution->getTaoTestTakerGroupIdentifier(),
-            [[1], [2], [3]]
+            [[1], [2], [3]],
+            []
         );
 
         $this->messageBusMock->expects(self::exactly(1))
@@ -180,6 +182,7 @@ final class ScoringEngineFlusherTest extends KernelTestCase
             $scoringEngineName,
             $deliveryExecution->getTaoTestTakerGroupIdentifier(),
             [[1], [2], [3]],
+            [],
             2
         );
 
@@ -214,6 +217,7 @@ final class ScoringEngineFlusherTest extends KernelTestCase
             $scoringEngineName,
             $deliveryExecution->getTaoTestTakerGroupIdentifier(),
             [[1], [2], [3]],
+            [],
             1,
             'locale_1'
         );

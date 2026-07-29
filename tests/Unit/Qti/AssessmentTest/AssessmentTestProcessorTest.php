@@ -20,6 +20,7 @@ use App\Scoring\Exception\ScoringEngineRecoverableException;
 use App\Scoring\Exception\UnprocessableItemException;
 use App\Scoring\Flusher\ScoringEnginesFlusher;
 use App\Scoring\Registry\ScoringEngineRegistry;
+use App\Service\Delivery\DeliveryUpdater;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -42,6 +43,9 @@ final class AssessmentTestProcessorTest extends TestCase
     /** @var ScoringEnginesFlusher|MockObject */
     private ScoringEnginesFlusher $scoringEnginesFlusherMock;
 
+    /** @var DeliveryUpdater|MockObject */
+    private DeliveryUpdater $deliveryUpdaterMock;
+
     /** @var LoggerInterface|MockObject */
     private LoggerInterface $loggerMock;
 
@@ -53,6 +57,8 @@ final class AssessmentTestProcessorTest extends TestCase
         $this->deliveryMock->method('getTenantId')->willReturn(self::TENANT_ID);
         $this->deliveryMock->method('getTaoIdentifier')->willReturn(self::TAO_DELIVERY_IDENTIFIER);
 
+        $this->deliveryUpdaterMock = $this->createMock(DeliveryUpdater::class);
+
         $this->scoringEngineRegistryMock = $this->createMock(ScoringEngineRegistry::class);
         $this->scoringEnginesFlusherMock = $this->createMock(ScoringEnginesFlusher::class);
         $this->loggerMock = $this->createMock(LoggerInterface::class);
@@ -60,6 +66,7 @@ final class AssessmentTestProcessorTest extends TestCase
         $this->subject = new AssessmentTestProcessor(
             $this->scoringEngineRegistryMock,
             $this->scoringEnginesFlusherMock,
+            $this->deliveryUpdaterMock,
             $this->loggerMock
         );
     }

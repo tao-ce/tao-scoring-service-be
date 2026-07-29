@@ -12,6 +12,7 @@ namespace App\Factory;
 use App\Domain\Entity\DeliveryExecution;
 
 use App\Domain\ValueObject\TaskType;
+use OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\DeliveryExecutionNotEnoughBasisScoringEvent;
 use OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\ReviewerRequiredScoringEvent;
 use OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\ScorerRequiredScoringEvent;
 use OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\ScoresSubmittedScoringEvent;
@@ -21,50 +22,79 @@ use OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\ScoringStrategy
 class ScoringEventsFactory
 {
 
-    public function createScoresSubmittedScoringEvent(DeliveryExecution $deliveryExecution, string $scorerId, TaskType $taskType): ScoresSubmittedScoringEvent
+    public function createScoresSubmittedScoringEvent(
+        DeliveryExecution $deliveryExecution,
+        string $scorerId,
+        TaskType $taskType,
+        bool $suspicious = false,
+        bool $notEnoughBasisForAssessment = false,
+        bool $isAdministrative = false,
+    ): ScoresSubmittedScoringEvent
     {
         return new ScoresSubmittedScoringEvent(
             $deliveryExecution->getTenantId(),
             $deliveryExecution->getTaoIdentifier(),
             $scorerId,
-            $taskType->asString()
+            $taskType->asString(),
+            $suspicious,
+            $notEnoughBasisForAssessment,
+            $deliveryExecution->isAppeal(),
+            $isAdministrative
         );
     }
 
-    public function createReviewRequiredScoringEvent(DeliveryExecution $deliveryExecution): ReviewerRequiredScoringEvent
+    public function createReviewRequiredScoringEvent(DeliveryExecution $deliveryExecution, bool $isAdministrative, string $eventMessage = ''): ReviewerRequiredScoringEvent
     {
         return new ReviewerRequiredScoringEvent(
             $deliveryExecution->getTenantId(),
             $deliveryExecution->getTaoIdentifier(),
             $deliveryExecution->getScoringStrategy()->asString(),
+            $eventMessage,
+            $isAdministrative,
         );
     }
 
-    public function createScorerRequiredScoringEvent(DeliveryExecution $deliveryExecution): ScorerRequiredScoringEvent
+    public function createScorerRequiredScoringEvent(DeliveryExecution $deliveryExecution, bool $isAdministrative, string $eventMessage = ''): ScorerRequiredScoringEvent
     {
         return new ScorerRequiredScoringEvent(
             $deliveryExecution->getTenantId(),
             $deliveryExecution->getTaoIdentifier(),
             $deliveryExecution->getScoringStrategy()->asString(),
+            $eventMessage,
+            $isAdministrative,
         );
     }
 
-    public function createScoringStrategyFailedScoringEvent(DeliveryExecution $deliveryExecution, string $message): ScoringStrategyFailedScoringEvent
+    public function createScoringStrategyFailedScoringEvent(DeliveryExecution $deliveryExecution, bool $isAdministrative, string $eventMessage = ''): ScoringStrategyFailedScoringEvent
     {
         return new ScoringStrategyFailedScoringEvent(
             $deliveryExecution->getTenantId(),
             $deliveryExecution->getTaoIdentifier(),
             $deliveryExecution->getScoringStrategy()->asString(),
-            $message
+            $eventMessage,
+            $isAdministrative,
         );
     }
 
-    public function createScoringStrategySuccessfulScoringEvent(DeliveryExecution $deliveryExecution): ScoringStrategySuccessfulScoringEvent
+    public function createScoringStrategySuccessfulScoringEvent(DeliveryExecution $deliveryExecution, bool $isAdministrative, string $eventMessage = ''): ScoringStrategySuccessfulScoringEvent
     {
         return new ScoringStrategySuccessfulScoringEvent(
             $deliveryExecution->getTenantId(),
             $deliveryExecution->getTaoIdentifier(),
-            $deliveryExecution->getScoringStrategy()->asString()
+            $deliveryExecution->getScoringStrategy()->asString(),
+            $eventMessage,
+            $isAdministrative,
+        );
+    }
+
+    public function createNotEnoughBasisScoringEvent(DeliveryExecution $deliveryExecution, bool $isAdministrative, string $eventMessage = ''): DeliveryExecutionNotEnoughBasisScoringEvent
+    {
+        return new DeliveryExecutionNotEnoughBasisScoringEvent(
+            $deliveryExecution->getTenantId(),
+            $deliveryExecution->getTaoIdentifier(),
+            $deliveryExecution->getScoringStrategy()->asString(),
+            $eventMessage,
+            $isAdministrative,
         );
     }
 }

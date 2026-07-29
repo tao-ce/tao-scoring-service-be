@@ -1,7 +1,7 @@
 <?php
 
 // SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
-// Copyright (C) 2022 (original work) Open Assessment Technologies SA;
+// Copyright (C) 2022-2025 (original work) Open Assessment Technologies SA;
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
 
@@ -10,14 +10,18 @@ declare(strict_types=1);
 namespace App\Service\Score;
 
 use App\Domain\Entity\DeliveryExecution;
+use App\Domain\Entity\ScorableElementSchedule;
 use App\Domain\Entity\ScorableItem;
-use App\Domain\Entity\ScorableItemSchedule;
+use App\Domain\Entity\ScorableTest;
 use App\Domain\Exception\DeliveryExecutionSubmitterException;
 use App\Domain\Exception\ScoringEngineValidatorException;
 use App\Gateway\AssessmentResultDownloadGatewayInterface;
 use App\Qti\AssessmentTest\AssessmentItemInterface;
+use App\Qti\AssessmentTest\AssessmentTestInterface;
 use App\Qti\AssessmentTest\Collection\AssessmentItemCollection;
+use App\Qti\AssessmentTest\Loader\AssessmentTestLoader;
 use App\Repository\ScorableItemRepository;
+use App\Repository\ScorableTestRepository;
 use App\Scoring\Flusher\ScoringEnginesFlusherInterface;
 use App\Scoring\Registry\ScoringEngineRegistry;
 use App\Service\Assessment\AssessmentItemsGetter;
@@ -26,64 +30,73 @@ use App\Service\DeliveryExecution\DeliveryExecutionStorer;
 use Psr\Log\LoggerInterface;
 use Throwable;
 
+/**
+ * @property mixed $submittedTests
+ */
 class DeliveryExecutionSubmitter
 {
-    private AssessmentResultDownloadGatewayInterface $assessmentResultDownloadGateway;
-    private AssessmentItemsGetter $assessmentItemsGetter;
-    private ScoringEngineRegistry $scoringEngineRegistry;
-    private ScoringEnginesFlusherInterface $scoringEnginesFlusher;
-    private DeliveryExecutionScorableItemValidator $deliveryExecutionScorableItemValidator;
-    private ScorableItemScheduleValidator $scorableItemScheduleValidator;
-    private DeliveryExecutionStorer $deliveryExecutionStorer;
-    private DeliveryExecutionStatusUpdater $deliveryExecutionStatusUpdater;
-    private ScorableItemRepository $scorableItemRepository;
-    private LoggerInterface $logger;
-
     /** @var ScorableItem[] */
     private array $submittedItems = [];
 
+    /** @var ScorableTest[] */
+    private array $submittedTests = [];
+
     public function __construct(
-        AssessmentResultDownloadGatewayInterface $assessmentResultDownloadGateway,
-        AssessmentItemsGetter $assessmentItemsGetter,
-        ScoringEngineRegistry $scoringEngineRegistry,
-        ScoringEnginesFlusherInterface $scoringEnginesFlusher,
-        DeliveryExecutionScorableItemValidator $deliveryExecutionScorableItemValidator,
-        ScorableItemScheduleValidator $scorableItemScheduleValidator,
-        DeliveryExecutionStorer $deliveryExecutionStorer,
-        DeliveryExecutionStatusUpdater $deliveryExecutionStatusUpdater,
-        ScorableItemRepository $scorableItemRepository,
-        LoggerInterface $logger
-    ) {
-        $this->assessmentResultDownloadGateway = $assessmentResultDownloadGateway;
-        $this->assessmentItemsGetter = $assessmentItemsGetter;
-        $this->scoringEngineRegistry = $scoringEngineRegistry;
-        $this->scoringEnginesFlusher = $scoringEnginesFlusher;
-        $this->deliveryExecutionScorableItemValidator = $deliveryExecutionScorableItemValidator;
-        $this->scorableItemScheduleValidator = $scorableItemScheduleValidator;
-        $this->deliveryExecutionStorer = $deliveryExecutionStorer;
-        $this->deliveryExecutionStatusUpdater = $deliveryExecutionStatusUpdater;
-        $this->scorableItemRepository = $scorableItemRepository;
-        $this->logger = $logger;
-    }
+        private readonly AssessmentResultDownloadGatewayInterface $assessmentResultDownloadGateway,
+        private readonly AssessmentItemsGetter $assessmentItemsGetter,
+        private readonly AssessmentTestLoader $assessmentTestLoader,
+        private readonly ScoringEngineRegistry $scoringEngineRegistry,
+        private readonly ScoringEnginesFlusherInterface $scoringEnginesFlusher,
+        private readonly DeliveryExecutionScorableElementValidator $deliveryExecutionScorableElementValidator,
+        private readonly ScorableElementScheduleValidator $scorableElementScheduleValidator,
+        private readonly DeliveryExecutionStorer $deliveryExecutionStorer,
+        private readonly DeliveryExecutionStatusUpdater $deliveryExecutionStatusUpdater,
+        private readonly ScorableItemRepository $scorableItemRepository,
+        private readonly ScorableTestRepository $scorableTestRepository,
+        private readonly LoggerInterface $logger
+    ) { }
 
     public function submit(DeliveryExecution $deliveryExecution): void
     {
-        $itemCollection = $this->getItemCollectionFrom($deliveryExecution);
-        foreach ($itemCollection->getItems() as $item) {
-            if ($this->validateItem($deliveryExecution, $item)) {
-                
-                $scorableItem = $deliveryExecution->getScorableItemById($item->getIdentifier());
-                
-                /** @var ScorableItemSchedule $scorableItemSchedule */
-                foreach($scorableItem->getScorableItemSchedules() as $scorableItemSchedule) {
-                    if($this->validateItemSchedule($deliveryExecution, $item, $scorableItemSchedule)) {
-                        $this->scoreItem(
+        if ($deliveryExecution->isTestLevelScorable()) {
+            $test = $this->getTestFrom($deliveryExecution);
+
+            if ($this->validateTest($deliveryExecution, $test)) {
+                $scorableTest = $deliveryExecution->getScorableTest();
+
+                /** @var ScorableElementSchedule $scorableElementSchedule */
+                foreach($scorableTest->getScorableElementSchedules() as $scorableElementSchedule) {
+                    if($this->validateTestSchedule($deliveryExecution, $test, $scorableElementSchedule)) {
+
+                        $this->scoreTest(
                             $deliveryExecution,
-                            $item,
-                            $scorableItem,
-                            $scorableItemSchedule->getEngineName());
-    
-                        $scorableItemSchedule->setStatus(ScorableItemSchedule::STATUS_SENT);
+                            $test,
+                            $scorableTest,
+                            $scorableElementSchedule->getEngineName());
+
+                        $scorableElementSchedule->setStatus(ScorableElementSchedule::STATUS_SENT);
+                    }
+                }
+            }
+
+        } else {
+            $itemCollection = $this->getItemCollectionFrom($deliveryExecution);
+            foreach ($itemCollection->getItems() as $item) {
+                if ($this->validateItem($deliveryExecution, $item)) {
+
+                    $scorableItem = $deliveryExecution->getScorableItemById($item->getIdentifier());
+
+                    /** @var ScorableElementSchedule $scorableElementSchedule */
+                    foreach($scorableItem->getScorableElementSchedules() as $scorableElementSchedule) {
+                        if($this->validateItemSchedule($deliveryExecution, $item, $scorableElementSchedule)) {
+                            $this->scoreItem(
+                                $deliveryExecution,
+                                $item,
+                                $scorableItem,
+                                $scorableElementSchedule->getEngineName());
+
+                            $scorableElementSchedule->setStatus(ScorableElementSchedule::STATUS_SENT);
+                        }
                     }
                 }
             }
@@ -91,6 +104,7 @@ class DeliveryExecutionSubmitter
 
         $this->sendResponses($deliveryExecution);
         $this->resetScorableItem();
+        $this->resetScorableTest();
         $this->updateDeliveryExecution($deliveryExecution);
     }
 
@@ -112,10 +126,18 @@ class DeliveryExecutionSubmitter
         );
     }
 
+    private function getTestFrom(DeliveryExecution $deliveryExecution): AssessmentTestInterface
+    {
+        $delivery = $deliveryExecution->getDelivery();
+        $locale = $delivery->getDefaultLocale() === $deliveryExecution->getLocale() ? null : $deliveryExecution->getLocale();
+
+        return $this->assessmentTestLoader->loadByDeliveryIdAndLocale($delivery->getTaoIdentifier(), $locale);
+    }
+
     private function validateItem(DeliveryExecution $deliveryExecution, AssessmentItemInterface $item): bool
     {
         try {
-            $this->deliveryExecutionScorableItemValidator->validate($deliveryExecution, $item);
+            $this->deliveryExecutionScorableElementValidator->validate($deliveryExecution, $item);
         } catch (ScoringEngineValidatorException $scoringEngineValidatorException) {
             $this->logger->debug(
                 sprintf(
@@ -131,33 +153,82 @@ class DeliveryExecutionSubmitter
 
         return true;
     }
-    
+
+    private function validateTest(DeliveryExecution $deliveryExecution, AssessmentTestInterface $test): bool
+    {
+        try {
+            $this->deliveryExecutionScorableElementValidator->validateTest($deliveryExecution, $test);
+        } catch (ScoringEngineValidatorException $scoringEngineValidatorException) {
+            $this->logger->debug(
+                sprintf(
+                    '[T:%s] Test `%s` will not be submitted: %s',
+                    $deliveryExecution->getTenantId(),
+                    $test->getIdentifier(),
+                    $scoringEngineValidatorException->getMessage()
+                )
+            );
+
+            return false;
+        }
+
+        return true;
+    }
+
     private function validateItemSchedule(
         DeliveryExecution $deliveryExecution,
         AssessmentItemInterface $item,
-        ScorableItemSchedule $scorableItemSchedule): bool{
-        
+        ScorableElementSchedule $scorableElementSchedule): bool{
+
         try {
-            $this->scorableItemScheduleValidator->validate($scorableItemSchedule);
+            $this->scorableElementScheduleValidator->validate($scorableElementSchedule);
         } catch (ScoringEngineValidatorException $scoringEngineValidatorException) {
             $this->logger->debug(
                 sprintf(
                     '[T:%s] Item `%s` will not be submitted to engine %s: %s',
                     $deliveryExecution->getTenantId(),
                     $item->getIdentifier(),
-                    $scorableItemSchedule->getEngineName(),
+                    $scorableElementSchedule->getEngineName(),
                     $scoringEngineValidatorException->getMessage()
                 )
             );
-    
+
             return false;
         }
-        
+
         return true;
     }
 
-    private function scoreItem(DeliveryExecution $deliveryExecution, AssessmentItemInterface $item, ScorableItem $scorableItem, string $engineName): void
-    {
+    private function validateTestSchedule(
+        DeliveryExecution $deliveryExecution,
+        AssessmentTestInterface $test,
+        ScorableElementSchedule $scorableElementSchedule
+    ): bool {
+
+        try {
+            $this->scorableElementScheduleValidator->validate($scorableElementSchedule);
+        } catch (ScoringEngineValidatorException $scoringEngineValidatorException) {
+            $this->logger->debug(
+                sprintf(
+                    '[T:%s] Test `%s` will not be submitted to engine %s: %s',
+                    $deliveryExecution->getTenantId(),
+                    $test->getIdentifier(),
+                    $scorableElementSchedule->getEngineName(),
+                    $scoringEngineValidatorException->getMessage()
+                )
+            );
+
+            return false;
+        }
+
+        return true;
+    }
+
+    private function scoreItem(
+        DeliveryExecution $deliveryExecution,
+        AssessmentItemInterface $item,
+        ScorableItem $scorableItem,
+        string $engineName
+    ): void {
         $scoringEngine = $this->scoringEngineRegistry->getScoringEngineByName($engineName);
 
         $this->logger->debug(
@@ -168,7 +239,7 @@ class DeliveryExecutionSubmitter
                 get_class($scoringEngine)
             )
         );
-        
+
         $scoringEngine->score($deliveryExecution, $item, $scorableItem);
 
         if(!isset($this->submittedItems[$scorableItem->getId()])) {
@@ -176,9 +247,36 @@ class DeliveryExecutionSubmitter
         }
     }
 
+    private function scoreTest(
+        DeliveryExecution $deliveryExecution,
+        AssessmentTestInterface $test,
+        ScorableTest $scorableTest,
+        string $engineName): void
+    {
+        $scoringEngine = $this->scoringEngineRegistry->getScoringEngineByName($engineName);
+
+        $this->logger->debug(
+            sprintf(
+                '[T:%s] Test `%s` will be sent to `%s`',
+                $deliveryExecution->getTenantId(),
+                $test->getIdentifier(),
+                get_class($scoringEngine)
+            )
+        );
+
+        $scoringEngine->scoreTest($deliveryExecution, $scorableTest);
+
+        if(!isset($this->submittedTests[$scorableTest->getId()])) {
+            $this->submittedTests[$scorableTest->getId()] = $scorableTest;
+        }
+    }
+
     private function sendResponses(DeliveryExecution $deliveryExecution): void
     {
-        if (0 === count($this->submittedItems)) {
+        if (
+            !$this->canBeScoredOnItemLevel($deliveryExecution) &&
+            !$this->canBeScoredOnTestLevel($deliveryExecution)
+        ) {
             $this->logger->debug(
                 sprintf(
                     '[T:%s] Delivery Execution `%s` has nothing sent',
@@ -200,10 +298,10 @@ class DeliveryExecutionSubmitter
     private function resetScorableItem(): void
     {
         foreach ($this->submittedItems as $scorableItem) {
-            
-            /** @var ScorableItemSchedule $scorableItemSchedule */
-            foreach ($scorableItem->getScorableItemSchedules() as $scorableItemSchedule) {
-                if($scorableItemSchedule->getStatus() === $scorableItemSchedule::STATUS_PENDING) {
+
+            /** @var ScorableElementSchedule $scorableElementSchedule */
+            foreach ($scorableItem->getScorableElementSchedules() as $scorableElementSchedule) {
+                if($scorableElementSchedule->getStatus() === $scorableElementSchedule::STATUS_PENDING) {
                     continue 2;
                 }
             }
@@ -211,15 +309,48 @@ class DeliveryExecutionSubmitter
         }
     }
 
+    private function resetScorableTest(): void
+    {
+        foreach ($this->submittedTests as $submittedTest) {
+
+            /** @var ScorableElementSchedule $scorableElementSchedule */
+            foreach ($submittedTest->getScorableElementSchedules() as $scorableElementSchedule) {
+                if($scorableElementSchedule->getStatus() === $scorableElementSchedule::STATUS_PENDING) {
+                    continue 2;
+                }
+            }
+            $submittedTest->setStatus(ScorableTest::STATUS_PENDING);
+        }
+    }
+
     private function updateDeliveryExecution(DeliveryExecution $deliveryExecution): void
     {
         $this->deliveryExecutionStorer->store($deliveryExecution);
 
-        if (0 === $this->scorableItemRepository->countByStatusSchedule($deliveryExecution)) {
+        if (
+            (
+                $deliveryExecution->isTestLevelScorable() &&
+                0 === $this->scorableTestRepository->countByStatusSchedule($deliveryExecution)
+            ) || (
+                $deliveryExecution->isItemLevelScorable() &&
+                0 === $this->scorableItemRepository->countByStatusSchedule($deliveryExecution))
+        )
+        {
             $this->deliveryExecutionStatusUpdater->updateStatusToSent($deliveryExecution);
+
             return;
         }
 
         $this->deliveryExecutionStatusUpdater->updateStatusToPending($deliveryExecution);
+    }
+
+    private function canBeScoredOnTestLevel(DeliveryExecution $deliveryExecution): bool
+    {
+        return ($deliveryExecution->isTestLevelScorable() && 0 !== count($this->submittedTests));
+    }
+
+    private function canBeScoredOnItemLevel(DeliveryExecution $deliveryExecution): bool
+    {
+        return ($deliveryExecution->isItemLevelScorable() && 0 !== count($this->submittedItems));
     }
 }

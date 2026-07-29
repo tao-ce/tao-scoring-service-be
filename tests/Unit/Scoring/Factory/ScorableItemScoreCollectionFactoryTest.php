@@ -43,10 +43,18 @@ class ScorableItemScoreCollectionFactoryTest extends TestCase
         $collection = $this->subject->create(
             self::SCORABLE_ITEM_ID,
             self::OUTCOME_DECLARATIONS,
-            $deliveryExecutionMock
+            $deliveryExecutionMock,
+            false,
+            false,
+            false,
+            null,
+            false
         );
 
         self::assertSame(self::SCORABLE_ITEM_ID, $collection->getScorableItem()->getQtiIdentifier());
         self::assertSame(self::OUTCOME_DECLARATIONS, $collection->getOutcomeDeclarations());
+        self::assertSame(false, $collection->hasNotEnoughBasisForAssessment());
+        self::assertSame(false, $collection->isSuspicious());
+        self::assertSame(false, $collection->isAppeal());
     }
 }

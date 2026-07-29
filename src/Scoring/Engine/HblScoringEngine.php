@@ -1,7 +1,7 @@
 <?php
 
 // SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
-// Copyright (C) 2020-2022 (original work) Open Assessment Technologies SA;
+// Copyright (C) 2020-2025 (original work) Open Assessment Technologies SA;
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
 
@@ -9,9 +9,11 @@ declare(strict_types=1);
 
 namespace App\Scoring\Engine;
 
+use App\Domain\Entity\Delivery;
 use App\Domain\ValueObject\ResponseHandler\EngineProcessingRule;
 use App\Qti\AssessmentResult\AssessmentResponse;
 use App\Qti\AssessmentTest\AssessmentItemInterface;
+use App\Qti\AssessmentTest\AssessmentTestInterface;
 use App\Qti\Model\Component;
 use App\Scoring\Component\ComponentIdentifiersGetter;
 use App\Scoring\Factory\ScorableDeliveryCollectionFactoryInterface;
@@ -42,6 +44,11 @@ class HblScoringEngine extends ScoringEngine
     public function supports(AssessmentItemInterface $item): bool
     {
         return $item->isScoredByExternalMachine() && $this->hasSupportedComponentIdentifier($item);
+    }
+
+    public function supportsTest(AssessmentTestInterface $test): bool
+    {
+        return false;
     }
     
     private function hasSupportedComponentIdentifier(AssessmentItemInterface $item): bool

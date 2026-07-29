@@ -43,7 +43,7 @@ class AssessmentResultCalculator
     /**
      * @throws FileNotFoundException
      */
-    public function recalculateResults(DeliveryExecution $deliveryExecution): AssessmentResultUpdate
+    public function recalculateResults(DeliveryExecution $deliveryExecution, bool $isAppeal): AssessmentResultUpdate
     {
         $delivery = $deliveryExecution->getDelivery();
         $test = $this->testLoader->loadByDeliveryId($delivery->getTaoIdentifier());
@@ -51,8 +51,11 @@ class AssessmentResultCalculator
         $qtiResult = $result->getResult();
         $resultUpdate = $this->assessmentResultUpdateFactory->createFromAssessmentResult($qtiResult);
 
-        $this->itemLevelVariablesUpdater->update($deliveryExecution, $test, $result, $resultUpdate);
-        $this->testLevelVariablesUpdater->update($test, $qtiResult, $resultUpdate);
+        if ($deliveryExecution->isItemLevelScorable()) {
+            $this->itemLevelVariablesUpdater->update($deliveryExecution, $test, $result, $resultUpdate, $isAppeal);
+        }
+
+        $this->testLevelVariablesUpdater->update($deliveryExecution, $test, $qtiResult, $resultUpdate, $isAppeal);
 
         return $resultUpdate;
     }

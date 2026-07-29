@@ -12,3 +12,8 @@ framework:
             grader-responses: 'sync://'
             grader-deliveries: 'sync://'
             grader-manual-results: 'sync://'
+            data-policy-removal-request: 'sync://'
+            data-policy-removal-confirmation: 'sync://'
+            data-policy-full-removal-check: 'sync://'
+            data-policy-full-removal-confirmation: 'sync://'
+

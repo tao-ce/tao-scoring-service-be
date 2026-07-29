@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+-->
+
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\Entity\ScorableTest" table="scorable_tests">
+        <id name="id" type="integer" column="id">
+            <generator/>
+        </id>
+        <field name="testIdentifier"/>
+
+        <field name="status"/>
+        <field name="outcomeDeclarations" type="array"/>
+        <field name="appealOutcomeDeclarations" type="array">
+            <options>
+                <option name="default">a:0:{}</option>
+            </options>
+        </field>
+        <one-to-one field="deliveryExecution" target-entity="App\Domain\Entity\DeliveryExecution" inversed-by="scorableTest">
+            <cascade>
+                <cascade-all/>
+            </cascade>
+        </one-to-one>
+        <one-to-many field="scorableElementSchedules" target-entity="App\Domain\Entity\ScorableElementSchedule" mapped-by="scorableTest">
+            <cascade>
+                <cascade-all/>
+            </cascade>
+        </one-to-many>
+        <one-to-many field="scorableElementSubmissions" target-entity="App\Domain\Entity\ScorableElementSubmission" mapped-by="scorableTest">
+            <cascade>
+                <cascade-all/>
+            </cascade>
+        </one-to-many>
+    </entity>
+</doctrine-mapping>

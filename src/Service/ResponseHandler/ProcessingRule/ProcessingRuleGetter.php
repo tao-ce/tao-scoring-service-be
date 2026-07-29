@@ -1,7 +1,7 @@
 <?php
 
 // SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
-// Copyright (C) 2022 (original work) Open Assessment Technologies SA;
+// Copyright (C) 2022-2025 (original work) Open Assessment Technologies SA;
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
 
@@ -17,6 +17,7 @@ use App\Domain\Exception\ProcessingRuleGetterException;
 use App\Domain\ValueObject\ResponseHandler\EngineProcessingRule;
 use App\Factory\ProcessingRulesFactory;
 use App\Qti\AssessmentTest\AssessmentItemInterface;
+use App\Qti\AssessmentTest\AssessmentTestInterface;
 use App\Scoring\Collection\ScoringEnginesCollection;
 use App\Scoring\Registry\ScoringEngineRegistry;
 use App\Service\ResponseHandler\ResponseHandlerGetter;
@@ -38,10 +39,30 @@ class ProcessingRuleGetter
         $this->scoringEngineRegistry = $scoringEngineRegistry;
     }
 
-    public function getScheduleProcessingRulesFrom(
+    public function getScheduleProcessingRulesFromItem(
         DeliveryExecution $deliveryExecution,
         AssessmentItemInterface $item
     ): ScheduleProcessingRulesCollection {
+
+        $processingRules = $this->getProcessingRules($deliveryExecution);
+        $scoringEngines = $this->scoringEngineRegistry->getScoringEnginesForItem($item);
+
+        return $this->getScheduleProcessingRules($processingRules, $scoringEngines);
+    }
+
+    public function getScheduleProcessingRulesFromTest(
+        DeliveryExecution $deliveryExecution,
+        AssessmentTestInterface $test,
+    ): ScheduleProcessingRulesCollection {
+
+        $processingRules = $this->getProcessingRules($deliveryExecution);
+        $scoringEngines = $this->scoringEngineRegistry->getScoringEnginesForTest($test);
+
+        return $this->getScheduleProcessingRules($processingRules, $scoringEngines);
+    }
+
+    private function getProcessingRules(DeliveryExecution $deliveryExecution): ProcessingRules
+    {
         try {
             $delivery = $deliveryExecution->getDelivery();
             $responseHandler = $this->responseHandlerGetter->getByDeliveryAndTenant(
@@ -57,15 +78,15 @@ class ProcessingRuleGetter
             throw ProcessingRuleGetterException::unableToGetProcessingRules();
         }
 
-        return $this->getScheduleProcessingRules($processingRules, $item);
+        return $processingRules;
     }
 
     private function getScheduleProcessingRules(
         ProcessingRules $processingRules,
-        AssessmentItemInterface $item
+        ScoringEnginesCollection $scoringEngines
     ): ScheduleProcessingRulesCollection {
 
-        $validGroupProcessingRules = $this->getValidGroupsFromRules($processingRules, $item);
+        $validGroupProcessingRules = $this->getValidGroupsFromRules($processingRules, $scoringEngines);
 
         if (empty($validGroupProcessingRules)) {
             throw ProcessingRuleGetterException::unableToGetEnginesProcessingRules();
@@ -80,7 +101,6 @@ class ProcessingRuleGetter
             if (null !== $scheduleProcessingRule && $scheduleProcessingRule->isEmpty()) {
                 $scheduleProcessingRule = null;
             }
-
             $scheduleProcessingRulesCollection->set($groupName, $scheduleProcessingRule);
         }
 
@@ -89,11 +109,10 @@ class ProcessingRuleGetter
 
     private function getValidGroupsFromRules(
         ProcessingRules $processingRules,
-        AssessmentItemInterface $item
+        ScoringEnginesCollection $scoringEngines
     ): array {
 
         $groups = [];
-        $scoringEngines = $this->scoringEngineRegistry->getScoringEnginesForItem($item);
 
         foreach ($processingRules->getAll() as $groupProcessingRule) {
             $engineProcessingRule = $groupProcessingRule->getEngineProcessingRule();
@@ -104,7 +123,6 @@ class ProcessingRuleGetter
 
         return $groups;
     }
-
 
     private function validateEngines(
         ScoringEnginesCollection $scoringEngines,

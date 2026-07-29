@@ -1,7 +1,7 @@
 <?php
 
 // SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
-// Copyright (C) 2022 (original work) Open Assessment Technologies SA;
+// Copyright (C) 2022-2025 (original work) Open Assessment Technologies SA;
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
 
@@ -11,8 +11,11 @@ namespace App\Service\Score;
 
 use App\Domain\Entity\DeliveryExecution;
 use App\Factory\ScorableItemFactory;
+use App\Factory\ScorableTestFactory;
 use App\Qti\AssessmentTest\AssessmentItemInterface;
+use App\Qti\AssessmentTest\AssessmentTestInterface;
 use App\Scoring\Exception\UnprocessableItemException;
+use App\Scoring\Exception\UnprocessableTestException;
 use App\Scoring\Registry\ScoringEngineRegistry;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Messenger\Exception\UnrecoverableMessageHandlingException;
@@ -20,19 +23,12 @@ use Throwable;
 
 class DeliveryExecutionItemScorer
 {
-    private ScoringEngineRegistry $scoringEngineRegistry;
-    private ScorableItemFactory $scorableItemFactory;
-    private LoggerInterface $logger;
-
     public function __construct(
-        ScoringEngineRegistry $scoringEngineRegistry,
-        ScorableItemFactory $scorableItemFactory,
-        LoggerInterface $logger
-    ) {
-        $this->scoringEngineRegistry = $scoringEngineRegistry;
-        $this->scorableItemFactory = $scorableItemFactory;
-        $this->logger = $logger;
-    }
+        private readonly ScoringEngineRegistry $scoringEngineRegistry,
+        private readonly ScorableItemFactory $scorableItemFactory,
+        private readonly ScorableTestFactory $scorableTestFactory,
+        private readonly LoggerInterface $logger,
+    ) { }
 
     /**
      * @throws UnrecoverableMessageHandlingException
@@ -50,6 +46,28 @@ class DeliveryExecutionItemScorer
             $this->logScoringEngineNotFound($tenantId, $deliveryExecution, $item);
         } catch (Throwable $throwable) {
             $errorMessage = $this->getErrorProcessingItemMessage($tenantId, $deliveryExecution, $item, $throwable);
+            $this->logger->error($errorMessage);
+
+            throw new UnrecoverableMessageHandlingException($errorMessage, $throwable->getCode(), $throwable);
+        }
+    }
+
+    /**
+     * @throws UnrecoverableMessageHandlingException
+     */
+    public function scoreTest(
+        string $tenantId,
+        DeliveryExecution $deliveryExecution,
+        AssessmentTestInterface $assessmentTest
+    ): void {
+        try {
+            $scorableTest = $this->scorableTestFactory->createFromTest($assessmentTest);
+            $this->validateTestEngine($tenantId, $assessmentTest);
+            $deliveryExecution->setScorableTest($scorableTest);
+        } catch (UnprocessableTestException $unprocessableTestException) {
+            $this->logScoringEngineNotFoundForTest($tenantId, $deliveryExecution, $assessmentTest);
+        } catch (Throwable $throwable) {
+            $errorMessage = $this->getErrorProcessingTestMessage($tenantId, $deliveryExecution, $assessmentTest, $throwable);
             $this->logger->error($errorMessage);
 
             throw new UnrecoverableMessageHandlingException($errorMessage, $throwable->getCode(), $throwable);
@@ -75,6 +93,28 @@ class DeliveryExecutionItemScorer
         }
     }
 
+    /**
+     * @throws UnprocessableTestException
+     */
+    private function validateTestEngine(
+        string $tenantId,
+        AssessmentTestInterface $assessmentTest
+    ): void
+    {
+        $scoringEngines = $this->scoringEngineRegistry->getScoringEnginesForTest($assessmentTest);
+
+        foreach ($scoringEngines->getAll() as $scoringEngine) {
+            $this->logger->info(
+                sprintf(
+                    '[T:%s] Test `%s` will be scored by `%s`',
+                    $tenantId,
+                    $assessmentTest->getIdentifier(),
+                    get_class($scoringEngine)
+                )
+            );
+        }
+    }
+
     private function logScoringEngineNotFound(
         string $tenantId,
         DeliveryExecution $deliveryExecution,
@@ -90,6 +130,21 @@ class DeliveryExecutionItemScorer
         );
     }
 
+    private function logScoringEngineNotFoundForTest(
+        string $tenantId,
+        DeliveryExecution $deliveryExecution,
+        AssessmentTestInterface $test
+    ): void {
+        $this->logger->warning(
+            sprintf(
+                '[T:%s] No scoring engine has been found for an externally scorable Test `%s` of delivery `%s`',
+                $tenantId,
+                $test->getIdentifier(),
+                $deliveryExecution->getDelivery()->getTaoIdentifier()
+            )
+        );
+    }
+
     private function getErrorProcessingItemMessage(
         string $tenantId,
         DeliveryExecution $deliveryExecution,
@@ -100,6 +155,21 @@ class DeliveryExecutionItemScorer
             '[T:%s] Error during processing item `%s` of delivery `%s`: %s',
             $tenantId,
             $item->getIdentifier(),
+            $deliveryExecution->getDelivery()->getTaoIdentifier(),
+            $throwable->getMessage()
+        );
+    }
+
+    private function getErrorProcessingTestMessage(
+        string $tenantId,
+        DeliveryExecution $deliveryExecution,
+        AssessmentTestInterface $test,
+        Throwable $throwable
+    ): string {
+        return sprintf(
+            '[T:%s] Error during processing Test `%s` of delivery `%s`: %s',
+            $tenantId,
+            $test->getIdentifier(),
             $deliveryExecution->getDelivery()->getTaoIdentifier(),
             $throwable->getMessage()
         );

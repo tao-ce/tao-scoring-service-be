@@ -92,8 +92,17 @@ class DeliveryExecutionRescoredEventHandler extends AbstractMessageHandler
                 return;
             }
 
-            $assessmentResultUpdate = $this->getDeliveryExecutionAssessmentResultUpdate($deliveryExecution);
-            $this->submitDeliveryExecutionAssessmentResultUpdate($assessmentResultUpdate, $deliveryExecution);
+            $oldAssessmentResultUpdate = null;
+
+            if ($deliveryExecution->isAppeal()) {
+                $assessmentResultUpdate = $this->getDeliveryExecutionAssessmentResultUpdate($deliveryExecution, true);
+                $oldAssessmentResultUpdate = $this->getDeliveryExecutionAssessmentResultUpdate($deliveryExecution);
+            } else {
+                $assessmentResultUpdate = $this->getDeliveryExecutionAssessmentResultUpdate($deliveryExecution);
+            }
+
+
+            $this->submitDeliveryExecutionAssessmentResultUpdate($assessmentResultUpdate, $deliveryExecution, $oldAssessmentResultUpdate);
 
         } catch (ScoringStrategyRunException $exception) {
 
@@ -117,10 +126,10 @@ class DeliveryExecutionRescoredEventHandler extends AbstractMessageHandler
     /**
      * @throws Throwable
      */
-    private function getDeliveryExecutionAssessmentResultUpdate(DeliveryExecution $deliveryExecution): AssessmentResultUpdate
+    private function getDeliveryExecutionAssessmentResultUpdate(DeliveryExecution $deliveryExecution, bool $isAppeal = false): AssessmentResultUpdate
     {
         try {
-            return $this->assessmentResultsCalculator->recalculateResults($deliveryExecution);
+            return $this->assessmentResultsCalculator->recalculateResults($deliveryExecution, $isAppeal);
         } catch (Throwable $exception) {
 
             $this->logger->error(
@@ -141,11 +150,12 @@ class DeliveryExecutionRescoredEventHandler extends AbstractMessageHandler
      */
     private function submitDeliveryExecutionAssessmentResultUpdate(
         AssessmentResultUpdate $resultUpdate,
-        DeliveryExecution $deliveryExecution
+        DeliveryExecution $deliveryExecution,
+        ?AssessmentResultUpdate $oldResultUpdate = null,
     ): void
     {
         try {
-            $this->resultSubmitterRegistry->submitResult($resultUpdate, $deliveryExecution);
+            $this->resultSubmitterRegistry->submitResult($resultUpdate, $deliveryExecution, $oldResultUpdate);
         } catch (Throwable $exception) {
             $this->deliveryExecutionStatusUpdater->updateStatusToError($deliveryExecution);
 

@@ -12,6 +12,7 @@ namespace App\Service\Assessment;
 use App\Domain\Exception\AssessmentItemGetterException;
 use App\Domain\Exception\AssessmentResultGetterException;
 use App\Qti\AssessmentTest\Collection\AssessmentItemCollection;
+use App\Qti\AssessmentTest\Collection\AssessmentOutcomeDeclarationCollection;
 use App\Qti\AssessmentTest\Loader\AssessmentTestLoaderInterface;
 use App\Qti\AssessmentResult\AssessmentItemResponse;
 use App\Qti\AssessmentResult\AssessmentResponse;
@@ -71,6 +72,15 @@ class AssessmentItemsGetter
             $this->getResponses($assessmentTest, $assessmentResults),
             $itemCollection
         );
+    }
+
+    public function getScorableOutcomeDeclarations(
+        string $taoDeliveryId,
+        ?string $locale,
+    ): ?AssessmentOutcomeDeclarationCollection {
+        $assessmentTest = $this->assessmentTestLoader->loadByDeliveryIdAndLocale($taoDeliveryId, $locale);
+
+        return $assessmentTest->getOutcomeDeclarations();
     }
 
     /**

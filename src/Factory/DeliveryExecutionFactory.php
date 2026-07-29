@@ -26,6 +26,8 @@ class DeliveryExecutionFactory
         ?int $attempt = 1,
         ?bool $current = true,
         ?string $locale = null,
+        bool $isItemLevelScorable = true,
+        bool $isTestLevelScorable = false,
     ): DeliveryExecution {
         $deliveryExecution = new DeliveryExecution(
             $taoIdentifier,
@@ -37,7 +39,9 @@ class DeliveryExecutionFactory
             $ltiAgsClaim,
             $attempt,
             $current,
-            $locale
+            $locale,
+            $isItemLevelScorable,
+            $isTestLevelScorable
         );
 
         if ($taoTestTakerGroupIdentifier) {

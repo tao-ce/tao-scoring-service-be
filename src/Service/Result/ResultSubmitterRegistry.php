@@ -30,7 +30,11 @@ class ResultSubmitterRegistry
         $this->logger = $logger;
     }
 
-    public function submitResult(AssessmentResultUpdate $resultUpdate, DeliveryExecution $deliveryExecution): void
+    public function submitResult(
+        AssessmentResultUpdate $resultUpdate,
+        DeliveryExecution $deliveryExecution,
+        ?AssessmentResultUpdate $oldResultUpdate = null
+    ): void
     {
         $submitter = $this->findSubmitter($deliveryExecution);
 
@@ -43,7 +47,7 @@ class ResultSubmitterRegistry
             )
         );
 
-        $submitter->submit($resultUpdate, $deliveryExecution);
+        $submitter->submit($resultUpdate, $deliveryExecution, $oldResultUpdate);
     }
 
     private function findSubmitter(DeliveryExecution $deliveryExecution): ResultSubmitterInterface

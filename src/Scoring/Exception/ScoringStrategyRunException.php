@@ -39,4 +39,9 @@ class ScoringStrategyRunException extends Exception
     {
         return new self('Scoring strategy run failed, terminating DeliveryExecution Scoring');
     }
+
+    public static function fromNotEnoughBasisForAssessment(NotEnoughBasisForAssessmentException $e): self
+    {
+        return new self($e->getMessage());
+    }
 }

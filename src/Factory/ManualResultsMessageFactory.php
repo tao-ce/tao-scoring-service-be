@@ -25,7 +25,8 @@ class ManualResultsMessageFactory
     private const SESSION_STATUS_FINAL = 'final';
     public function createMessage(
         AssessmentResultUpdate $resultUpdate,
-        DeliveryExecution $deliveryExecution
+        DeliveryExecution $deliveryExecution,
+        ?AssessmentResultUpdate $oldResultUpdate,
     ): ManualResultsMessage
     {
         return new ManualResultsMessage(
@@ -36,6 +37,8 @@ class ManualResultsMessageFactory
             $this->createTestResult($resultUpdate->getTestResult()),
             $this->createItemsResults($resultUpdate->getItemResults()),
             $deliveryExecution->getLocale(),
+            $oldResultUpdate ? $this->createTestResult($oldResultUpdate->getTestResult()) : null,
+            $oldResultUpdate ? $this->createItemsResults($oldResultUpdate->getItemResults()) : null,
         );
     }
     private function createTestResult(TestResultUpdate $testResultUpdate = null): ?TestResult

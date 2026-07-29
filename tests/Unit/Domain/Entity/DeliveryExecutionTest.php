@@ -67,6 +67,7 @@ class DeliveryExecutionTest extends TestCase
         self::assertSame(self::LOCALE, $this->subject->getLocale());
         self::assertEquals($this->subject->getScoringStrategy(), ScoringStrategy::getDefaultScoringStrategy());
         self::assertNull($this->subject->getScoringStrategySettings());
+        self::assertFalse($this->subject->isAppeal());
     }
 
     public function testSetAndGetTaoTestTakerGroupIdentifier(): void

@@ -22,10 +22,11 @@ use League\Flysystem\FilesystemOperator;
 use Psr\Log\LoggerInterface;
 use Throwable;
 
-final class AssessmentTestLoader implements AssessmentTestLoaderInterface
+class AssessmentTestLoader implements AssessmentTestLoaderInterface
 {
     private const LOCALE_PATH_NAME = '__locale';
-    private const TEST_XML_FILE_NAME = 'compact-test.xml';
+    private const COMPACT_TEST_XML_FILE_NAME = 'compact-test.xml';
+    private const IMS_MANIFEST_XML_FILE_NAME = 'imsmanifest.xml';
     private FilesystemOperator $qtiCompiledPackagesStorage;
     private AssessmentTestFactoryInterface $assessmentTestFactory;
     private QtiAssessmentItemFactoryInterface $qtiAssessmentItemFactory;
@@ -55,7 +56,9 @@ final class AssessmentTestLoader implements AssessmentTestLoaderInterface
     public function loadByDeliveryId(string $deliveryId): AssessmentTestInterface
     {
         $assessmentTest = $this->assessmentTestFactory->createFromXmlString(
-            $this->qtiCompiledPackagesStorage->read($this->filePath($deliveryId))
+            $this->loadXmlFile($deliveryId, self::COMPACT_TEST_XML_FILE_NAME),
+            $this->loadXmlFile($deliveryId, self::IMS_MANIFEST_XML_FILE_NAME),
+            $deliveryId
         );
 
         $items = $assessmentTest->getItems();
@@ -73,10 +76,11 @@ final class AssessmentTestLoader implements AssessmentTestLoaderInterface
      */
     public function loadByDeliveryIdAndLocale(string $deliveryId, ?string $locale = null): AssessmentTestInterface
     {
-        $path = empty($locale) ? $this->filePath($deliveryId) : $this->filePathLocale($deliveryId, $locale);
-
         $assessmentTest = $this->assessmentTestFactory->createFromXmlString(
-            $this->qtiCompiledPackagesStorage->read($path)
+            $this->loadXmlFile($deliveryId, self::COMPACT_TEST_XML_FILE_NAME, $locale),
+            $this->loadXmlFile($deliveryId, self::IMS_MANIFEST_XML_FILE_NAME, $locale),
+            $deliveryId,
+            $locale
         );
 
         $items = $assessmentTest->getItems();
@@ -95,12 +99,16 @@ final class AssessmentTestLoader implements AssessmentTestLoaderInterface
     public function loadByDeliveryIdWitLocalizedTests(string $deliveryId): AssessmentTestCollection
     {
         $defaultAssessmentTest = $this->assessmentTestFactory->createFromXmlString(
-            $this->qtiCompiledPackagesStorage->read($this->filePath($deliveryId))
+            $this->loadXmlFile($deliveryId, self::COMPACT_TEST_XML_FILE_NAME),
+            $this->loadXmlFile($deliveryId, self::IMS_MANIFEST_XML_FILE_NAME),
+            $deliveryId
         );
 
-        $this->processAssessmentTestItems($defaultAssessmentTest, $deliveryId);
+        $this->processAssessmentTest($defaultAssessmentTest, $deliveryId);
 
         $assessmentTestCollection = new AssessmentTestCollection();
+        $this->processAssessmentTestTest($defaultAssessmentTest);
+
         $assessmentTestCollection->addDefaultTest($defaultAssessmentTest);
 
         if ($this->qtiCompiledPackagesStorage->directoryExists($this->directoryPathLocales($deliveryId))) {
@@ -111,10 +119,15 @@ final class AssessmentTestLoader implements AssessmentTestLoaderInterface
                 $locale = end($path);
 
                 $localeAssessmentTest = $this->assessmentTestFactory->createFromXmlString(
-                    $this->qtiCompiledPackagesStorage->read($this->filePathLocale($deliveryId, $locale))
+                    $this->loadXmlFile($deliveryId, self::COMPACT_TEST_XML_FILE_NAME, $locale),
+                    $this->loadXmlFile($deliveryId, self::IMS_MANIFEST_XML_FILE_NAME, $locale),
+                    $deliveryId,
+                    $locale
                 );
 
-                $this->processAssessmentTestItems($localeAssessmentTest, $deliveryId, $locale);
+                $this->processAssessmentTest($localeAssessmentTest, $deliveryId, $locale);
+                $this->processAssessmentTestTest($localeAssessmentTest, $locale);
+
                 $assessmentTestCollection->addTest($localeAssessmentTest, $locale);
             }
         }
@@ -122,7 +135,7 @@ final class AssessmentTestLoader implements AssessmentTestLoaderInterface
         return $assessmentTestCollection;
     }
 
-    private function processAssessmentTestItems(AssessmentTestInterface $assessmentTest, string $deliveryId, ?string $locale = null): void
+    private function processAssessmentTest(AssessmentTestInterface $assessmentTest, string $deliveryId, ?string $locale = null): void
     {
         $items = $assessmentTest->getItems();
         foreach ($items as $item) {
@@ -132,18 +145,40 @@ final class AssessmentTestLoader implements AssessmentTestLoaderInterface
         }
     }
 
-    private function filePath(string $deliveryId): string
+    private function processAssessmentTestTest(AssessmentTestInterface $assessmentTest, ?string $locale = null): void
     {
-        return sprintf('%s/%s', $deliveryId, self::TEST_XML_FILE_NAME);
+        if ($assessmentTest->hasOutcomeDeclarations() && $locale) {
+            $assessmentTest->setLocale($locale);
+        }
     }
 
     private function directoryPathLocales(string $deliveryId): string
     {
         return sprintf('%s/%s', $deliveryId, self::LOCALE_PATH_NAME);
     }
-    private function filePathLocale(string $deliveryId, string $locale): string
+
+    /**
+     * @throws FilesystemException
+     */
+    private function loadXmlFile(string $deliveryId, string $xmlFile, ?string $locale = null): ?string
     {
-        return sprintf('%s/%s/%s/%s', $deliveryId, self::LOCALE_PATH_NAME, $locale, self::TEST_XML_FILE_NAME);
+        $filePath = empty($locale)
+            ? sprintf('%s/%s', $deliveryId, $xmlFile)
+            : sprintf('%s/%s/%s/%s', $deliveryId, self::LOCALE_PATH_NAME, $locale, $xmlFile);
+
+        try {
+            return $this->qtiCompiledPackagesStorage->read($filePath);
+        } catch (FilesystemException $e) {
+            if ($xmlFile === self::LOCALE_PATH_NAME) {
+                $this->logger->error($e->getMessage());
+
+                throw $e;
+            }
+
+            $this->logger->info($e->getMessage());
+
+            return null;
+        }
     }
 
     private function addComponentsToItem(string $deliveryId, AssessmentItemInterface $item): void

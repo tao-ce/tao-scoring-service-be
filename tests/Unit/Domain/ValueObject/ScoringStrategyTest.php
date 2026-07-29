@@ -45,29 +45,29 @@ class ScoringStrategyTest extends TestCase
     public function validDataProvider(): array
     {
         return [
-            [ScoringStrategy::fromString('simpleScoringStrategy'), 'simpleScoringStrategy'],
-            [ScoringStrategy::fromString('threeBlindScoringStrategy'), 'threeBlindScoringStrategy'],
+            [ScoringStrategy::fromString('simple'), 'simple'],
+            [ScoringStrategy::fromString('tripleBlind'), 'tripleBlind'],
         ];
     }
 
     public function testScoringStrategyEqualsTo(): void
     {
-        self::assertTrue(ScoringStrategy::fromString('simpleScoringStrategy')
-            ->equalsTo(ScoringStrategy::fromString('simpleScoringStrategy')));
+        self::assertTrue(ScoringStrategy::fromString('simple')
+            ->equalsTo(ScoringStrategy::fromString('simple')));
 
-        self::assertTrue(ScoringStrategy::fromString('threeBlindScoringStrategy')
-            ->equalsTo(ScoringStrategy::fromString('threeBlindScoringStrategy')));
+        self::assertTrue(ScoringStrategy::fromString('tripleBlind')
+            ->equalsTo(ScoringStrategy::fromString('tripleBlind')));
 
-        self::assertFalse(ScoringStrategy::fromString('simpleScoringStrategy')
-            ->equalsTo(ScoringStrategy::fromString('threeBlindScoringStrategy')));
+        self::assertFalse(ScoringStrategy::fromString('simple')
+            ->equalsTo(ScoringStrategy::fromString('tripleBlind')));
 
-        self::assertFalse(ScoringStrategy::fromString('threeBlindScoringStrategy')
-            ->equalsTo(ScoringStrategy::fromString('simpleScoringStrategy')));
+        self::assertFalse(ScoringStrategy::fromString('tripleBlind')
+            ->equalsTo(ScoringStrategy::fromString('simple')));
     }
 
     public function testDefaultScoringStrategy(): void
     {
-        self::assertTrue(ScoringStrategy::fromString('simpleScoringStrategy')
+        self::assertTrue(ScoringStrategy::fromString('simple')
             ->equalsTo(ScoringStrategy::getDefaultScoringStrategy()));
     }
 }

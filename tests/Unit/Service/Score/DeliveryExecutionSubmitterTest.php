@@ -12,23 +12,24 @@ namespace App\Tests\Unit\Service\Score;
 use App\Domain\Entity\Delivery;
 use App\Domain\Entity\DeliveryExecution;
 use App\Domain\Entity\ScorableItem;
-use App\Domain\Entity\ScorableItemSchedule;
+use App\Domain\Entity\ScorableElementSchedule;
 use App\Domain\Exception\DeliveryExecutionSubmitterException;
 use App\Domain\Exception\ScoringEngineValidatorException;
 use App\Gateway\AssessmentResultDownloadGatewayInterface;
 use App\Qti\AssessmentTest\AssessmentItemInterface;
 use App\Qti\AssessmentTest\Collection\AssessmentItemCollection;
+use App\Qti\AssessmentTest\Loader\AssessmentTestLoader;
 use App\Repository\ScorableItemRepository;
-use App\Scoring\Collection\ScoringEnginesCollection;
+use App\Repository\ScorableTestRepository;
 use App\Scoring\Engine\ScoringEngineInterface;
 use App\Scoring\Flusher\ScoringEnginesFlusherInterface;
 use App\Scoring\Registry\ScoringEngineRegistry;
 use App\Service\Assessment\AssessmentItemsGetter;
 use App\Service\DeliveryExecution\DeliveryExecutionStatusUpdater;
 use App\Service\DeliveryExecution\DeliveryExecutionStorer;
-use App\Service\Score\DeliveryExecutionScorableItemValidator;
+use App\Service\Score\DeliveryExecutionScorableElementValidator;
 use App\Service\Score\DeliveryExecutionSubmitter;
-use App\Service\Score\ScorableItemScheduleValidator;
+use App\Service\Score\ScorableElementScheduleValidator;
 use Carbon\Carbon;
 use Doctrine\Common\Collections\ArrayCollection;
 use Exception;
@@ -50,11 +51,11 @@ final class DeliveryExecutionSubmitterTest extends TestCase
     /** @var MockObject|ScoringEnginesFlusherInterface */
     private MockObject $scoringEnginesFlusherMock;
 
-    /** @var MockObject|DeliveryExecutionScorableItemValidator */
-    private MockObject $deliveryExecutionScorableItemValidatorMock;
-    
-    /** @var MockObject|ScorableItemScheduleValidator */
-    private MockObject $scorableItemScheduleValidatorMock;
+    /** @var MockObject|DeliveryExecutionScorableElementValidator */
+    private MockObject $deliveryExecutionScorableElementValidatorMock;
+
+    /** @var MockObject|ScorableElementScheduleValidator */
+    private MockObject $scorableElementScheduleValidatorMock;
 
     /** @var MockObject|DeliveryExecutionStorer */
     private MockObject $deliveryExecutionStorerMock;
@@ -65,11 +66,14 @@ final class DeliveryExecutionSubmitterTest extends TestCase
     /** @var MockObject|ScorableItemRepository */
     private MockObject $scorableItemRepositoryMock;
 
+    /** @var MockObject|ScorableTestRepository */
+    private MockObject $scorableTestRepositoryMock;
+
     /** @var MockObject|LoggerInterface */
     private MockObject $loggerMock;
-
+    private AssessmentTestLoader|MockObject $assessmentTestLoaderMock;
     private DeliveryExecutionSubmitter $deliveryExecutionSubmitter;
-    
+
     private const ENGINE_NAME = 'manual';
     private const STATUS_PENDING = 'pending';
 
@@ -79,23 +83,29 @@ final class DeliveryExecutionSubmitterTest extends TestCase
         $this->assessmentItemsGetterMock = $this->createMock(AssessmentItemsGetter::class);
         $this->scoringEngineRegistryMock = $this->createMock(ScoringEngineRegistry::class);
         $this->scoringEnginesFlusherMock = $this->createMock(ScoringEnginesFlusherInterface::class);
-        $this->deliveryExecutionScorableItemValidatorMock = $this->createMock(DeliveryExecutionScorableItemValidator::class);
-        $this->scorableItemScheduleValidatorMock = $this->createMock(ScorableItemScheduleValidator::class);
+        $this->deliveryExecutionScorableElementValidatorMock = $this->createMock(DeliveryExecutionScorableElementValidator::class);
+        $this->scorableElementScheduleValidatorMock = $this->createMock(ScorableElementScheduleValidator::class);
         $this->deliveryExecutionStorerMock = $this->createMock(DeliveryExecutionStorer::class);
         $this->deliveryExecutionStatusUpdaterMock = $this->createMock(DeliveryExecutionStatusUpdater::class);
         $this->scorableItemRepositoryMock = $this->createMock(ScorableItemRepository::class);
         $this->loggerMock = $this->createMock(LoggerInterface::class);
+        $this->assessmentTestLoaderMock = $this->createMock(AssessmentTestLoader::class);
+        $this->scorableTestRepositoryMock = $this->createMock(ScorableTestRepository::class);
+
+
 
         $this->deliveryExecutionSubmitter = new DeliveryExecutionSubmitter(
             $this->assessmentResultDownloadGatewayMock,
             $this->assessmentItemsGetterMock,
+            $this->assessmentTestLoaderMock,
             $this->scoringEngineRegistryMock,
             $this->scoringEnginesFlusherMock,
-            $this->deliveryExecutionScorableItemValidatorMock,
-            $this->scorableItemScheduleValidatorMock,
+            $this->deliveryExecutionScorableElementValidatorMock,
+            $this->scorableElementScheduleValidatorMock,
             $this->deliveryExecutionStorerMock,
             $this->deliveryExecutionStatusUpdaterMock,
             $this->scorableItemRepositoryMock,
+            $this->scorableTestRepositoryMock,
             $this->loggerMock
         );
     }
@@ -109,6 +119,7 @@ final class DeliveryExecutionSubmitterTest extends TestCase
         $deliveryExecutionMock->method('getDelivery')->willReturn($deliveryMock);
         $deliveryExecutionMock->method('getTaoIdentifier')->willReturn('TAO_IDENTIFIER');
         $deliveryExecutionMock->method('getTenantId')->willReturn('TENANT_ID');
+        $deliveryExecutionMock->method('isItemLevelScorable')->willReturn(true);
 
         $this->assessmentResultDownloadGatewayMock
             ->expects(self::once())
@@ -131,7 +142,7 @@ final class DeliveryExecutionSubmitterTest extends TestCase
             ->with('TAO_IDENTIFIER', 'TENANT_ID', 'path/file.xml')
             ->willReturn($assessmentItemCollectionMock);
 
-        $this->deliveryExecutionScorableItemValidatorMock
+        $this->deliveryExecutionScorableElementValidatorMock
             ->expects(self::once())
             ->method('validate')
             ->willThrowException(new ScoringEngineValidatorException('Error'));
@@ -169,20 +180,21 @@ final class DeliveryExecutionSubmitterTest extends TestCase
         $deliveryMock = $this->createMock(Delivery::class);
         $deliveryMock->method('getTaoIdentifier')->willReturn('TAO_IDENTIFIER');
 
-        $scorableItemScheduleMock = $this->createMock(ScorableItemSchedule::class);
-        $scorableItemScheduleMock->method('getStatus')->willReturn(self::STATUS_PENDING);
-        $scorableItemScheduleMock->method('getEngineName')->willReturn(self::ENGINE_NAME);
-        $scorableItemScheduleMock->method('getSchedule')->willReturn(Carbon::now());
-        
+        $ScorableElementScheduleMock = $this->createMock(ScorableElementSchedule::class);
+        $ScorableElementScheduleMock->method('getStatus')->willReturn(self::STATUS_PENDING);
+        $ScorableElementScheduleMock->method('getEngineName')->willReturn(self::ENGINE_NAME);
+        $ScorableElementScheduleMock->method('getSchedule')->willReturn(Carbon::now());
+
         $scorableItem = $this->createMock(ScorableItem::class);
         $scorableItem->method('setStatus')->with(self::STATUS_PENDING);
-        
-        $scorableItem->method('getScorableItemSchedules')->willReturn(new ArrayCollection([$scorableItemScheduleMock]));
-        
+
+        $scorableItem->method('getScorableElementSchedules')->willReturn(new ArrayCollection([$ScorableElementScheduleMock]));
+
         $deliveryExecutionMock = $this->createMock(DeliveryExecution::class);
         $deliveryExecutionMock->method('getDelivery')->willReturn($deliveryMock);
         $deliveryExecutionMock->method('getTaoIdentifier')->willReturn('TAO_IDENTIFIER');
         $deliveryExecutionMock->method('getTenantId')->willReturn('TENANT_ID');
+        $deliveryExecutionMock->method('isItemLevelScorable')->willReturn(true);
         $deliveryExecutionMock
             ->expects(self::once())
             ->method('getScorableItemById')
@@ -210,7 +222,7 @@ final class DeliveryExecutionSubmitterTest extends TestCase
             ->with('TAO_IDENTIFIER', 'TENANT_ID', 'path/file.xml')
             ->willReturn($assessmentItemCollectionMock);
 
-        $this->deliveryExecutionScorableItemValidatorMock
+        $this->deliveryExecutionScorableElementValidatorMock
             ->expects(self::once())
             ->method('validate')
             ->with($deliveryExecutionMock, $assessmentItemMock);
@@ -238,27 +250,27 @@ final class DeliveryExecutionSubmitterTest extends TestCase
 
     public function testSubmit(): void
     {
-        $firstScorableItemScheduleMock = $this->createMock(ScorableItemSchedule::class);
-        $firstScorableItemScheduleMock->method('getStatus')->willReturn(self::STATUS_PENDING);
-        $firstScorableItemScheduleMock->method('getEngineName')->willReturn(self::ENGINE_NAME);
-        $firstScorableItemScheduleMock->method('getSchedule')->willReturn(Carbon::now());
-        
+        $firstScorableElementScheduleMock = $this->createMock(ScorableElementSchedule::class);
+        $firstScorableElementScheduleMock->method('getStatus')->willReturn(self::STATUS_PENDING);
+        $firstScorableElementScheduleMock->method('getEngineName')->willReturn(self::ENGINE_NAME);
+        $firstScorableElementScheduleMock->method('getSchedule')->willReturn(Carbon::now());
+
         $firstScorableItem = $this->createMock(ScorableItem::class);
         $firstScorableItem->method('setStatus')->with('pending');
         $firstScorableItem
-            ->method('getScorableItemSchedules')
-            ->willReturn(new ArrayCollection([$firstScorableItemScheduleMock]));
-    
-        $secondScorableItemScheduleMock = $this->createMock(ScorableItemSchedule::class);
-        $secondScorableItemScheduleMock->method('getStatus')->willReturn(self::STATUS_PENDING);
-        $secondScorableItemScheduleMock->method('getEngineName')->willReturn(self::ENGINE_NAME);
-        $secondScorableItemScheduleMock->method('getSchedule')->willReturn(Carbon::now());
-        
+            ->method('getScorableElementSchedules')
+            ->willReturn(new ArrayCollection([$firstScorableElementScheduleMock]));
+
+        $secondScorableElementScheduleMock = $this->createMock(ScorableElementSchedule::class);
+        $secondScorableElementScheduleMock->method('getStatus')->willReturn(self::STATUS_PENDING);
+        $secondScorableElementScheduleMock->method('getEngineName')->willReturn(self::ENGINE_NAME);
+        $secondScorableElementScheduleMock->method('getSchedule')->willReturn(Carbon::now());
+
         $secondScorableItem = $this->createMock(ScorableItem::class);
         $secondScorableItem->method('setStatus')->with('pending');
         $secondScorableItem
-            ->method('getScorableItemSchedules')
-            ->willReturn(new ArrayCollection([$secondScorableItemScheduleMock]));
+            ->method('getScorableElementSchedules')
+            ->willReturn(new ArrayCollection([$secondScorableElementScheduleMock]));
 
         $deliveryMock = $this->createMock(Delivery::class);
         $deliveryMock->method('getTaoIdentifier')->willReturn('TAO_IDENTIFIER');
@@ -267,6 +279,7 @@ final class DeliveryExecutionSubmitterTest extends TestCase
         $deliveryExecutionMock->method('getDelivery')->willReturn($deliveryMock);
         $deliveryExecutionMock->method('getTaoIdentifier')->willReturn('TAO_IDENTIFIER');
         $deliveryExecutionMock->method('getTenantId')->willReturn('TENANT_ID');
+        $deliveryExecutionMock->method('isItemLevelScorable')->willReturn(true);
         $deliveryExecutionMock
             ->expects(self::exactly(2))
             ->method('getScorableItemById')
@@ -301,7 +314,7 @@ final class DeliveryExecutionSubmitterTest extends TestCase
             ->with('TAO_IDENTIFIER', 'TENANT_ID', 'path/file.xml')
             ->willReturn($assessmentItemCollectionMock);
 
-        $this->deliveryExecutionScorableItemValidatorMock
+        $this->deliveryExecutionScorableElementValidatorMock
             ->expects(self::exactly(2))
             ->method('validate')
             ->withConsecutive(

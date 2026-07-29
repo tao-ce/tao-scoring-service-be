@@ -29,10 +29,13 @@ class SolarResultSubmitter implements ResultSubmitterInterface
         return true;
     }
 
-    public function submit(AssessmentResultUpdate $resultUpdate, DeliveryExecution $deliveryExecution): void
+    public function submit(
+        AssessmentResultUpdate $resultUpdate,
+        DeliveryExecution $deliveryExecution,
+        ?AssessmentResultUpdate $oldResultUpdate
+    ): void
     {
-        $message = $this->factory->createMessage($resultUpdate, $deliveryExecution);
-
+        $message = $this->factory->createMessage($resultUpdate, $deliveryExecution, $oldResultUpdate);
         $this->messageBus->dispatch($message);
 
         $this->logger->debug(

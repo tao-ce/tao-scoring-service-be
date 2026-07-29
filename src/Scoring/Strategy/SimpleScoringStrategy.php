@@ -10,7 +10,10 @@ declare(strict_types=1);
 namespace App\Scoring\Strategy;
 
 use App\Domain\Entity\DeliveryExecution;
+use App\Domain\Entity\ScorableElementSubmission;
 use App\Domain\ValueObject\ScoringStrategy;
+use App\Scoring\Exception\NotEnoughBasisForAssessmentException;
+use App\Scoring\Exception\ScoringStrategyRunException;
 use Doctrine\ORM\Exception\ORMException;
 
 class SimpleScoringStrategy extends AbstractScoringStrategy
@@ -22,21 +25,54 @@ class SimpleScoringStrategy extends AbstractScoringStrategy
 
     /**
      * @throws ORMException
+     * @throws ScoringStrategyRunException
      */
     public function run(DeliveryExecution $deliveryExecution): void
     {
-        $scorableItemsSubmissions = $this->getScorableItemsSubmissionsForDeliveryExecution($deliveryExecution);
-        $this->scoreScorableItems($scorableItemsSubmissions);
+        try {
+            $scorableElementSubmissions = $deliveryExecution->isTestLevelScorable() ?
+                $this->getScorableTestSubmissionForDeliveryExecution($deliveryExecution) :
+                $this->getScorableItemsSubmissionsForDeliveryExecution($deliveryExecution);
+
+            /** @var ScorableElementSubmission $firstSubmission */
+            $firstSubmission = $scorableElementSubmissions[0];
+            $isAdministrative = $firstSubmission->isAdministrative();
+
+            $this->validateNotEnoughBasisForAssessment($scorableElementSubmissions);
+            $this->scoreScorableElements($scorableElementSubmissions);
+
+            $this->scoringEventsDispatcher->dispatchScoringStrategySuccessful($deliveryExecution, $isAdministrative);
+
+        } catch (NotEnoughBasisForAssessmentException $e) {
+
+            $this->logger->debug(
+                sprintf(
+                    '[T:%s] Scores evaluation for DeliveryExecution %s returned NotEnoughBasisForAssessment',
+                    $deliveryExecution->getTenantId(),
+                    $deliveryExecution->getTaoIdentifier()
+                )
+            );
+
+
+
+            $this->scoringEventsDispatcher->dispatchNotEnoughBasisForAssessment(
+                $deliveryExecution,
+                $isAdministrative,
+                $firstSubmission->getNotEnoughBasisForAssessmentNote() ?? ''
+            );
+
+            throw ScoringStrategyRunException::fromNotEnoughBasisForAssessment($e);
+        }
     }
 
     private function getScorableItemsSubmissionsForDeliveryExecution(DeliveryExecution $deliveryExecution): array
     {
-        $scorableItemsSubmissions =  $this->scorableItemSubmissionRepository
-            ->findNewestScorableItemsSubmissions($deliveryExecution->getScorableItems());
+        $scorableItemsSubmissions = $this->scorableElementSubmissionRepository
+            ->findNewestScorableItemsSubmissions($deliveryExecution->getScorableItems(), $deliveryExecution->isAppeal());
 
         $this->logger->debug(
             sprintf(
-                '[T:%s] For DeliveryExecution %s with %s ScorableItems found %s ScorableItemsSubmissions',
+                '[T:%s] For DeliveryExecution %s with %s ScorableItems found %s ScorableElementSubmissions',
                 $deliveryExecution->getTenantId(),
                 $deliveryExecution->getTaoIdentifier(),
                 $deliveryExecution->getScorableItems()->count(),
@@ -45,5 +81,51 @@ class SimpleScoringStrategy extends AbstractScoringStrategy
         );
 
         return $scorableItemsSubmissions;
+    }
+
+    private function getScorableTestSubmissionForDeliveryExecution(DeliveryExecution $deliveryExecution): array
+    {
+        $scorableTestSubmission =  $this->scorableElementSubmissionRepository
+            ->findNewestScorableTestSubmission($deliveryExecution->getScorableTest(), $deliveryExecution->isAppeal());
+
+        $this->logger->debug(
+            sprintf(
+                '[T:%s] For DeliveryExecution %s with ScorableTest %s found ScorableElementSubmission',
+                $deliveryExecution->getTenantId(),
+                $deliveryExecution->getTaoIdentifier(),
+                $deliveryExecution->getScorableTest()->getTestIdentifier()
+            )
+        );
+
+        return [$scorableTestSubmission];
+    }
+
+    private function validateNotEnoughBasisForAssessment(array $scorableElementSubmissions): void
+    {
+        foreach ($scorableElementSubmissions as $scorableElementSubmission) {
+            if ($scorableElementSubmission->hasNotEnoughBasisForAssessment()) {
+                throw NotEnoughBasisForAssessmentException::fromIsNotEnoughBasisForAssessment();
+            }
+        }
+    }
+
+    protected function scoreScorableElements(array $scorableElementsSubmissions): void
+    {
+        /** @var ScorableElementSubmission $scorableElementSubmission */
+        foreach ($scorableElementsSubmissions as $scorableElementSubmission) {
+            $scorableElement = $scorableElementSubmission->getScorableElement();
+
+            if ($scorableElementSubmission->isAppeal()) {
+                $scorableElement->setStatusAppealScored();
+                $scorableElement->setAppealOutcomeDeclarations($scorableElementSubmission->getOutcomeDeclarations());
+            } else {
+                $scorableElement->setStatusScored();
+                $scorableElement->setOutcomeDeclarations($scorableElementSubmission->getOutcomeDeclarations());
+            }
+
+            $this->entityManager->persist($scorableElement);
+        }
+
+        $this->entityManager->flush();
     }
 }

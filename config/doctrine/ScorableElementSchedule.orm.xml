@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
+
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
+-->
+
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\Entity\ScorableElementSchedule" table="scorable_element_schedules">
+        <id name="id" type="integer" column="id">
+            <generator/>
+        </id>
+        <many-to-one field="scorableItem" target-entity="App\Domain\Entity\ScorableItem" inversed-by="scorableElementSchedules">
+            <join-column name="scorable_item_id" referenced-column-name="id" nullable="true"/>
+            <cascade>
+                <cascade-all/>
+            </cascade>
+        </many-to-one>
+        <many-to-one field="scorableTest" target-entity="App\Domain\Entity\ScorableTest" inversed-by="scorableElementSchedules">
+            <join-column name="scorable_test_id" referenced-column-name="id" nullable="true"/>
+            <cascade>
+                <cascade-all/>
+            </cascade>
+        </many-to-one>
+        <field name="engineName"/>
+        <field name="schedule" type="datetime" nullable="true"/>
+        <field name="status"/>
+        <unique-constraints>
+            <unique-constraint columns="scorable_item_id,engine_name" name="scorable_item_engine_name_unique_idx" />
+            <unique-constraint columns="scorable_test_id,engine_name" name="scorable_test_engine_name_unique_idx" />
+        </unique-constraints>
+    </entity>
+</doctrine-mapping>

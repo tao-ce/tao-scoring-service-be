@@ -1,7 +1,7 @@
 <?php
 
 // SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
-// Copyright (C) 2020-2024 (original work) Open Assessment Technologies SA;
+// Copyright (C) 2020-2025 (original work) Open Assessment Technologies SA;
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
 
@@ -10,8 +10,9 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Domain\Entity\DeliveryExecution;
+use App\Domain\Entity\ScorableElementSchedule;
 use App\Domain\Entity\ScorableItem;
-use App\Domain\Entity\ScorableItemSchedule;
+use App\Domain\Entity\ScorableTest;
 use App\Domain\Exception\DeliveryExecutionNotFoundException;
 use DateTimeInterface;
 use Doctrine\ORM\NonUniqueResultException;
@@ -144,16 +145,39 @@ class DeliveryExecutionRepository extends AbstractRepository
     {
         return $this->createQueryBuilder('de')
             ->innerJoin('de.scorableItems', 'si')
-            ->leftJoin('si.scorableItemSchedules', 'sis')
+            ->leftJoin('si.scorableElementSchedules', 'ses')
             ->where('de.status = :deliveryExecutionStatus')
             ->andWhere('de.current = true')
             ->andWhere('si.status = :scorableItemStatus')
-            ->andWhere('sis.status = :scorableItemScheduleStatus')
-            ->andWhere('sis.schedule <= :datetime')
+            ->andWhere('ses.status = :scorableElementScheduleStatus')
+            ->andWhere('ses.schedule <= :datetime')
             ->groupBy('de.id')
             ->setParameter('deliveryExecutionStatus', DeliveryExecution::STATUS_PENDING)
             ->setParameter('scorableItemStatus', ScorableItem::STATUS_SCHEDULED)
-            ->setParameter('scorableItemScheduleStatus', ScorableItemSchedule::STATUS_PENDING)
+            ->setParameter('scorableElementScheduleStatus', ScorableElementSchedule::STATUS_PENDING)
+            ->setParameter('datetime', $dateTime)
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * @return DeliveryExecution[]
+     */
+    public function findAllByScorableTestSchedule(DateTimeInterface $dateTime, int $limit): array
+    {
+        return $this->createQueryBuilder('de')
+            ->innerJoin('de.scorableTest', 'st')
+            ->leftJoin('st.scorableElementSchedules', 'ses')
+            ->where('de.status = :deliveryExecutionStatus')
+            ->andWhere('de.current = true')
+            ->andWhere('st.status = :scorableTestStatus')
+            ->andWhere('ses.status = :scorableElementScheduleStatus')
+            ->andWhere('ses.schedule <= :datetime')
+            ->groupBy('de.id')
+            ->setParameter('deliveryExecutionStatus', DeliveryExecution::STATUS_PENDING)
+            ->setParameter('scorableTestStatus', ScorableTest::STATUS_SCHEDULED)
+            ->setParameter('scorableElementScheduleStatus', ScorableElementSchedule::STATUS_PENDING)
             ->setParameter('datetime', $dateTime)
             ->setMaxResults($limit)
             ->getQuery()

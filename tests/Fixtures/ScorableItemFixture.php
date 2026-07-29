@@ -11,7 +11,7 @@ namespace App\Tests\Fixtures;
 
 use App\Domain\Entity\DeliveryExecution;
 use App\Domain\Entity\ScorableItem;
-use App\Domain\Entity\ScorableItemSchedule;
+use App\Domain\Entity\ScorableElementSchedule;
 use Carbon\Carbon;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
@@ -150,7 +150,7 @@ class ScorableItemFixture extends Fixture implements DependentFixtureInterface
                 $scorableItem->setStatus($status);
 
                 if(ScorableItem::STATUS_SCHEDULED === $status) {
-                    $this->loadScorableItemScheduleForScorableItem($scorableItem);
+                    $this->loadScorableElementScheduleForScorableItem($scorableItem);
                 }
 
                 $scorableItem->setDeliveryExecution($deliveryExecution);
@@ -164,10 +164,11 @@ class ScorableItemFixture extends Fixture implements DependentFixtureInterface
         return;
     }
 
-    private function loadScorableItemScheduleForScorableItem(ScorableItem $scorableItem)
+    private function loadScorableElementScheduleForScorableItem(ScorableItem $scorableItem)
     {
-        $scorableItemSchedule = new ScorableItemSchedule($scorableItem, 'manual', Carbon::now());
-        $scorableItem->addScorableItemSchedule($scorableItemSchedule);
+        $scorableItemSchedule = new ScorableElementSchedule('manual', Carbon::now());
+        $scorableItemSchedule->setScorableItem($scorableItem);
+        $scorableItem->addScorableElementSchedule($scorableItemSchedule);
     }
 
     private function getDeliveryExecution($suffix): DeliveryExecution

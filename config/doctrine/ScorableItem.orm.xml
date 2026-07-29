@@ -17,17 +17,22 @@ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
         <field name="response" type="json" nullable="true"/>
         <field name="status"/>
         <field name="outcomeDeclarations" type="array"/>
+        <field name="appealOutcomeDeclarations" type="array">
+            <options>
+                <option name="default">a:0:{}</option>
+            </options>
+        </field>
         <many-to-one field="deliveryExecution" target-entity="App\Domain\Entity\DeliveryExecution" inversed-by="scorableItems">
             <cascade>
                 <cascade-all/>
             </cascade>
         </many-to-one>
-        <one-to-many field="scorableItemSchedules" target-entity="App\Domain\Entity\ScorableItemSchedule" mapped-by="scorableItem">
+        <one-to-many field="scorableElementSchedules" target-entity="App\Domain\Entity\ScorableElementSchedule" mapped-by="scorableItem">
             <cascade>
                 <cascade-all/>
             </cascade>
         </one-to-many>
-        <one-to-many field="scorableItemSubmissions" target-entity="App\Domain\Entity\ScorableItemSubmission" mapped-by="scorableItem">
+        <one-to-many field="scorableElementSubmissions" target-entity="App\Domain\Entity\ScorableElementSubmission" mapped-by="scorableItem">
             <cascade>
                 <cascade-all/>
             </cascade>

@@ -12,9 +12,12 @@ namespace App\Scoring\Engine;
 use App\Domain\Entity\Delivery;
 use App\Domain\Entity\DeliveryExecution;
 use App\Domain\Entity\ScorableItem;
+use App\Domain\Entity\ScorableTest;
 use App\Gateway\Exception\ScoringEngineGatewayException;
 use App\Qti\AssessmentTest\AssessmentItemInterface;
-use App\Qti\AssessmentTest\Collection\AssessmentTestCollection;
+use App\Qti\AssessmentTest\AssessmentOutcomeDeclarationInterface;
+use App\Qti\AssessmentTest\AssessmentTestInterface;
+use App\Qti\AssessmentTest\ScoringScale;
 use App\Scoring\Exception\ScoringEngineRecoverableException;
 use App\Scoring\Factory\ScorableDeliveryCollectionFactoryInterface;
 use App\Scoring\Factory\ScorableDeliveryExecutionCollectionFactoryInterface;
@@ -45,6 +48,13 @@ abstract class ScoringEngine implements ScoringEngineInterface
             ->addItem($this->buildItem($item, $delivery));
     }
 
+    public function deliverTest(Delivery $delivery, AssessmentTestInterface $test): void
+    {
+        $this
+            ->getDeliveryCollection($delivery)
+            ->addTest($this->buildTest($test, $delivery));
+    }
+
     /**
      * @throws ScoringEngineRecoverableException
      * @throws ScoringEngineGatewayException
@@ -63,6 +73,12 @@ abstract class ScoringEngine implements ScoringEngineInterface
         $deliveryExecutionsCollection = $this->getDeliveryExecutionCollection($deliveryExecution);
         $deliveryExecutionsCollection->addQtiIdentifier($item->getIdentifier(), $item->getResponseIdentifiers());
         $deliveryExecutionsCollection->addScorableItem($scorableItem);
+    }
+
+    public function scoreTest(DeliveryExecution $deliveryExecution, ScorableTest $scorableTest): void
+    {
+        $deliveryExecutionsCollection = $this->getDeliveryExecutionCollection($deliveryExecution);
+        $deliveryExecutionsCollection->setScorableTest($scorableTest);
     }
 
     /**
@@ -128,6 +144,24 @@ abstract class ScoringEngine implements ScoringEngineInterface
         );
     }
 
+    protected function buildTest(AssessmentTestInterface $test, Delivery $delivery): array
+    {
+        return [
+            'qtiIdentifier'         => $test->getIdentifier(),
+            'title'                 => $test->getTitle(),
+            'outcomeDeclarations'   => $this->buildTestOutcomeDeclarations($test),
+            'locale'                => $test->getLocale() ?? $delivery->getDefaultLocale(),
+        ];
+    }
+
+    private function buildTestOutcomeDeclarations(AssessmentTestInterface $test): array
+    {
+        return array_map(
+            [$this, 'mapTestOutcomeDeclaration'],
+            array_values($test->getHumanScoredOutcomeDeclarations())
+        );
+    }
+
     private function mapOutcomeDeclaration(OutcomeDeclaration $outcomeDeclaration): array
     {
         return [
@@ -136,6 +170,33 @@ abstract class ScoringEngine implements ScoringEngineInterface
             'longInterpretation' => html_entity_decode($outcomeDeclaration->getLongInterpretation()),
             'normalMinimum' => (int) $outcomeDeclaration->getNormalMinimum(),
             'normalMaximum' => (int) $outcomeDeclaration->getNormalMaximum(),
+        ];
+    }
+
+    private function mapTestOutcomeDeclaration(AssessmentOutcomeDeclarationInterface $outcomeDeclaration): array
+    {
+        $return = [
+            'qtiIdentifier' => $outcomeDeclaration->getIdentifier(),
+            'interpretation' => $outcomeDeclaration->getInterpretation(),
+            'longInterpretation' => html_entity_decode($outcomeDeclaration->getLongInterpretation()),
+            'normalMinimum' => (int) $outcomeDeclaration->getNormalMinimum(),
+            'normalMaximum' => (int) $outcomeDeclaration->getNormalMaximum(),
+        ];
+
+        if ($outcomeDeclaration->getScoringScale()) {
+            $return['scoringScale'] = $this->mapScoringScale($outcomeDeclaration->getScoringScale());
+        }
+
+        return $return;
+    }
+
+    private function mapScoringScale(ScoringScale $scale): array
+    {
+        return [
+            'uri' => $scale->getUri(),
+            'domain' => $scale->getDomain(),
+            'label' => $scale->getLabel(),
+            'scale' => $scale->getScales(),
         ];
     }
 }

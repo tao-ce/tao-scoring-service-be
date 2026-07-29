@@ -22,5 +22,5 @@ interface ResultSubmitterInterface
     /**
      * Renders results to the necessary format and submits to the necessary destination
      */
-    public function submit(AssessmentResultUpdate $resultUpdate, DeliveryExecution $deliveryExecution): void;
+    public function submit(AssessmentResultUpdate $resultUpdate, DeliveryExecution $deliveryExecution, ?AssessmentResultUpdate $oldResultUpdate): void;
 }

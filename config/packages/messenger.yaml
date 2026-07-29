@@ -32,6 +32,16 @@ parameters:
     messenger.transport.grader-scores.subscription: '%env(MESSENGER_GRADER_SCORES_QUEUE_SUBSCRIPTION)%'
     messenger.transport.grader-publications.dsn: '%env(MESSENGER_GRADER_PUBLICATIONS_DSN)%'
     messenger.transport.grader-publications.subscription: '%env(MESSENGER_GRADER_PUBLICATIONS_QUEUE_SUBSCRIPTION)%'
+    # Data policy (incoming/outgoing)
+    messenger.transport.data-policy.removal.dsn: '%env(MESSENGER_DATA_POLICY_REMOVAL_DSN)%'
+    messenger.transport.data-policy.removal.subscription: '%env(MESSENGER_DATA_POLICY_REMOVAL_QUEUE_SUBSCRIPTION)%'
+    messenger.transport.data-policy.removal-confirmation.dsn: '%env(MESSENGER_DATA_POLICY_REMOVAL_CONFIRMATION_DSN)%'
+    messenger.transport.data-policy.removal-confirmation.topic: '%env(MESSENGER_DATA_POLICY_REMOVAL_CONFIRMATION_QUEUE_TOPIC)%'
+    messenger.transport.data-policy.full-removal-check.dsn: '%env(MESSENGER_DATA_POLICY_FULL_REMOVAL_CHECK_DSN)%'
+    messenger.transport.data-policy.full-removal-check.subscription: '%env(MESSENGER_DATA_POLICY_FULL_REMOVAL_CHECK_QUEUE_SUBSCRIPTION)%'
+    messenger.transport.data-policy.full-removal-confirmation.dsn: '%env(MESSENGER_DATA_POLICY_FULL_REMOVAL_CONFIRMATION_DSN)%'
+    messenger.transport.data-policy.full-removal-confirmation.topic: '%env(MESSENGER_DATA_POLICY_FULL_REMOVAL_CONFIRMATION_QUEUE_TOPIC)%'
+
 
 framework:
     messenger:
@@ -119,8 +129,43 @@ framework:
                 options:
                     topic:
                         name: '%messenger.transport.grader-scoring-events.topic%'
+            data-policy-removal-request:
+                dsn: '%messenger.transport.data-policy.removal.dsn%'
+                serializer: App\Messenger\Serializer\DataPolicyRequestMessageSerializer
+                options:
+                    subscription:
+                        pull:
+                            maxMessages: 10
+                        name: '%messenger.transport.data-policy.removal.subscription%'
+            data-policy-removal-confirmation:
+                dsn: '%messenger.transport.data-policy.removal-confirmation.dsn%'
+                serializer: messenger.transport.symfony_serializer
+                options:
+                    subscription:
+                        pull:
+                            maxMessages: 10
+                    topic:
+                        name: '%messenger.transport.data-policy.removal-confirmation.topic%'
+            data-policy-full-removal-check:
+                dsn: '%messenger.transport.data-policy.full-removal-check.dsn%'
+                serializer: App\Messenger\Serializer\DataPolicyRequestMessageSerializer
+                options:
+                    subscription:
+                        pull:
+                            maxMessages: 10
+                        name: '%messenger.transport.data-policy.full-removal-check.subscription%'
+            data-policy-full-removal-confirmation:
+                dsn: '%messenger.transport.data-policy.full-removal-confirmation.dsn%'
+                serializer: messenger.transport.symfony_serializer
+                options:
+                    subscription:
+                        pull:
+                            maxMessages: 10
+                    topic:
+                        name: '%messenger.transport.data-policy.full-removal-confirmation.topic%'
             failures:
                 dsn: '%messenger.transport.failures.dsn%'
+                serializer: App\Messenger\Serializer\CompositeMessageSerializer
                 options:
                     topic:
                         name: '%messenger.transport.failures.topic%'
@@ -128,6 +173,7 @@ framework:
                         pull:
                             maxMessages: 10
                         name: '%messenger.transport.failures.subscription%'
+
         routing:
             # INTERNAL
             App\Domain\Message\Event\DeliveryExecutionRescoredEvent: sync
@@ -138,14 +184,19 @@ framework:
             OAT\Library\GraderMessengerBridge\Message\Command\CreateResponsesCommand: grader-responses
             OAT\Library\GraderMessengerBridge\Message\ManualResultsMessage: grader-manual-results
             OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\ScoresSubmittedScoringEvent: grader-scoring-events
-            OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\ScorerRequiredScoringEvent : grader-scoring-events
-            OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\ReviewerRequiredScoringEvent : grader-scoring-events
-            OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\ScoringStrategyFailedScoringEvent : grader-scoring-events
-            OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\ScoringStrategySuccessfulScoringEvent  : grader-scoring-events
+            OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\ScorerRequiredScoringEvent: grader-scoring-events
+            OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\ReviewerRequiredScoringEvent: grader-scoring-events
+            OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\ScoringStrategyFailedScoringEvent: grader-scoring-events
+            OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\ScoringStrategySuccessfulScoringEvent: grader-scoring-events
+            OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\DeliveryExecutionNotEnoughBasisScoringEvent: grader-scoring-events
+            App\Messenger\Message\DataPolicy\RemovalConfirmationMessage: data-policy-removal-confirmation
+            App\Messenger\Message\DataPolicy\FullRemovalConfirmationMessage: data-policy-full-removal-confirmation
             # INCOMING
             OAT\Library\GraderMessengerBridge\Message\Event\DeliveryExecutionFinishedEvent: grader-executions
             OAT\Library\GraderMessengerBridge\Message\Command\SendScoresCommand: grader-scores
             OAT\Library\GraderMessengerBridge\Message\Event\DeliveryPublishedEvent: grader-publications
+            App\Messenger\Message\DataPolicy\RemovalRequestMessage: data-policy-removal-request
+            App\Messenger\Message\DataPolicy\FullRemovalCheckRequestMessage: data-policy-full-removal-check
 
         buses:
             messenger.bus.default:

@@ -66,7 +66,7 @@ class SolarResultSubmitterTest extends TestCase
             ->with($messageMock)
             ->willReturn(new Envelope($messageMock));
 
-        $this->subject->submit($resultUpdateMock, $deliveryExecutionMock);
+        $this->subject->submit($resultUpdateMock, $deliveryExecutionMock, null);
     }
 
     private function createDeliveryExecutionMock(bool $isSolar): DeliveryExecution

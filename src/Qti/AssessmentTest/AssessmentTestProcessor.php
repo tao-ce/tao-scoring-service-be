@@ -17,21 +17,18 @@ use App\Scoring\Exception\ScoringEngineRecoverableException;
 use App\Scoring\Exception\UnprocessableItemException;
 use App\Scoring\Flusher\ScoringEnginesFlusher;
 use App\Scoring\Registry\ScoringEngineRegistry;
+use App\Service\Delivery\DeliveryUpdater;
 use Psr\Log\LoggerInterface;
 use Throwable;
 
 class AssessmentTestProcessor
 {
-    private ScoringEngineRegistry $scoringEngineRegistry;
-    private ScoringEnginesFlusher $scoringEnginesFlusher;
-    private LoggerInterface $logger;
-
-    public function __construct(ScoringengineRegistry $scoringEngineRegistry, ScoringEnginesFlusher $scoringEnginesFlusher, LoggerInterface $logger)
-    {
-        $this->scoringEngineRegistry = $scoringEngineRegistry;
-        $this->scoringEnginesFlusher = $scoringEnginesFlusher;
-        $this->logger = $logger;
-    }
+    public function __construct(
+        private ScoringengineRegistry $scoringEngineRegistry,
+        private ScoringEnginesFlusher $scoringEnginesFlusher,
+        private DeliveryUpdater $deliveryUpdater,
+        private LoggerInterface $logger
+    ) { }
 
     /**
      * @throws AssessmentTestProcessorException
@@ -39,10 +36,25 @@ class AssessmentTestProcessor
     public function process(AssessmentTestCollection $tests, Delivery $delivery): void
     {
         foreach ($tests->getTests() as $test) {
+
+            if ($test->hasOutcomeDeclarations() && $test->isHumanScored()) {
+                $this->deliveryUpdater->updateDeliverySetTestLevelScorable($delivery);
+                $this->prepareTestForSendingToScoringEngine($test, $delivery);
+
+                continue;
+            }
+
             $qtiItems = $this->getItems($test, $delivery);
 
-            foreach ($qtiItems as $item) {
-                $this->prepareItemForSendingToScoringEngine($item, $delivery);
+            if (!empty($qtiItems)) {
+
+                if ($test->hasHumanScoredItem() || $test->hasExternallyScoredItem()) {
+                    $this->deliveryUpdater->updateDeliverySetItemLevelScorable($delivery);
+                }
+
+                foreach ($qtiItems as $item) {
+                    $this->prepareItemForSendingToScoringEngine($item, $delivery);
+                }
             }
         }
 
@@ -127,10 +139,44 @@ class AssessmentTestProcessor
 
             $this->logger->error($errorMessage);
 
-            // TODO: Probably we have to remove delivery both physically and from DB, otherwise it becomes useless here
-
             throw AssessmentTestProcessorException::fromPrepareItemForSendingToScoringEngine(
                 $item,
+                $delivery,
+                $exception
+            );
+        }
+    }
+
+
+    /**
+     * @throws AssessmentTestProcessorException
+     */
+    private function prepareTestForSendingToScoringEngine(AssessmentTestInterface $test, Delivery $delivery): void
+    {
+        try {
+            $this->deliverTest($delivery, $test);
+        } catch (UnprocessableItemException $exception) {
+            $this->logger->debug(
+                sprintf(
+                    '[T:%s] Test `%s` of delivery `%s` wont be delivered due to lack of matching scoring engine',
+                    $delivery->getTenantId(),
+                    $test->getIdentifier(),
+                    $delivery->getTaoIdentifier()
+                )
+            );
+        } catch (Throwable $exception) {
+            $errorMessage = sprintf(
+                '[T:%s] Error during processing test `%s` of delivery `%s`: %s',
+                $delivery->getTenantId(),
+                $test->getIdentifier(),
+                $delivery->getTaoIdentifier(),
+                $exception->getMessage()
+            );
+
+            $this->logger->error($errorMessage);
+
+            throw AssessmentTestProcessorException::fromPrepareTestForSendingToScoringEngine(
+                $test,
                 $delivery,
                 $exception
             );
@@ -146,6 +192,15 @@ class AssessmentTestProcessor
     
         foreach ($scoringEngines->getAll() as $scoringEngine) {
             $this->deliverItemToEngine($scoringEngine, $delivery, $item);
+        }
+    }
+
+    private function deliverTest(Delivery $delivery, AssessmentTestInterface $test): void
+    {
+        $scoringEngines = $this->scoringEngineRegistry->getScoringEnginesForTest($test);
+
+        foreach ($scoringEngines->getAll() as $scoringEngine) {
+            $this->deliverTestToEngine($scoringEngine, $delivery, $test);
         }
     }
     
@@ -165,5 +220,23 @@ class AssessmentTestProcessor
         );
         
         $scoringEngine->deliver($delivery, $item);
+    }
+
+    private function deliverTestToEngine(
+        ScoringEngineInterface $scoringEngine,
+        Delivery $delivery,
+        AssessmentTestInterface $test
+    ): void {
+        $this->logger->info(
+            sprintf(
+                '[T:%s] Test `%s` of delivery `%s` will be delivered by `%s`',
+                $delivery->getTenantId(),
+                $test->getIdentifier(),
+                $delivery->getTaoIdentifier(),
+                get_class($scoringEngine)
+            )
+        );
+
+        $scoringEngine->deliverTest($delivery, $test);
     }
 }

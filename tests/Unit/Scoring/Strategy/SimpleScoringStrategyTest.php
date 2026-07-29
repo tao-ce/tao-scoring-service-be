@@ -12,12 +12,11 @@ namespace App\Tests\Unit\Scoring\Strategy;
 use App\Domain\Collection\ScorableItems;
 use App\Domain\Entity\DeliveryExecution;
 use App\Domain\Entity\ScorableItem;
-use App\Domain\Entity\ScorableItemSubmission;
-use App\Repository\ScorableItemRepository;
-use App\Repository\ScorableItemSubmissionRepository;
-use App\Scoring\Evaluator\ScoresEvaluator;
+use App\Domain\Entity\ScorableElementSubmission;
+use App\Repository\ScorableElementSubmissionRepository;
 use App\Scoring\Strategy\SimpleScoringStrategy;
 use App\Service\ScoringEvent\ScoringEventsDispatcher;
+use Doctrine\ORM\EntityManager;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -30,27 +29,22 @@ class SimpleScoringStrategyTest extends TestCase
         ['outcomeDeclarationId' => 'SCORE', 'score' => 1],
         ['outcomeDeclarationId' => 'CONTENT', 'score' => 1]
     ];
-    private ScoresEvaluator|MockObject $scoresEvaluatorMock;
-    private ScorableItemRepository|MockObject $scorableItemRepositoryMock;
-    private ScorableItemSubmissionRepository|MockObject $scorableItemSubmissionRepositoryMock;
+    private ScorableElementSubmissionRepository|MockObject $scorableElementSubmissionRepositoryMock;
     private ScoringEventsDispatcher|MockObject $scoringEventsDispatcher;
-
+    private EntityManager|MockObject $entityManagerMock;
     private LoggerInterface|MockObject $loggerMock;
-
     private SimpleScoringStrategy $subject;
 
     protected function setUp(): void
     {
-        $this->scoresEvaluatorMock = $this->createMock(ScoresEvaluator::class);
-        $this->scorableItemRepositoryMock = $this->createMock(ScorableItemRepository::class);
-        $this->scorableItemSubmissionRepositoryMock = $this->createMock(ScorableItemSubmissionRepository::class);
+        $this->scorableElementSubmissionRepositoryMock = $this->createMock(ScorableElementSubmissionRepository::class);
         $this->loggerMock = $this->createMock(LoggerInterface::class);
         $this->scoringEventsDispatcher = $this->createMock(ScoringEventsDispatcher::class);
+        $this->entityManagerMock = $this->createMock(EntityManager::class);
 
         $this->subject = new SimpleScoringStrategy(
-            $this->scorableItemSubmissionRepositoryMock,
-            $this->scorableItemRepositoryMock,
-            $this->scoresEvaluatorMock,
+            $this->scorableElementSubmissionRepositoryMock,
+            $this->entityManagerMock,
             $this->scoringEventsDispatcher,
             $this->loggerMock
         );
@@ -65,8 +59,7 @@ class SimpleScoringStrategyTest extends TestCase
 
         $scorableItemMock1
             ->expects(self::once())
-            ->method('setStatus')
-            ->with(ScorableItem::STATUS_SCORED);
+            ->method('setStatusScored');
 
 
         $scorableItemMock2 = $this->createMock(ScorableItem::class);
@@ -77,8 +70,7 @@ class SimpleScoringStrategyTest extends TestCase
 
         $scorableItemMock2
             ->expects(self::once())
-            ->method('setStatus')
-            ->with(ScorableItem::STATUS_SCORED);
+            ->method('setStatusScored');
 
         $scorableItemsCollection = new ScorableItems([$scorableItemMock1, $scorableItemMock2]);
 
@@ -87,9 +79,9 @@ class SimpleScoringStrategyTest extends TestCase
         $deliveryExecutionMock->method('getTaoIdentifier')->willReturn(self::TAO_DELIVERY_EXECUTION_ID);
         $deliveryExecutionMock->method('getScorableItems')->willReturn($scorableItemsCollection);
 
-        $scorableItemSubmissionMock1 = $this->createMock(ScorableItemSubmission::class);
+        $scorableItemSubmissionMock1 = $this->createMock(ScorableElementSubmission::class);
         $scorableItemSubmissionMock1->expects(self::once())
-            ->method('getScorableItem')
+            ->method('getScorableElement')
             ->willReturn($scorableItemMock1);
 
         $scorableItemSubmissionMock1
@@ -99,9 +91,9 @@ class SimpleScoringStrategyTest extends TestCase
                 self::OUTCOME_DECLARATIONS
             );
 
-        $scorableItemSubmissionMock2 = $this->createMock(ScorableItemSubmission::class);
+        $scorableItemSubmissionMock2 = $this->createMock(ScorableElementSubmission::class);
         $scorableItemSubmissionMock2->expects(self::once())
-            ->method('getScorableItem')
+            ->method('getScorableElement')
             ->willReturn($scorableItemMock2);
 
         $scorableItemSubmissionMock2
@@ -111,7 +103,7 @@ class SimpleScoringStrategyTest extends TestCase
                 self::OUTCOME_DECLARATIONS
             );
 
-        $this->scorableItemSubmissionRepositoryMock
+        $this->scorableElementSubmissionRepositoryMock
             ->expects($this->once())
             ->method('findNewestScorableItemsSubmissions')
             ->willReturn([$scorableItemSubmissionMock1, $scorableItemSubmissionMock2]);
@@ -121,7 +113,7 @@ class SimpleScoringStrategyTest extends TestCase
             ->method('debug')
             ->with(
                 sprintf(
-                    '[T:%s] For DeliveryExecution %s with %s ScorableItems found %s ScorableItemsSubmissions',
+                    '[T:%s] For DeliveryExecution %s with %s ScorableItems found %s ScorableElementSubmissions',
                     self::TENANT_ID,
                     self::TAO_DELIVERY_EXECUTION_ID,
                     2,
@@ -129,11 +121,11 @@ class SimpleScoringStrategyTest extends TestCase
                 )
             );
 
-        $this->scorableItemRepositoryMock
+        $this->entityManagerMock
             ->expects(self::exactly(2))
             ->method('persist');
 
-        $this->scorableItemRepositoryMock
+        $this->entityManagerMock
             ->expects(self::once())
             ->method('flush');
 

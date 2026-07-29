@@ -69,6 +69,7 @@
       "url": "git@github.com:oat-sa/lib-grader-messenger-bridge.git"
     }
   ],
+  "_comment": "google/gax uses 2.x-dev alias because stable 1.x only supports vulnerable protobuf ^3.x. See GHSA-p2gh-cfq4-4wjc. Update to stable ^2.0 when released.",
   "require": {
     "php": "^8.0",
     "ext-ctype": "*",
@@ -84,6 +85,9 @@
     "doctrine/orm": "^2.7",
     "dragonmantank/cron-expression": "^3.3",
     "google/cloud-pubsub": "^1.51",
+    "google/gax": "2.x-dev as 1.99.0",
+    "google/grpc-gcp": "^0.4",
+    "google/protobuf": "^4.33.6",
     "kamermans/guzzle-oauth2-subscriber": "^1.0",
     "lcobucci/jwt": "^4.3",
     "league/flysystem-aws-s3-v3": "^3.3",
@@ -93,17 +97,17 @@
     "nikic/php-parser": "^5.0",
     "oat-sa/bundle-correlation-ids": "^0.4.0",
     "oat-sa/bundle-em-client": "^3.0.10",
-    "oat-sa/bundle-grader-messenger-bridge": "^3.0",
+    "oat-sa/bundle-grader-messenger-bridge": "^4.1.0",
     "oat-sa/bundle-health-check": "^2.1",
-    "oat-sa/lib-correlation-ids-guzzle": "^0.3.0",
+    "oat-sa/lib-correlation-ids-guzzle": "^0.4.0",
     "oat-sa/lib-correlation-ids-http-client": "^0.3.0",
     "oat-sa/lib-correlation-ids-messenger": "^0.3.0",
     "oat-sa/lib-correlation-ids-monolog": "^0.3.0",
     "oat-sa/lib-em-php-client": "^3.0",
     "oat-sa/lib-em-php-lti-client": "^3.0",
     "oat-sa/lib-em-php-lti-events": "^3.0",
+    "oat-sa/lib-grader-messenger-bridge": "^5.5.0",
     "oat-sa/lib-lti1p3-ags": "^2.0",
-    "oat-sa/lib-grader-messenger-bridge": "^3.1",
     "petitpress/gps-messenger-bundle": "^1.4",
     "phpdocumentor/reflection-docblock": "^5.3",
     "qtism/qtism": "^19.0",
@@ -133,6 +137,7 @@
     "league/flysystem-memory": "^3.0",
     "phpstan/phpstan": "2.0.x-dev",
     "phpunit/phpunit": "^9.5",
+    "roave/security-advisories": "dev-latest",
     "squizlabs/php_codesniffer": "^3.6",
     "symfony/browser-kit": "~6.4.0",
     "symfony/css-selector": "~6.4.0",
@@ -145,6 +150,9 @@
     "sort-packages": true,
     "allow-plugins": {
       "symfony/flex": true
+    },
+    "platform": {
+      "ext-protobuf": "4.31.0"
     }
   },
   "autoload": {

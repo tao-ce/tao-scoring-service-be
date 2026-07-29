@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 
 class ScoringStrategyRegistryTest extends TestCase
 {
-    private const STRATEGY_NAME = 'simpleScoringStrategy';
+    private const STRATEGY_NAME = 'simple';
     private const TENANT_ID = 'tenantId';
     private const TAO_DELIVERY_EXECUTION_ID = 'taoDeliveryExecutionId';
 
@@ -33,7 +33,6 @@ class ScoringStrategyRegistryTest extends TestCase
         $this->scoringStrategyMock
             ->method('getName')
             ->willReturn(self::STRATEGY_NAME);
-
 
 
         $this->deliveryExecutionMock = $this->createMock(DeliveryExecution::class);

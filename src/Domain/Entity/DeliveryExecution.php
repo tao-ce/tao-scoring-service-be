@@ -31,8 +31,12 @@ class DeliveryExecution implements EntityInterface
     private ?string $taoTestTakerGroupIdentifier = null;
     private string $status;
     private Collection $scorableItems;
+    private ?ScorableTest $scorableTest = null;
     private ?string $scoringStrategy = null;
     private ?array $scoringStrategySettings = null;
+    private bool $appeal = false;
+    private bool $isAdministrative = false;
+
 
     public function __construct(
         private readonly string $taoIdentifier,
@@ -45,6 +49,8 @@ class DeliveryExecution implements EntityInterface
         ?int $attempt = 1,
         ?bool$current = true,
         private readonly ?string $locale = null,
+        private readonly bool $isItemLevelScorable = true,
+        private readonly bool $isTestLevelScorable = false,
     ) {
         $this->status = self::STATUS_PENDING;
         $this->scorableItems = new ScorableItems();
@@ -249,8 +255,30 @@ class DeliveryExecution implements EntityInterface
     {
         /** @var ScorableItem $scorableItem */
         foreach ($this->scorableItems as $scorableItem) {
+
             // checking outcome declarations is the way to omit HBL items that are not scorable and do not change the status
-            if ($scorableItem->getStatus() !== ScorableItem::STATUS_SCORED && !empty($scorableItem->getOutcomeDeclarations())) {
+            if (
+                !$this->isAppeal() &&
+                $scorableItem->getStatus() !== ScorableItem::STATUS_SCORED &&
+                !empty($scorableItem->getOutcomeDeclarations()))
+            {
+                return false;
+            }
+
+            if (
+                $this->isAppeal() &&
+                $scorableItem->getStatus() !== ScorableItem::STATUS_APPEAL_SCORED &&
+                !empty($scorableItem->getAppealOutcomeDeclarations()))
+            {
+                return false;
+            }
+        }
+
+        if ($this->scorableTest) {
+            if (
+                (!$this->isAppeal() && $this->scorableTest->getStatus() !== ScorableTest::STATUS_SCORED) ||
+                ($this->isAppeal() && $this->scorableTest->getStatus() !== ScorableTest::STATUS_APPEAL_SCORED)
+            ) {
                 return false;
             }
         }
@@ -287,6 +315,51 @@ class DeliveryExecution implements EntityInterface
     public function setScoringStrategySettings(?array $scoringStrategySettings): self
     {
         $this->scoringStrategySettings = $scoringStrategySettings;
+
+        return $this;
+    }
+
+    public function isTestLevelScorable(): bool
+    {
+        return $this->isTestLevelScorable;
+    }
+
+    public function isItemLevelScorable(): bool
+    {
+        return $this->isItemLevelScorable;
+    }
+
+    public function getScorableTest(): ?ScorableTest
+    {
+        return $this->scorableTest;
+    }
+
+    public function setScorableTest(?ScorableTest $scorableTest): void
+    {
+        $this->scorableTest = $scorableTest;
+        $scorableTest->setDeliveryExecution($this);
+    }
+
+    public function isAppeal(): bool
+    {
+        return $this->appeal;
+    }
+
+    public function setAppeal(bool $appeal): self
+    {
+        $this->appeal = $appeal;
+
+        return $this;
+    }
+
+    public function isAdministrative(): bool
+    {
+        return $this->isAdministrative;
+    }
+
+    public function setIsAdministrative(bool $isAdministrative): self
+    {
+        $this->isAdministrative = $isAdministrative;
 
         return $this;
     }

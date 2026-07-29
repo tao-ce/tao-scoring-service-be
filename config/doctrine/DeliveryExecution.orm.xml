@@ -42,7 +42,33 @@ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
                 <cascade-all/>
             </cascade>
         </one-to-many>
+        <one-to-one field="scorableTest" target-entity="App\Domain\Entity\ScorableTest" mapped-by="deliveryExecution">
+            <join-column name="scorable_test_id" referenced-column-name="id" nullable="true"/>
+            <cascade>
+                <cascade-all/>
+            </cascade>
+        </one-to-one>
         <field name="scoringStrategy" length="255" nullable="true"/>
         <field name="scoringStrategySettings" type="json" nullable="true"/>
+        <field name="isItemLevelScorable" type="boolean">
+            <options>
+                <option name="default">true</option>
+            </options>
+        </field>
+        <field name="isTestLevelScorable" type="boolean">
+            <options>
+                <option name="default">false</option>
+            </options>
+        </field>
+        <field name="appeal" type="boolean">
+            <options>
+                <option name="default">false</option>
+            </options>
+        </field>
+        <field name="isAdministrative" type="boolean">
+            <options>
+                <option name="default">false</option>
+            </options>
+        </field>
     </entity>
 </doctrine-mapping>

@@ -14,6 +14,7 @@ use App\Domain\ValueObject\TaskType;
 use App\Factory\ScoringEventsFactory;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
+use OAT\Library\GraderMessengerBridge\Message\Event\ScoringEvent\ScoringEventMessageInterface;
 
 class ScoringEventsDispatcher
 {
@@ -26,153 +27,76 @@ class ScoringEventsDispatcher
     )
     { }
 
-    public function dispatchScoresSubmitted(DeliveryExecution $deliveryExecution, string $scorerId, string $taskType): void
-    {
+    public function dispatchScoresSubmitted(
+        DeliveryExecution $deliveryExecution,
+        string $scorerId,
+        string $taskType,
+        bool $suspicious,
+        bool $notEnoughBasisForAssessment,
+        bool $isAdministrative
+    ): void {
         $message = $this->scoringEventsFactory->createScoresSubmittedScoringEvent(
             $deliveryExecution,
             $scorerId,
-            TaskType::fromString($taskType)
+            TaskType::fromString($taskType),
+            $suspicious,
+            $notEnoughBasisForAssessment,
+            $isAdministrative
         );
 
-        $dispatchLog =sprintf(
-            '[T:%s]Scoring event `%s` dispatched for DeliveryExecution `%s` and scorer `%s`',
-            $deliveryExecution->getTenantId(),
-            $message->getScoringEventName(),
-            $deliveryExecution->getTaoIdentifier(),
-            $scorerId
-        );
-
-        $this->messages[] = [
-            'message' => $message,
-            'log' => $dispatchLog,
-        ];
-
-        $this->logger->debug(
-            sprintf(
-                '[T:%s]Scoring event `%s` prepared to be dispatched for DeliveryExecution `%s` and scorer `%s`',
-                $deliveryExecution->getTenantId(),
-                $message->getScoringEventName(),
-                $deliveryExecution->getTaoIdentifier(),
-                $scorerId
-            )
-        );
+        $this->prepare($message, ['scorerId' => $scorerId]);
     }
 
-    public function dispatchScoringStrategySuccessful(DeliveryExecution $deliveryExecution): void
+    public function dispatchScoringStrategySuccessful(DeliveryExecution $deliveryExecution, bool $isAdministrative = false): void
     {
         $message = $this->scoringEventsFactory->createScoringStrategySuccessfulScoringEvent(
             $deliveryExecution,
+            $isAdministrative
         );
 
-        $dispatchLog = sprintf(
-            '[T:%s]Scoring event `%s` dispatched for DeliveryExecution `%s`',
-            $deliveryExecution->getTenantId(),
-            $message->getScoringEventName(),
-            $deliveryExecution->getTaoIdentifier(),
-        );
-
-        $this->messages[] = [
-            'message' => $message,
-            'log' => $dispatchLog,
-        ];
-
-        $this->logger->debug(
-            sprintf(
-                '[T:%s]Scoring event `%s` prepared to be  dispatched for DeliveryExecution `%s`',
-                $deliveryExecution->getTenantId(),
-                $message->getScoringEventName(),
-                $deliveryExecution->getTaoIdentifier(),
-            )
-        );
-
+        $this->prepare($message);
     }
 
-    public function dispatchScoringStrategyFailed(DeliveryExecution $deliveryExecution, string $failureMessage): void
+    public function dispatchScoringStrategyFailed(DeliveryExecution $deliveryExecution, bool $isAdministrative = false, string $eventMessage = ''): void
     {
         $message = $this->scoringEventsFactory->createScoringStrategyFailedScoringEvent(
             $deliveryExecution,
-            $failureMessage
+            $isAdministrative,
+            $eventMessage
         );
 
-        $dispatchLog = sprintf(
-            '[T:%s]Scoring event `%s` dispatched for DeliveryExecution `%s`',
-            $deliveryExecution->getTenantId(),
-            $message->getScoringEventName(),
-            $deliveryExecution->getTaoIdentifier(),
-        );
-
-        $this->messages[] = [
-            'message' => $message,
-            'log' => $dispatchLog,
-        ];
-
-
-        $this->logger->debug(
-            sprintf(
-                '[T:%s]Scoring event `%s` prepared to be dispatched for DeliveryExecution `%s`',
-                $deliveryExecution->getTenantId(),
-                $message->getScoringEventName(),
-                $deliveryExecution->getTaoIdentifier(),
-            )
-        );
+        $this->prepare($message);
     }
 
-    public function dispatchScorerRequired(DeliveryExecution $deliveryExecution): void
+    public function dispatchScorerRequired(DeliveryExecution $deliveryExecution, bool $isAdministrative = false): void
     {
         $message = $this->scoringEventsFactory->createScorerRequiredScoringEvent(
             $deliveryExecution,
+            $isAdministrative
         );
 
-        $dispatchLog = sprintf(
-            '[T:%s]Scoring event `%s` dispatched for DeliveryExecution `%s`',
-            $deliveryExecution->getTenantId(),
-            $message->getScoringEventName(),
-            $deliveryExecution->getTaoIdentifier(),
-        );
-
-        $this->messages[] = [
-            'message' => $message,
-            'log' => $dispatchLog,
-        ];
-
-
-        $this->logger->debug(
-            sprintf(
-                '[T:%s]Scoring event `%s` prepared to be dispatched for DeliveryExecution `%s`',
-                $deliveryExecution->getTenantId(),
-                $message->getScoringEventName(),
-                $deliveryExecution->getTaoIdentifier(),
-            )
-        );
+        $this->prepare($message);
     }
 
-    public function dispatchReviewerRequired(DeliveryExecution $deliveryExecution): void
+    public function dispatchReviewerRequired(DeliveryExecution $deliveryExecution, bool $isAdministrative = false): void
     {
         $message = $this->scoringEventsFactory->createReviewRequiredScoringEvent(
             $deliveryExecution,
+            $isAdministrative
         );
 
-        $dispatchLog = sprintf(
-            '[T:%s]Scoring event `%s` prepared to be dispatched for DeliveryExecution `%s`',
-            $deliveryExecution->getTenantId(),
-            $message->getScoringEventName(),
-            $deliveryExecution->getTaoIdentifier(),
+        $this->prepare($message);
+    }
+
+    public function dispatchNotEnoughBasisForAssessment(DeliveryExecution $deliveryExecution, bool $isAdministrative = false, string $eventMessage = ''): void
+    {
+        $message = $this->scoringEventsFactory->createNotEnoughBasisScoringEvent(
+            $deliveryExecution,
+            $isAdministrative,
+            $eventMessage
         );
 
-        $this->messages[] = [
-            'message' => $message,
-            'log' => $dispatchLog,
-        ];
-
-
-        $this->logger->debug(
-            sprintf(
-                '[T:%s]Scoring event `%s` dispatched for DeliveryExecution `%s`',
-                $deliveryExecution->getTenantId(),
-                $message->getScoringEventName(),
-                $deliveryExecution->getTaoIdentifier(),
-            )
-        );
+        $this->prepare($message);
     }
 
     public function flush() :void
@@ -186,11 +110,37 @@ class ScoringEventsDispatcher
 
         foreach ($this->messages as $key => $messageData) {
             $this->messageBus->dispatch($messageData['message']);
-            $this->logger->debug($messageData['log']);
+            $this->logger->debug($messageData['log'], $messageData['context']);
 
             unset($this->messages[$key]);
         }
 
         $this->logger->debug('Scoring Events flushed');
+    }
+
+    private function prepare(ScoringEventMessageInterface $message, array $context = []): void
+    {
+        $dispatchLog = sprintf(
+            '[T:%s]Scoring event `%s` dispatched for DeliveryExecution `%s`',
+            $message->getTenantId(),
+            $message->getScoringEventName(),
+            $message->getDeliveryExecutionId()
+        );
+
+        $this->messages[] = [
+            'message' => $message,
+            'log' => $dispatchLog,
+            'context' => $context,
+        ];
+
+        $this->logger->debug(
+            sprintf(
+                '[T:%s]Scoring event `%s` prepared to be dispatched for DeliveryExecution `%s`',
+                $message->getTenantId(),
+                $message->getScoringEventName(),
+                $message ->getDeliveryExecutionId()
+            ),
+            $context
+        );
     }
 }

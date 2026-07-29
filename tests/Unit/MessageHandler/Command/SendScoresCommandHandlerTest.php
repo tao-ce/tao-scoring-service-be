@@ -12,12 +12,14 @@ namespace App\Tests\Unit\MessageHandler\Command;
 use App\Factory\MessageFactory;
 use App\MessageHandler\Command\SendScoresCommandHandler;
 use App\Repository\DeliveryExecutionRepository;
-use App\Repository\ScorableItemSubmissionRepository;
+use App\Repository\ScorableElementSubmissionRepository;
 use App\Scoring\Factory\ScorableItemScoreCollectionFactory;
+use App\Scoring\Factory\ScorableTestScoreCollectionFactory;
 use App\Service\DeliveryExecution\DeliveryExecutionStatusUpdater;
-use App\Service\ScorableItemSubmission\ScorableItemSubmissionCreator;
+use App\Service\Submission\ScorableElementSubmissionCreator;
 use App\Service\ScoringEvent\ScoringEventsDispatcher;
 use App\Tests\Unit\MessageHandler\AbstractMessageHandlerTest;
+use Carbon\Carbon;
 use OAT\Library\GraderMessengerBridge\Message\Command\SendScoresCommand;
 use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -33,36 +35,43 @@ class SendScoresCommandHandlerTest extends AbstractMessageHandlerTest
     private const SCORABLE_ITEM_ID = 'itemId';
     private const ATTEMPT = 1;
     private const SUSPICIOUS = false;
+    private const NOT_ENOUGH_BASIS = false;
+    private const APPEAL = false;
+    private const IS_MANUAL_SCORE = false;
 
-    private ScorableItemScoreCollectionFactory|MockObject $scorableCollectionFactory;
+    private ScorableItemScoreCollectionFactory|MockObject $scorableItemScoreCollectionFactory;
+    private ScorableTestScoreCollectionFactory|MockObject $scorableTestScoreCollectionFactory;
     private MessageBusInterface|MockObject $messageBusMock;
     private ScoringEventsDispatcher|MockObject $scoringEventsDispatcher;
     private MessageFactory|MockObject $messageFactoryMock;
     private DeliveryExecutionRepository|MockObject $deliveryExecutionRepository;
     private DeliveryExecutionStatusUpdater|MockObject $deliveryExecutionStatusUpdaterMock;
-    private ScorableItemSubmissionRepository|MockObject $scorableItemSubmissionRepositoryMock;
-    private ScorableItemSubmissionCreator|MockObject $scorableItemSubmissionCreatorMock;
+    private ScorableElementSubmissionRepository|MockObject $scorableElementSubmissionRepositoryMock;
+    private ScorableElementSubmissionCreator|MockObject $scorableElementSubmissionCreatorMock;
     private SendScoresCommandHandler $subject;
 
     public function setUp(): void
     {
         parent::setUp();
 
-        $this->scorableCollectionFactory = $this->createMock(ScorableItemScoreCollectionFactory::class);
+        $this->scorableItemScoreCollectionFactory = $this->createMock(ScorableItemScoreCollectionFactory::class);
+        $this->scorableTestScoreCollectionFactory = $this->createMock(ScorableTestScoreCollectionFactory::class);
+
         $this->messageBusMock = $this->createMock(MessageBusInterface::class);
         $this->messageFactoryMock = $this->createMock(MessageFactory::class);
         $this->deliveryExecutionRepository = $this->createMock(DeliveryExecutionRepository::class);
         $this->deliveryExecutionStatusUpdaterMock = $this->createMock(DeliveryExecutionStatusUpdater::class);
-        $this->scorableItemSubmissionRepositoryMock = $this->createMock(ScorableItemSubmissionRepository::class);
-        $this->scorableItemSubmissionCreatorMock = $this->createMock(ScorableItemSubmissionCreator::class);
+        $this->scorableElementSubmissionRepositoryMock = $this->createMock(ScorableElementSubmissionRepository::class);
+        $this->scorableElementSubmissionCreatorMock = $this->createMock(ScorableElementSubmissionCreator::class);
         $this->scoringEventsDispatcher = $this->createMock(ScoringEventsDispatcher::class);
 
         $this->subject = new SendScoresCommandHandler(
-            $this->scorableCollectionFactory,
+            $this->scorableItemScoreCollectionFactory,
+            $this->scorableTestScoreCollectionFactory,
             $this->deliveryExecutionRepository,
             $this->deliveryExecutionStatusUpdaterMock,
-            $this->scorableItemSubmissionRepositoryMock,
-            $this->scorableItemSubmissionCreatorMock,
+            $this->scorableElementSubmissionRepositoryMock,
+            $this->scorableElementSubmissionCreatorMock,
             $this->messageFactoryMock,
             $this->scoringEventsDispatcher,
             $this->messageBusMock,
@@ -102,7 +111,11 @@ class SendScoresCommandHandlerTest extends AbstractMessageHandlerTest
                         'outcomeDeclarations' => [],
                     ],
                 ],
-                self::SUSPICIOUS
+                Carbon::createFromFormat('Y-m-d\TH:i:s', '2024-01-01T00:00:00'),
+                self::IS_MANUAL_SCORE,
+                self::SUSPICIOUS,
+                self::NOT_ENOUGH_BASIS,
+                self::APPEAL,
             ];
         }
 

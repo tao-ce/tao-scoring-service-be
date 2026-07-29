@@ -19,7 +19,9 @@ class Delivery implements EntityInterface
     private ?int $id = null;
     private DateTimeInterface $receivedAt;
     private Collection $deliveryExecutions;
-    /** @var string[] */
+
+    private bool $isTestLevelScorable = false;
+    private bool $isItemLevelScorable = false;
     private array $eligibleEngines = [];
     private ?ResponseHandler $responseHandler = null;
 
@@ -102,5 +104,26 @@ class Delivery implements EntityInterface
     public function getResponseHandler(): ?ResponseHandler
     {
         return $this->responseHandler;
+    }
+
+
+    public function isTestLevelScorable(): bool
+    {
+        return $this->isTestLevelScorable;
+    }
+
+    public function setIsTestLevelScorable(bool $isTestLevelScorable): void
+    {
+        $this->isTestLevelScorable = $isTestLevelScorable;
+    }
+
+    public function isItemLevelScorable(): bool
+    {
+        return $this->isItemLevelScorable;
+    }
+
+    public function setIsItemLevelScorable(bool $isItemLevelScorable): void
+    {
+        $this->isItemLevelScorable = $isItemLevelScorable;
     }
 }

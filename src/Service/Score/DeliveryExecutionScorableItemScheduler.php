@@ -1,7 +1,7 @@
 <?php
 
 // SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
-// Copyright (C) 2022-2024 (original work) Open Assessment Technologies SA;
+// Copyright (C) 2022-2025 (original work) Open Assessment Technologies SA;
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
 
@@ -13,28 +13,19 @@ use App\Domain\Entity\DeliveryExecution;
 use App\Domain\Entity\ScorableItem;
 use App\Domain\Exception\ProcessingRuleGetterException;
 use App\Domain\ValueObject\ResponseHandler\ScheduleProcessingRule;
-use App\Factory\ScorableItemScheduleFactory;
+use App\Factory\ScorableElementScheduleFactory;
 use App\Qti\AssessmentTest\AssessmentItemInterface;
 use App\Service\ResponseHandler\ProcessingRule\ProcessingRuleGetter;
-use Carbon\Carbon;
 use DateTimeInterface;
 use Psr\Log\LoggerInterface;
 
 class DeliveryExecutionScorableItemScheduler
 {
-    private ProcessingRuleGetter $processingRuleGetter;
-    private ScorableItemScheduleFactory $scheduleFactory;
-    private LoggerInterface $logger;
-
     public function __construct(
-        ProcessingRuleGetter $processingRuleGetter,
-        ScorableItemScheduleFactory $scheduleFactory,
-        LoggerInterface $logger
-    ) {
-        $this->processingRuleGetter = $processingRuleGetter;
-        $this->scheduleFactory = $scheduleFactory;
-        $this->logger = $logger;
-    }
+        private readonly ProcessingRuleGetter $processingRuleGetter,
+        private readonly ScorableElementScheduleFactory $scheduleFactory,
+        private readonly LoggerInterface $logger
+    ) { }
 
     public function schedule(
         DeliveryExecution $deliveryExecution,
@@ -53,7 +44,7 @@ class DeliveryExecutionScorableItemScheduler
             return;
         }
 
-        if ($scorableItem->getScorableItemSchedulesCount()) {
+        if ($scorableItem->getScorableElementSchedulesCount()) {
             $this->logger->info(
                 sprintf(
                     '[T:%s] Item `%s` cannot be schedule because it is already scheduled',
@@ -65,7 +56,7 @@ class DeliveryExecutionScorableItemScheduler
         }
 
         try {
-            $scheduleProcessingRules = $this->processingRuleGetter->getScheduleProcessingRulesFrom(
+            $scheduleProcessingRules = $this->processingRuleGetter->getScheduleProcessingRulesFromItem(
                 $deliveryExecution,
                 $item
             );
@@ -120,8 +111,8 @@ class DeliveryExecutionScorableItemScheduler
             $engineName,
             $dateTime
         );
-        
-        $scorableItem->addScorableItemSchedule($scorableItemSchedule);
+
+        $scorableItem->addScorableElementSchedule($scorableItemSchedule);
 
         $this->logger->debug(
             sprintf(

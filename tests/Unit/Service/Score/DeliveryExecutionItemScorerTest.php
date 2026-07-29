@@ -13,6 +13,7 @@ use App\Domain\Entity\Delivery;
 use App\Domain\Entity\DeliveryExecution;
 use App\Domain\Entity\ScorableItem;
 use App\Factory\ScorableItemFactory;
+use App\Factory\ScorableTestFactory;
 use App\Qti\AssessmentTest\AssessmentItemInterface;
 use App\Scoring\Collection\ScoringEnginesCollection;
 use App\Scoring\Engine\ScoringEngineInterface;
@@ -33,6 +34,9 @@ final class DeliveryExecutionItemScorerTest extends TestCase
     /** @var ScorableItemFactory|MockObject */
     private MockObject $scorableItemFactoryMock;
 
+    /** @var ScorableTestFactory|MockObject */
+    private MockObject $scorableTestFactoryMock;
+
     /** @var LoggerInterface|MockObject */
     private MockObject $loggerMock;
 
@@ -52,11 +56,14 @@ final class DeliveryExecutionItemScorerTest extends TestCase
     {
         $this->scoringEngineRegistryMock = $this->createMock(ScoringEngineRegistry::class);
         $this->scorableItemFactoryMock = $this->createMock(ScorableItemFactory::class);
+        $this->scorableTestFactoryMock = $this->createMock(ScorableTestFactory::class);
+
         $this->loggerMock = $this->createMock(LoggerInterface::class);
 
         $this->deliveryExecutionItemScorer = new DeliveryExecutionItemScorer(
             $this->scoringEngineRegistryMock,
             $this->scorableItemFactoryMock,
+            $this->scorableTestFactoryMock,
             $this->loggerMock
         );
 

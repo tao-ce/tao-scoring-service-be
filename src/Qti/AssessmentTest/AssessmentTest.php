@@ -1,7 +1,7 @@
 <?php
 
 // SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
-// Copyright (C) 2020-2022 (original work) Open Assessment Technologies SA;
+// Copyright (C) 2020-2025 (original work) Open Assessment Technologies SA;
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
 
@@ -9,26 +9,57 @@ declare(strict_types=1);
 
 namespace App\Qti\AssessmentTest;
 
+use App\Qti\AssessmentTest\Collection\AssessmentOutcomeDeclarationCollection;
+use App\Qti\AssessmentTest\Helper\OutcomeDeclaration\InterpretationResolver;
 use qtism\data\AssessmentSection;
 use qtism\data\AssessmentTest as QtiAssessmentTest;
 use qtism\data\processing\OutcomeProcessing;
+use qtism\data\state\OutcomeDeclaration;
 
 final class AssessmentTest implements AssessmentTestInterface
 {
     private const SECTION_CLASS_NAME = 'assessmentSection';
 
-    private QtiAssessmentTest $qtiTest;
-
     /** @var AssessmentItemInterface[] */
-    private array $items;
+    private array $items = [];
 
-    /**
-     * @param QtiAssessmentTest $qtiTest
-     * @param AssessmentItemInterface[] $items
-     */
-    public function __construct(QtiAssessmentTest $qtiTest, array $items)
-    {
-        $this->qtiTest = $qtiTest;
+    private AssessmentOutcomeDeclarationCollection $outcomeDeclarations;
+    private ?string $locale = null;
+
+    public function __construct(
+        private QtiAssessmentTest $qtiTest,
+        private InterpretationResolver $interpretationResolver,
+        array $items
+    ) {
+        $this->outcomeDeclarations = new AssessmentOutcomeDeclarationCollection();
+
+        $this->interpretationResolver->setAssessmentTest($qtiTest);
+        $scoringScaleCollection = $this->interpretationResolver->resolveInterpretations();
+        $outcomeDeclarations = $qtiTest->getOutcomeDeclarations();
+
+        /** @var OutcomeDeclaration $outcomeDeclaration */
+        foreach ($outcomeDeclarations as $outcomeDeclaration) {
+            $assessmentOutcomeDeclaration = AssessmentOutcomeDeclaration::fromQtiOutcomeDeclaration($outcomeDeclaration);
+
+            // Use interpretation if available, otherwise fallback to outcome identifier
+            // This matches the key used in InterpretationResolver::resolveInterpretations()
+            $lookupKey = !empty($outcomeDeclaration->getInterpretation())
+                ? $outcomeDeclaration->getInterpretation()
+                : $outcomeDeclaration->getIdentifier();
+
+            $scoringScale = $scoringScaleCollection->get($lookupKey);
+            if (null !== $scoringScale) {
+                $assessmentOutcomeDeclaration->setScoringScale($scoringScale);
+            }
+
+            $rubric = $this->interpretationResolver->getRubric($lookupKey);
+            if ($rubric !== null && $rubric !== '') {
+                $assessmentOutcomeDeclaration->setLongInterpretation($rubric);
+            }
+
+            $this->outcomeDeclarations->addItem($assessmentOutcomeDeclaration);
+        }
+
         $this->addItems(...$items);
     }
 
@@ -114,5 +145,61 @@ final class AssessmentTest implements AssessmentTestInterface
     public function getOutcomeProcessing(): ?OutcomeProcessing
     {
         return $this->qtiTest->getOutcomeProcessing();
+    }
+
+    public function getOutcomeDeclarations(): ?AssessmentOutcomeDeclarationCollection
+    {
+        return $this->outcomeDeclarations;
+    }
+
+    public function hasOutcomeDeclarations(): bool
+    {
+        return $this->outcomeDeclarations->count() > 0;
+    }
+
+    public function isHumanScored(): bool
+    {
+        /** @var AssessmentOutcomeDeclaration $outcomeDeclaration */
+        foreach ($this->outcomeDeclarations->getItems() as $outcomeDeclaration) {
+            if ($outcomeDeclaration->isScoredByHuman()) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function getHumanScoredOutcomeDeclarations(): array
+    {
+        $outcomeDeclarations = [];
+
+        /** @var AssessmentOutcomeDeclaration $outcomeDeclaration */
+        foreach ($this->outcomeDeclarations->getItems()  as $outcomeDeclaration) {
+            if ($outcomeDeclaration->isScoredByHuman()) {
+                $outcomeDeclarations[$outcomeDeclaration->getIdentifier()] = $outcomeDeclaration;
+            }
+        }
+
+        return $outcomeDeclarations;
+    }
+
+    public function addOutcomeDeclaration(AssessmentOutcomeDeclaration $outcomeDeclaration): void
+    {
+        $this->outcomeDeclarations->addItem($outcomeDeclaration);
+    }
+
+    public function getLocale(): ?string
+    {
+        return $this->locale;
+    }
+
+    public function setLocale(?string $locale): void
+    {
+        $this->locale = $locale;
+    }
+
+    public function getIdentifier(): string
+    {
+        return $this->qtiTest->getIdentifier();
     }
 }

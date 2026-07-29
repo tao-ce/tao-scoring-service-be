@@ -1,7 +1,7 @@
 <?php
 
 // SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
-// Copyright (C) 2022 (original work) Open Assessment Technologies SA;
+// Copyright (C) 2022-2025 (original work) Open Assessment Technologies SA;
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
 
@@ -11,23 +11,21 @@ namespace App\Service\ItemProcessor;
 
 use App\Domain\Entity\DeliveryExecution;
 use App\Qti\AssessmentTest\AssessmentItemInterface;
+use App\Qti\AssessmentTest\AssessmentTestInterface;
 use App\Qti\AssessmentTest\Collection\AssessmentItemCollection;
+use App\Qti\AssessmentTest\Collection\AssessmentOutcomeDeclarationCollection;
 use App\Service\Score\DeliveryExecutionItemScorer;
 use App\Service\Score\DeliveryExecutionScorableItemScheduler;
+use App\Service\Score\DeliveryExecutionScorableTestScheduler;
 use Symfony\Component\Messenger\Exception\UnrecoverableMessageHandlingException;
 
 class DeliveryExecutionItemProcessor
 {
-    private DeliveryExecutionItemScorer $deliveryExecutionItemScorer;
-    private DeliveryExecutionScorableItemScheduler $deliveryExecutionScorableItemScheduler;
-
     public function __construct(
-        DeliveryExecutionItemScorer $deliveryExecutionItemScorer,
-        DeliveryExecutionScorableItemScheduler $deliveryExecutionScorableItemScheduler
-    ) {
-        $this->deliveryExecutionItemScorer = $deliveryExecutionItemScorer;
-        $this->deliveryExecutionScorableItemScheduler = $deliveryExecutionScorableItemScheduler;
-    }
+        private readonly DeliveryExecutionItemScorer $deliveryExecutionItemScorer,
+        private readonly DeliveryExecutionScorableItemScheduler $deliveryExecutionScorableItemScheduler,
+        private readonly DeliveryExecutionScorableTestScheduler $deliveryExecutionScorableTestScheduler,
+    ) { }
 
     /**
      * @throws UnrecoverableMessageHandlingException
@@ -42,6 +40,18 @@ class DeliveryExecutionItemProcessor
         }
     }
 
+    /**
+     * @throws UnrecoverableMessageHandlingException
+     */
+    public function processTest(
+        string $tenantId,
+        DeliveryExecution $deliveryExecution,
+        AssessmentTestInterface $assessmentTest
+    ): void {
+
+        $this->scoreTest($tenantId, $deliveryExecution, $assessmentTest);
+    }
+
     private function score(
         string $tenantId,
         DeliveryExecution $deliveryExecution,
@@ -49,5 +59,13 @@ class DeliveryExecutionItemProcessor
     ): void {
         $this->deliveryExecutionItemScorer->score($tenantId, $deliveryExecution, $item);
         $this->deliveryExecutionScorableItemScheduler->schedule($deliveryExecution, $item);
+    }
+
+    private function scoreTest(
+        string $tenantId,
+        DeliveryExecution $deliveryExecution,
+        AssessmentTestInterface $assessmentTest): void {
+        $this->deliveryExecutionItemScorer->scoreTest($tenantId, $deliveryExecution, $assessmentTest);
+        $this->deliveryExecutionScorableTestScheduler->schedule($deliveryExecution, $assessmentTest);
     }
 }

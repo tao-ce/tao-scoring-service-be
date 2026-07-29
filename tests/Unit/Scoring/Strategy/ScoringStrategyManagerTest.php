@@ -25,7 +25,7 @@ class ScoringStrategyManagerTest extends TestCase
 {
     public const TENANT_ID = 'tenant_id';
     public const TAO_DELIVERY_EXECUTION_ID = 'tao_delivery_execution_id';
-    public const SCORING_STRATEGY = 'threeBlindScoringStrategy';
+    public const SCORING_STRATEGY = 'tripleBlind';
     private ScoringStrategyRegistry|MockObject $scoringStrategyRegistryMock;
     private LoggerInterface|MockObject $loggerMock;
     private ScoringStrategyManager $subject;

@@ -593,6 +593,7 @@ final class ManualScoringEngineTest extends TestCase
             $this->deliveryMock->getTestQtiIdentifier(),
             $this->deliveryMock->getReceivedAtTimestamp(),
             [[$item]],
+            [],
             ScoringEngineNameInterface::NAME_MANUAL
         );
 
@@ -649,6 +650,7 @@ final class ManualScoringEngineTest extends TestCase
             ScoringEngineNameInterface::NAME_MANUAL,
             $this->deliveryExecutionMock->getTaoTestTakerGroupIdentifier(),
             [[$this->scorableItemMock]],
+            [],
             0
         );
 

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Qti\AssessmentResult\Update\Updater;
 
+use App\Domain\Entity\DeliveryExecution;
 use App\Qti\AssessmentResult\Component\AssessmentResultComponentNavigator;
 use App\Qti\AssessmentResult\Update\Factory\ResultOutcomeVariableUpdateFactory;
 use App\Qti\AssessmentResult\Update\Factory\ResultProcessingEngineFactory;
@@ -61,6 +62,8 @@ class AssessmentResultTestLevelUpdaterTest extends TestCase
 
     public function testItUpdatesTestLevelVariables(): void
     {
+        $deliveryExecutionMock = $this->createMock(DeliveryExecution::class);
+        $deliveryExecutionMock->method('getScorableTest')->willReturn(null);
         $testMock = $this->createMock(AssessmentTestInterface::class);
         $resultMock = $this->createMock(AssessmentResult::class);
         $updateMock = $this->createMock(AssessmentResultUpdate::class);
@@ -132,11 +135,13 @@ class AssessmentResultTestLevelUpdaterTest extends TestCase
             ->method('createFromOutcomeVariable')
             ->with($stateVariableMock);
 
-        $this->subject->update($testMock, $resultMock, $updateMock);
+        $this->subject->update($deliveryExecutionMock, $testMock, $resultMock, $updateMock);
     }
 
     public function testItDoesNotUpdatesTestLevelVariablesIfValueWasNotChanged(): void
     {
+        $deliveryExecutionMock = $this->createMock(DeliveryExecution::class);
+        $deliveryExecutionMock->method('getScorableTest')->willReturn(null);
         $testMock = $this->createMock(AssessmentTestInterface::class);
         $resultMock = $this->createMock(AssessmentResult::class);
         $updateMock = $this->createMock(AssessmentResultUpdate::class);
@@ -207,11 +212,13 @@ class AssessmentResultTestLevelUpdaterTest extends TestCase
             ->expects(self::never())
             ->method('createFromOutcomeVariable');
 
-        $this->subject->update($testMock, $resultMock, $updateMock);
+        $this->subject->update($deliveryExecutionMock, $testMock, $resultMock, $updateMock);
     }
 
     public function testItUpdatesLtiOutcomeVariable(): void
     {
+        $deliveryExecutionMock = $this->createMock(DeliveryExecution::class);
+        $deliveryExecutionMock->method('getScorableTest')->willReturn(null);
         $testMock = $this->createMock(AssessmentTestInterface::class);
         $resultMock = $this->createMock(AssessmentResult::class);
         $updateMock = $this->createMock(AssessmentResultUpdate::class);
@@ -287,11 +294,13 @@ class AssessmentResultTestLevelUpdaterTest extends TestCase
             ->method('createFloatOutcomeVariable')
             ->with($newValue);
 
-        $this->subject->update($testMock, $resultMock, $updateMock);
+        $this->subject->update($deliveryExecutionMock, $testMock, $resultMock, $updateMock);
     }
 
     public function testItDoesNotCalculationIfTestHasNotOutcomeProcessingRulesDefined(): void
     {
+        $deliveryExecutionMock = $this->createMock(DeliveryExecution::class);
+        $deliveryExecutionMock->method('getScorableTest')->willReturn(null);
         $testMock = $this->createMock(AssessmentTestInterface::class);
         $resultMock = $this->createMock(AssessmentResult::class);
         $updateMock = $this->createMock(AssessmentResultUpdate::class);
@@ -318,7 +327,7 @@ class AssessmentResultTestLevelUpdaterTest extends TestCase
             ->expects(self::never())
             ->method('findAllResultOutcomeVariables');
 
-        $this->subject->update($testMock, $resultMock, $updateMock);
+        $this->subject->update($deliveryExecutionMock, $testMock, $resultMock, $updateMock);
     }
 
 }

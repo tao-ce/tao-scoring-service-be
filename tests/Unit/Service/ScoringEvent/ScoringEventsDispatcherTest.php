@@ -60,6 +60,16 @@ class ScoringEventsDispatcherTest extends TestCase
             ->method('getScoringEventName')
             ->willReturn(self::SCORING_EVENT_NAME);
 
+        $scoresSubmittedScoringEventMock
+            ->expects(self::exactly(2))
+            ->method('getTenantId')
+            ->willReturn(self::TENANT_ID);
+
+        $scoresSubmittedScoringEventMock
+            ->expects(self::exactly(2))
+            ->method('getDeliveryExecutionId')
+            ->willReturn(self::DELIVERY_EXECUTION_ID);
+
         $this->scoringEventsFactoryMock
             ->expects(self::once())
             ->method('createScoresSubmittedScoringEvent')
@@ -77,18 +87,20 @@ class ScoringEventsDispatcherTest extends TestCase
             ->method('debug')
             ->with(
                 sprintf(
-                    '[T:%s]Scoring event `%s` prepared to be dispatched for DeliveryExecution `%s` and scorer `%s`',
+                    '[T:%s]Scoring event `%s` prepared to be dispatched for DeliveryExecution `%s`',
                     self::TENANT_ID,
                     self::SCORING_EVENT_NAME,
-                    self::DELIVERY_EXECUTION_ID,
-                    self::SCORER_ID
+                    self::DELIVERY_EXECUTION_ID
                 )
             );
 
         $this->subject->dispatchScoresSubmitted(
             $this->deliveryExecutionMock,
             self::SCORER_ID,
-        self::TASK_TYPE
+        self::TASK_TYPE,
+            false,
+            false,
+            false
         );
     }
 
@@ -99,6 +111,16 @@ class ScoringEventsDispatcherTest extends TestCase
             ->expects(self::exactly(2))
             ->method('getScoringEventName')
             ->willReturn(self::SCORING_EVENT_NAME);
+
+        $scoresSubmittedScoringEventMock
+            ->expects(self::exactly(2))
+            ->method('getTenantId')
+            ->willReturn(self::TENANT_ID);
+
+        $scoresSubmittedScoringEventMock
+            ->expects(self::exactly(2))
+            ->method('getDeliveryExecutionId')
+            ->willReturn(self::DELIVERY_EXECUTION_ID);
 
         $this->scoringEventsFactoryMock
             ->expects(self::once())
@@ -120,22 +142,20 @@ class ScoringEventsDispatcherTest extends TestCase
             ->method('debug')
             ->withConsecutive(
                 [sprintf(
-                    '[T:%s]Scoring event `%s` prepared to be dispatched for DeliveryExecution `%s` and scorer `%s`',
+                    '[T:%s]Scoring event `%s` prepared to be dispatched for DeliveryExecution `%s`',
                     self::TENANT_ID,
                     self::SCORING_EVENT_NAME,
-                    self::DELIVERY_EXECUTION_ID,
-                    self::SCORER_ID
+                    self::DELIVERY_EXECUTION_ID
                 )],
                 [sprintf(
                     'Flushing `%s` Scoring Events',
                     1,
                 )],
                 [sprintf(
-                    '[T:%s]Scoring event `%s` dispatched for DeliveryExecution `%s` and scorer `%s`',
+                    '[T:%s]Scoring event `%s` dispatched for DeliveryExecution `%s`',
                     self::TENANT_ID,
                     self::SCORING_EVENT_NAME,
-                    self::DELIVERY_EXECUTION_ID,
-                    self::SCORER_ID
+                    self::DELIVERY_EXECUTION_ID
                 )],
                 [
                     'Scoring Events flushed'
@@ -145,7 +165,10 @@ class ScoringEventsDispatcherTest extends TestCase
         $this->subject->dispatchScoresSubmitted(
             $this->deliveryExecutionMock,
             self::SCORER_ID,
-            self::TASK_TYPE
+            self::TASK_TYPE,
+            false,
+            false,
+            false
         );
 
         $this->subject->flush();

@@ -71,6 +71,8 @@ class AssessmentResultCalculatorTest extends TestCase
         $deliveryExecutionMock = $this->createMock(DeliveryExecution::class);
         $deliveryExecutionMock->method('getDelivery')->willReturn($deliveryMock);
         $deliveryExecutionMock->method('getAssessmentResultPath')->willReturn(self::ASSESSMENT_RESULT_PATH);
+        $deliveryExecutionMock->method('getScorableTest')->willReturn(null);
+        $deliveryExecutionMock->method('isItemLevelScorable')->willReturn(true);
 
         $testMock = $this->createMock(AssessmentTestInterface::class);
         $this->testLoaderMock
@@ -105,9 +107,9 @@ class AssessmentResultCalculatorTest extends TestCase
         $this->testLevelUpdaterMock
             ->expects(self::once())
             ->method('update')
-            ->with($testMock, $qtiAssessmentResult, $resultUpdateMock);
+            ->with($deliveryExecutionMock, $testMock, $qtiAssessmentResult, $resultUpdateMock);
 
-        $result = $this->subject->recalculateResults($deliveryExecutionMock);
+        $result = $this->subject->recalculateResults($deliveryExecutionMock, false);
         self::assertSame($resultUpdateMock, $result);
     }
 }

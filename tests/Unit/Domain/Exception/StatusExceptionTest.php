@@ -18,7 +18,7 @@ final class StatusExceptionTest extends TestCase
     {
         $this->expectException(StatusException::class);
         $this->expectExceptionMessage(
-            '"foo" is not on a list of allowed statuses: (scheduled, pending, scored, failed, cancelled)'
+            '"foo" is not on a list of allowed statuses: (scheduled, pending, scored, appealScored, failed, cancelled)'
         );
 
         throw StatusException::invalidValue('foo');

@@ -15,6 +15,7 @@ use App\Qti\AssessmentTest\Collection\AssessmentItemCollection;
 use App\Service\ItemProcessor\DeliveryExecutionItemProcessor;
 use App\Service\Score\DeliveryExecutionItemScorer;
 use App\Service\Score\DeliveryExecutionScorableItemScheduler;
+use App\Service\Score\DeliveryExecutionScorableTestScheduler;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -32,6 +33,9 @@ final class DeliveryExecutionItemProcessorTest extends TestCase
     /** @var MockObject|DeliveryExecutionScorableItemScheduler */
     private MockObject $deliveryExecutionScorableItemSchedulerMock;
 
+    /** @var MockObject|DeliveryExecutionScorableTestScheduler */
+    private MockObject $deliveryExecutionScorableTestSchedulerMock;
+
     private DeliveryExecutionItemProcessor $deliveryExecutionItemProcessor;
 
     protected function setUp(): void
@@ -40,10 +44,14 @@ final class DeliveryExecutionItemProcessorTest extends TestCase
         $this->deliveryExecutionScorableItemSchedulerMock = $this->createMock(
             DeliveryExecutionScorableItemScheduler::class
         );
+        $this->deliveryExecutionScorableTestSchedulerMock = $this->createMock(
+            DeliveryExecutionScorableTestScheduler::class
+        );
 
         $this->deliveryExecutionItemProcessor = new DeliveryExecutionItemProcessor(
             $this->deliveryExecutionItemScorerMock,
-            $this->deliveryExecutionScorableItemSchedulerMock
+            $this->deliveryExecutionScorableItemSchedulerMock,
+            $this->deliveryExecutionScorableTestSchedulerMock,
         );
 
         $this->deliveryExecutionMock = $this->createMock(DeliveryExecution::class);

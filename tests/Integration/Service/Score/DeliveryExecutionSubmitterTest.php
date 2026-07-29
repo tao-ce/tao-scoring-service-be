@@ -59,7 +59,7 @@ final class DeliveryExecutionSubmitterTest extends KernelTestCase
         $this->deliveryExecutionSubmitter->submit($deliveryExecution);
 
         $this->assertLogs($deliveryExecution);
-        self::assertCount(8, $this->testLogHandler->getRecords());
+        self::assertCount(9, $this->testLogHandler->getRecords());
     }
 
     private function assertLogs(DeliveryExecution $deliveryExecution): void
@@ -95,7 +95,7 @@ final class DeliveryExecutionSubmitterTest extends KernelTestCase
             $this->hasLogRecordMessageWithTenant(
                 $deliveryExecution,
                 sprintf(
-                    'Item `%s` will not be submitted: Item `%s` has no schedule status',
+                    'Item `%s` will not be submitted: Scorable Element `%s` has no schedule status',
                     $itemIdentifier,
                     $itemIdentifier
                 )

@@ -1,7 +1,7 @@
 <?php
 
 // SPDX-FileCopyrightText: 2012-2026 Open Assessment Technologies S.A.
-// Copyright (C) 2022 (original work) Open Assessment Technologies SA;
+// Copyright (C) 2022-2026 (original work) Open Assessment Technologies SA;
 //
 // SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-TAO-Commercial-License
 
@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace App\Messenger\Middleware;
 
+use App\Messenger\Message\DataPolicy\FullRemovalConfirmationMessage;
+use App\Messenger\Message\DataPolicy\RemovalConfirmationMessage;
 use OAT\Library\GraderMessengerBridge\Message\Command\CreateDeliveryCommand;
 use OAT\Library\GraderMessengerBridge\Message\Command\CreateResponsesCommand;
 use Symfony\Component\Messenger\Envelope;
@@ -28,12 +30,17 @@ class RemoveBusNameStampFromNonInternalMessagesMiddleware implements MiddlewareI
     private const NON_INTERNAL_MESSAGE_TYPES = [
         CreateResponsesCommand::class,
         CreateDeliveryCommand::class,
+        RemovalConfirmationMessage::class,
+        FullRemovalConfirmationMessage::class,
     ];
 
     public function handle(Envelope $envelope, StackInterface $stack): Envelope
     {
-        if (in_array(get_class($envelope->getMessage()), self::NON_INTERNAL_MESSAGE_TYPES)) {
-            $envelope = $envelope->withoutStampsOfType(BusNameStamp::class);
+        foreach (self::NON_INTERNAL_MESSAGE_TYPES as $messageType) {
+            if ($envelope->getMessage() instanceof $messageType) {
+                $envelope = $envelope->withoutStampsOfType(BusNameStamp::class);
+                break;
+            }
         }
 
         return $stack->next()->handle($envelope, $stack);

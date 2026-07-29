@@ -64,7 +64,7 @@ class SendAgsScoresCommandHandler implements MessageHandlerInterface
         }
 
         try {
-            $resultUpdate = $this->assessmentResultsCalculator->recalculateResults($deliveryExecution);
+            $resultUpdate = $this->assessmentResultsCalculator->recalculateResults($deliveryExecution, $deliveryExecution->isAppeal());
         } catch (Throwable $exception) {
             $this->logger->error(sprintf(
                 'Unable to recalculate results for %d delivery execution',

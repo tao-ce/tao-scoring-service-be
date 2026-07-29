@@ -16,6 +16,11 @@ readonly class ScorableItemScoreCollection
     public function __construct(
         private ScorableItem $scorableItem,
         private array $outcomeDeclarations,
+        private bool $suspicious = false,
+        private bool  $notEnoughBasisForAssessment = false,
+        private bool $isAppeal = false,
+        private ?string  $notEnoughBasisForAssessmentNote = null,
+        private bool $isAdministrative = false,
     ){ }
 
     public function getScorableItem(): ScorableItem
@@ -23,8 +28,33 @@ readonly class ScorableItemScoreCollection
         return $this->scorableItem;
     }
 
+    public function isSuspicious(): bool
+    {
+        return $this->suspicious;
+    }
+
+    public function hasNotEnoughBasisForAssessment(): bool
+    {
+        return $this->notEnoughBasisForAssessment;
+    }
+
     public function getOutcomeDeclarations(): array
     {
         return $this->outcomeDeclarations;
+    }
+
+    public function isAppeal(): bool
+    {
+        return $this->isAppeal;
+    }
+
+    public function getNotEnoughBasisForAssessmentNote(): ?string
+    {
+        return $this->notEnoughBasisForAssessmentNote;
+    }
+
+    public function isAdministrative(): bool
+    {
+        return $this->isAdministrative;
     }
 }

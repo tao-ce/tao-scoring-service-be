@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Qti\AssessmentResult\Update\Updater;
 
+use App\Domain\Entity\DeliveryExecution;
 use App\Qti\AssessmentResult\Component\AssessmentResultComponentNavigator;
 use App\Qti\AssessmentResult\Update\Factory\ResultOutcomeVariableUpdateFactory;
 use App\Qti\AssessmentResult\Update\Factory\ResultProcessingEngineFactory;
@@ -16,6 +17,7 @@ use App\Qti\AssessmentResult\Update\Factory\ResultProcessingStateFactory;
 use App\Qti\AssessmentResult\Update\Model\AssessmentResultUpdate;
 use App\Qti\AssessmentResult\Update\Model\TestResultUpdate;
 use App\Qti\AssessmentTest\AssessmentTestInterface;
+use qtism\common\datatypes\QtiFloat;
 use qtism\data\results\AssessmentResult;
 use qtism\runtime\common\OutcomeVariable;
 
@@ -50,9 +52,11 @@ class AssessmentResultTestLevelUpdater
     }
 
     public function update(
+        DeliveryExecution $deliveryExecution,
         AssessmentTestInterface $assessmentTest,
         AssessmentResult $assessmentResult,
-        AssessmentResultUpdate $assessmentResultUpdate
+        AssessmentResultUpdate $assessmentResultUpdate,
+        bool $isAppeal = false,
     ): void {
         $testResultUpdate = new TestResultUpdate($assessmentTest->getId());
         $assessmentResultUpdate->setTestResult($testResultUpdate);
@@ -65,11 +69,25 @@ class AssessmentResultTestLevelUpdater
         $this->engineFactory->createEngine($assessmentTest->getOutcomeProcessing(), $state)->process();
 
         $testResultVariables = $this->resultComponentNavigator->findAllResultOutcomeVariables($assessmentResult);
+        $scorableTest = $deliveryExecution->getScorableTest();
+
         foreach ($testResultVariables as $variableId => $testResultVariable) {
             /** @var OutcomeVariable $stateVariable */
             $stateVariable = $state->getVariable($variableId);
             if (null === $stateVariable) {
                 continue;
+            }
+
+            if ($deliveryExecution->isTestLevelScorable() && null !== $scorableTest) {
+                $testOutcomeDeclarationValue =
+                    $isAppeal
+                        ? $scorableTest->getAppealOutcomeDeclarationValueById($variableId)
+                        : $scorableTest->getOutcomeDeclarationValueById($variableId)
+                ;
+
+                if (null !== $testOutcomeDeclarationValue) {
+                    $stateVariable->setValue(new QtiFloat((float) $testOutcomeDeclarationValue));
+                }
             }
 
             $originalValue = $this->resultComponentNavigator->getOutcomeVariableStringValue($testResultVariable);

@@ -12,6 +12,7 @@ namespace App\Service\DeliveryExecution;
 use App\Domain\Entity\Delivery;
 use App\Domain\Entity\DeliveryExecution;
 use App\Factory\DeliveryExecutionFactory;
+use App\Qti\AssessmentTest\Loader\AssessmentTestLoaderInterface;
 use App\Service\Assessment\AssessmentItemsGetter;
 use App\Service\Assessment\AssessmentResultDownloader;
 use App\Service\ItemProcessor\DeliveryExecutionItemProcessor;
@@ -23,6 +24,7 @@ class DeliveryExecutionCreator
     public function __construct(
         private AssessmentResultDownloader $assessmentResultDownloader,
         private AssessmentItemsGetter $assessmentItemsGetter,
+        private AssessmentTestLoaderInterface $assessmentTestLoader,
         private DeliveryExecutionFactory $deliveryExecutionFactory,
         private DeliveryExecutionItemProcessor $deliveryExecutionItemProcessor,
         private DeliveryExecutionStorer $deliveryExecutionStorer,
@@ -63,20 +65,36 @@ class DeliveryExecutionCreator
             $attempt,
             null,
             $locale ?? $delivery->getDefaultLocale(),
+            $delivery->isItemLevelScorable(),
+            $delivery->isTestLevelScorable(),
         );
 
-        $scorableItems = $this->assessmentItemsGetter->getScorableItems(
-            $delivery->getTaoIdentifier(),
-            $tenantId,
-            $assessmentResultPath,
-            $locale === $delivery->getDefaultLocale() ? null : $locale
-        );
+        if ($delivery->isTestLevelScorable()) {
 
-        $this->deliveryExecutionItemProcessor->processItems(
-            $tenantId,
-            $deliveryExecution,
-            $scorableItems
-        );
+            $assessmentTest = $this->assessmentTestLoader->loadByDeliveryIdAndLocale($delivery->getTaoIdentifier(), $locale);
+
+            if($assessmentTest->hasOutcomeDeclarations()) {
+                $this->deliveryExecutionItemProcessor->processTest(
+                    $tenantId,
+                    $deliveryExecution,
+                    $assessmentTest
+                );
+            }
+
+        } else {
+            $scorableItems = $this->assessmentItemsGetter->getScorableItems(
+                $delivery->getTaoIdentifier(),
+                $tenantId,
+                $assessmentResultPath,
+                $locale === $delivery->getDefaultLocale() ? null : $locale
+            );
+
+            $this->deliveryExecutionItemProcessor->processItems(
+                $tenantId,
+                $deliveryExecution,
+                $scorableItems
+            );
+        }
 
         $this->deliveryExecutionTransaction->beginTransaction();
 

@@ -13,5 +13,5 @@ use App\Qti\AssessmentTest\AssessmentTestInterface;
 
 interface AssessmentTestFactoryInterface
 {
-    public function createFromXmlString(string $xmlString): AssessmentTestInterface;
+    public function createFromXmlString(string $compactTestXmlString, ?string $manifestXmlString = null, ?string $deliveryId = null, ?string $locale = null): AssessmentTestInterface;
 }
